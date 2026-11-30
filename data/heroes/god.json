@@ -181,7 +181,7 @@
     "image": "data/assets/heroes/orochi.webp",
     "name": "Orochi",
     "faction": "god",
-    "types": ["DPS"],
+    "types": ["DPS", "DOT"],
     "tier": "A",
     "minimumRelics": 9,
     "minimumExclusiveEquipment": 31,
