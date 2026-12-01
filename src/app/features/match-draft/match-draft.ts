@@ -273,36 +273,19 @@ export class MatchDraft {
     this.update((lineup) => (lineup[slot.side][slot.index] = null));
   }
 
-  // A hero appears at most once per side: placing one that is already elsewhere on the
-  // target side moves it (swapping with whatever was in the target slot). Slots move as
-  // a whole, so a hero's equipped artifact goes with them.
+  // From the roster: put a new copy of the hero in the target slot, replacing whatever was
+  // there (the same hero may fill several slots, e.g. 5 Wolf + 1 Einstein). Between slots:
+  // swap. Slots move as a whole, so a hero's equipped artifact goes with them.
   private place(slug: string, from: SlotRef | null, target: SlotRef): void {
     this.update((lineup) => {
       const targetFormation = lineup[target.side];
-      const displaced = targetFormation[target.index];
-      let moving: DraftSlot = { hero: slug };
 
       if (from) {
-        moving = lineup[from.side][from.index] ?? moving;
-        lineup[from.side][from.index] = displaced;
+        const moving = lineup[from.side][from.index] ?? { hero: slug };
+        lineup[from.side][from.index] = targetFormation[target.index];
+        targetFormation[target.index] = moving;
       } else {
-        const existing = targetFormation.findIndex((slot) => slot?.hero === slug);
-
-        if (existing !== -1) {
-          moving = targetFormation[existing] ?? moving;
-          targetFormation[existing] = displaced;
-        }
-      }
-
-      targetFormation[target.index] = moving;
-
-      // Moving across sides could leave a duplicate on the target side.
-      const duplicate = targetFormation.findIndex(
-        (slot, index) => slot?.hero === slug && index !== target.index,
-      );
-
-      if (duplicate !== -1) {
-        targetFormation[duplicate] = null;
+        targetFormation[target.index] = { hero: slug } satisfies DraftSlot;
       }
     });
   }

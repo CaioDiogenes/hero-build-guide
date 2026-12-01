@@ -165,7 +165,8 @@ portraits live in `public/data/assets/a-heroes/<id>.webp`, referenced by each en
 via `LineupService` (public read, editor-only write, every save also appended to `lineupEdits` —
 same allowlist and audit pattern as heroes). Editors drag with `@angular/cdk/drag-drop`: roster →
 slot places, slot → slot swaps, slot → roster removes; click a slot then a hero does the same
-without dragging. A hero appears at most once per side. The roster strip is its own component
+without dragging. Placing from the roster always adds a new copy (replacing only the target
+slot), so the same hero can fill several slots. The roster strip is its own component
 (`draft-roster`, pinned to the viewport bottom in edit mode) and joins the board's
 `cdkDropListGroup` through DI; the team tabs are `draft-team-tabs`.
 

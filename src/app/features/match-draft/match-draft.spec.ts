@@ -53,14 +53,19 @@ describe('MatchDraft', () => {
     expect(ally().slice(0, 2)).toEqual(['zeus', 'anna']);
   });
 
-  it('keeps a hero at most once per side, but allows mirrors across sides', () => {
+  it('places a new copy from the roster, so a hero can fill several slots', () => {
     component.onDrop(drop({ side: 'ally', index: 0 }, { slug: 'anna', from: null }));
     component.onDrop(drop({ side: 'ally', index: 4 }, { slug: 'anna', from: null }));
     component.onDrop(drop({ side: 'enemy', index: 0 }, { slug: 'anna', from: null }));
 
-    expect(ally().filter((slug) => slug === 'anna')).toHaveLength(1);
+    expect(ally()[0]).toBe('anna');
     expect(ally()[4]).toBe('anna');
     expect(enemy()[0]).toBe('anna');
+
+    // Dropping onto a filled slot replaces only that slot.
+    component.onDrop(drop({ side: 'ally', index: 4 }, { slug: 'zeus', from: null }));
+    expect(ally()[0]).toBe('anna');
+    expect(ally()[4]).toBe('zeus');
   });
 
   it('removes a hero dropped back onto the roster', () => {

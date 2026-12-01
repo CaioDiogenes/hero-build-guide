@@ -126,8 +126,9 @@ $gold: #e9c46a;
   &__item {
     cursor: grab;
 
+    // Already on the board — still placeable again (copies are allowed), just marked.
     &--placed {
-      opacity: 0.4;
+      opacity: 0.7;
     }
   }
 
