@@ -157,7 +157,8 @@ hero — `LineupService` also upgrades older drafts whose slots were bare slug s
 after the in-game match screen. Editors equip artifacts per hero via `artifact-picker` (the
 hero's recommended `Hero.artifacts` first, then every artifact in use). The board drafts
 `DraftHero`s (`core/models/draft-hero.model.ts`) from `DraftHeroService`, which merges Firestore
-heroes with the A-heroes in `public/data/guide/a-hero-pve.json`; A-heroes are stored as
+heroes with the A-heroes in `public/data/guide/a-hero-pve.json` (plus draft-only A-heroes the
+guide doesn't cover, listed in `core/constants/extra-a-heroes.json` as `{ id, name, image }`); A-heroes are stored as
 `a-hero:<id>` (no faction/tier in our data — the card shows an "A-Hero" label instead). A-hero
 portraits live in `public/data/assets/a-heroes/<id>.webp`, referenced by each entry's optional
 `image` field (also shown on the A-Hero PVE guide page). Stored in Firestore `lineups/{1..5}`

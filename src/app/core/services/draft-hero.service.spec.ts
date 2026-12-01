@@ -31,7 +31,12 @@ describe('DraftHeroService', () => {
     // so the last emission is the fully merged list.
     const all = await lastValueFrom(service.draftHeroes$);
 
-    expect(all.map((hero) => hero.slug)).toEqual(['rex', 'a-hero:cheetah-girl', 'a-hero:zorro']);
+    expect(all.map((hero) => hero.slug)).toEqual([
+      'rex',
+      'a-hero:cheetah-girl',
+      'a-hero:zorro',
+      'a-hero:wolf',
+    ]);
 
     const [rex, cheetah, zorro] = all;
     expect(rex).toMatchObject({ kind: 'hero', faction: 'technology', tier: 'S+' });
@@ -47,6 +52,6 @@ describe('DraftHeroService', () => {
 
     const list = await lastValueFrom(service.draftHeroes$);
 
-    expect(list.map((hero) => hero.slug)).toEqual(['rex']);
+    expect(list.map((hero) => hero.slug)).toEqual(['rex', 'a-hero:wolf']);
   });
 });
