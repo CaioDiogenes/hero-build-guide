@@ -6,14 +6,17 @@
         title="Unable to load faction"
         message="The faction hero data could not be loaded."
       >
-        <a class="button button--primary" routerLink="/heroes"> Browse all heroes </a>
+        <a class="button button--primary" routerLink="/"> Browse all heroes </a>
       </app-status-message>
     } @else if (viewModel.faction; as faction) {
       <header class="faction-detail__header" [attr.data-faction]="faction.id">
         <div class="faction-detail__header-content">
           <app-faction-badge [faction]="faction.id" />
 
-          <h1>{{ faction.name }}</h1>
+          <h1 class="faction-detail__title">
+            <app-faction-icon [faction]="faction.id" [size]="40" />
+            {{ faction.name }}
+          </h1>
 
           <p>{{ faction.description }}</p>
         </div>
@@ -49,7 +52,7 @@
 
         <a
           class="button button--ghost"
-          routerLink="/heroes"
+          routerLink="/"
           [queryParams]="{
             faction: faction.id,
           }"
@@ -75,7 +78,7 @@
             'The ' + faction.shortName + ' faction has not been added to the sample dataset yet.'
           "
         >
-          <a class="button button--primary" routerLink="/heroes"> Browse available heroes </a>
+          <a class="button button--primary" routerLink="/"> Browse available heroes </a>
         </app-status-message>
       }
     } @else {
@@ -84,7 +87,7 @@
         title="Faction not found"
         message="The requested faction does not exist in the current guide."
       >
-        <a class="button button--primary" routerLink="/heroes"> Browse all heroes </a>
+        <a class="button button--primary" routerLink="/"> Browse all heroes </a>
       </app-status-message>
     }
   } @else {

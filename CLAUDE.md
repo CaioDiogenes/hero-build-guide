@@ -18,6 +18,8 @@ npx ng deploy              # deploy to GitHub Pages via angular-cli-ghpages
 # Firebase service account key — see "Collaborative hero editing" below)
 npm run sync:heroes        # export Firestore heroes -> public/data/heroes/*.json, then validate
 npm run export:heroes      # export-only, no validation
+npm run push:heroes -- <slug...>          # dry-run: diff named heroes' JSON vs live Firestore
+npm run push:heroes -- --apply <slug...>  # write only those heroes (+ heroEdits audit entries)
 npm run migrate:heroes     # one-time seed of Firestore from the static JSON — do not rerun once
                             # contributors have made live edits, it will overwrite their changes
 ```
@@ -28,7 +30,7 @@ formatting gate (`.prettierrc`: single quotes, 100 print width, `angular` parser
 
 **After editing any file under `public/data/heroes/*.json`, run `npm run validate:data`.** It
 hard-fails on required fields, valid `tier`/`types` enums (sourced from
-`core/constants/hero-taxonomy.json`), per-faction hero counts, a total of 86 heroes, and
+`core/constants/hero-taxonomy.json`), per-faction hero counts, a total of 90 heroes, and
 duplicate `id`/`slug`. It also **warns** (non-fatal) on missing icon assets for portraits, gems,
 artifacts, stigmata, and collections — see the icon-mapping pattern below. The expected-count
 table in `scripts/validate-heroes.mjs` must be updated by hand if heroes are added/removed.
@@ -41,8 +43,10 @@ default). Component classes use **no `Component` suffix** (`HeroCard`, `AppShell
 lazy-loaded via `loadComponent` in `src/app/app.routes.ts`.
 
 **`src/app/`**
-- `app.routes.ts` — all route definitions; the root path (`''`) points at the credits guide page,
-  not a dashboard/home (there is no home route)
+- `app.routes.ts` — all route definitions; the root path (`''`) is the hero directory (the home
+  page). `/heroes` redirects there (query params survive the redirect); hero details stay at
+  `/heroes/:slug`. Links to the home page use `HOME_LINK_ACTIVE_OPTIONS`
+  (`core/constants/navigation.ts`) so `?search=`/filter params don't drop the active highlight
 - `core/`
   - `services/` — `HeroService`, `GuideService`, and one `*ImageService` per icon-bearing item
     type: `HeroImageService`, `GemImageService`, `ArtifactImageService`, `StigmaImageService`,
@@ -63,8 +67,14 @@ lazy-loaded via `loadComponent` in `src/app/app.routes.ts`.
   `factions/faction-details`, `guide` (`guide-index` plus one folder per guide page:
   `beginner-team`, `a-hero-pve`, `cc-dot`, `acronyms-faq`, `credits`), `about`, `style-guide`
 - `layout/` — `AppShell` wraps every route (header, sidebar, mobile-navigation, footer,
-  `router-outlet`); it auto-closes the mobile menu on `NavigationEnd`
+  `router-outlet`); it auto-closes the mobile menu on `NavigationEnd`. The header holds
+  `HeroSearch` (`layout/hero-search/`) right under the nav links: live hero suggestions (click or
+  arrow+Enter opens a hero), plain Enter navigates to `/?search=`, which `HeroDirectory` follows
+  via `queryParamMap`. The header's height is the `--header-height` token (`_variables.scss`,
+  differs per breakpoint) — the sidebar and app shell offset by it, so never hardcode it
 - `shared/components/` — presentational components: `badge`, `tier-badge`, `faction-badge`,
+  `faction-icon` (renders the faction's in-game emblem — use it anywhere a faction is shown;
+  `faction-badge` already embeds it),
   `chip`, `panel`, `status-message`, `build-section`, `modal` (native `<dialog>` wrapper — see
   "Collaborative hero editing" below), `tag-list-input` (a `ControlValueAccessor` chip editor for
   the `string[]` fields on `Hero`, used throughout `HeroForm`; its optional `options` input drives
@@ -140,12 +150,31 @@ Firestore via `HeroService.getDistinctValues()`, and passes them to `TagListInpu
 is still accepted as freeform on Enter/Add — the dropdown is a convenience, not a restriction, so
 new game content is never blocked.
 
+**Match draft** (`/match-draft`, `features/match-draft/`): per team tab 1–5, an enemy formation and
+the counter formation, each 2 rows × 3 slots (`core/models/lineup.model.ts`: indexes 0–2 front row,
+3–5 back, empty = `null`; a filled slot is `{ hero, artifact? }` so equipment moves with the
+hero — `LineupService` also upgrades older drafts whose slots were bare slug strings), styled
+after the in-game match screen. Editors equip artifacts per hero via `artifact-picker` (the
+hero's recommended `Hero.artifacts` first, then every artifact in use). The board drafts
+`DraftHero`s (`core/models/draft-hero.model.ts`) from `DraftHeroService`, which merges Firestore
+heroes with the A-heroes in `public/data/guide/a-hero-pve.json`; A-heroes are stored as
+`a-hero:<id>` (no faction/tier in our data — the card shows an "A-Hero" label instead). A-hero
+portraits live in `public/data/assets/a-heroes/<id>.webp`, referenced by each entry's optional
+`image` field (also shown on the A-Hero PVE guide page). Stored in Firestore `lineups/{1..5}`
+via `LineupService` (public read, editor-only write, every save also appended to `lineupEdits` —
+same allowlist and audit pattern as heroes). Editors drag with `@angular/cdk/drag-drop`: roster →
+slot places, slot → slot swaps, slot → roster removes; click a slot then a hero does the same
+without dragging. A hero appears at most once per side. The roster strip is its own component
+(`draft-roster`, pinned to the viewport bottom in edit mode) and joins the board's
+`cdkDropListGroup` through DI; the team tabs are `draft-team-tabs`.
+
 Firestore security is defined in `firestore.rules` (public read on `heroes`; write requires
 `isEditor()` plus field/enum checks mirroring `scripts/validate-heroes.mjs`; `heroEdits` is
 create-only by editors; `editors` is read-only to its own owner, never client-writable); deploy
 changes with `npx firebase-tools deploy --only firestore:rules --project hero-build-guide`.
 `scripts/migrate-heroes-to-firestore.mjs`, `scripts/export-heroes-from-firestore.mjs`, and
-`scripts/manage-editors.mjs` (see Commands above) all need `GOOGLE_APPLICATION_CREDENTIALS`
+`scripts/manage-editors.mjs` (see Commands above) all bootstrap via the shared
+`scripts/firebase-admin.mjs` (`initFirebaseAdmin()`), which needs `GOOGLE_APPLICATION_CREDENTIALS`
 pointing at a Firebase service account key — never commit that key; `.gitignore` already excludes
 `*firebase-adminsdk*.json`/`*serviceAccountKey*.json`.
 
@@ -167,7 +196,15 @@ pointing at a Firebase service account key — never commit that key; `.gitignor
 
 **Factions:** `superman`, `technology`, `dark`, `nature`, `god`, `universe` — each has a
 `--faction-<name>` CSS variable, a `/factions/:slug` route, and its own hero JSON file. The
-faction list is centralized in `core/constants/factions.ts` — don't hardcode it elsewhere.
+faction list is centralized in `core/constants/factions.ts` — don't hardcode it elsewhere. Each
+faction's name/description lives in `FACTION_METADATA` there (look one up with
+`getFaction(id)`), and its icon is the in-game emblem at
+`public/data/assets/factions/<slug>.webp` (transparent, 96×96). Its color — sampled from that
+emblem — lives only in `_variables.scss`/`$faction-colors`, applied via
+`[data-faction]` + `faction-variants()`, or `faction-nav-link()` for nav links.
+
+**Guide version:** `core/constants/guide-version.ts` (`GUIDE_VERSION`) drives the header,
+footer and credits; bump it with each new guide PDF alongside `public/data/guide/*.json`.
 
 **TypeScript:** `strict: true` plus `noImplicitOverride`, `noPropertyAccessFromIndexSignature`,
 `noImplicitReturns`, `noFallthroughCasesInSwitch`, `resolveJsonModule: true` (needed for the

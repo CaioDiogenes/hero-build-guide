@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { HOME_LINK_ACTIVE_OPTIONS } from '../../core/constants/navigation';
 import { DOCUMENT } from '@angular/common';
 import { inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
@@ -6,15 +7,17 @@ import { toSignal } from '@angular/core/rxjs-interop';
 
 import { FACTION_NAVIGATION } from '../../core/constants/factions';
 import { AuthService } from '../../core/services/auth.service';
+import { FactionIcon } from '../../shared/components/faction-icon/faction-icon';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-mobile-navigation',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, FactionIcon],
   templateUrl: './mobile-navigation.html',
   styleUrl: './mobile-navigation.scss',
 })
 export class MobileNavigation {
+  readonly homeLinkActiveOptions = HOME_LINK_ACTIVE_OPTIONS;
   private readonly authService = inject(AuthService);
 
   readonly open = input(false);
@@ -28,12 +31,7 @@ export class MobileNavigation {
   }
 
   async onSignIn(): Promise<void> {
-    try {
-      await this.authService.signInWithGoogle();
-    } catch {
-      // Popup closed/blocked by the user — nothing to recover from here.
-    }
-
+    await this.authService.signInWithGoogle();
     this.close();
   }
 

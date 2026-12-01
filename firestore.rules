@@ -41,6 +41,30 @@ service cloud.firestore {
       allow read, update, delete: if false;
     }
 
+    // Match drafts (one doc per team tab 1–5, see core/models/lineup.model.ts):
+    // publicly readable, writable only by allowlisted editors, and only in the
+    // exact shape the app writes — two 6-slot formations plus optional notes.
+    match /lineups/{lineupId} {
+      allow read: if true;
+
+      allow create, update: if isEditor()
+        && lineupId in ['1', '2', '3', '4', '5']
+        && request.resource.data.keys().hasOnly(['enemy', 'ally', 'notes'])
+        && request.resource.data.enemy is list && request.resource.data.enemy.size() == 6
+        && request.resource.data.ally is list && request.resource.data.ally.size() == 6
+        && (!('notes' in request.resource.data)
+            || (request.resource.data.notes is string
+                && request.resource.data.notes.size() <= 2000));
+
+      allow delete: if false;
+    }
+
+    // Append-only audit log for lineup saves (see LineupService.saveLineup).
+    match /lineupEdits/{editId} {
+      allow create: if isEditor();
+      allow read, update, delete: if false;
+    }
+
     // Editor allowlist. A signed-in user may only read their OWN slot (to check
     // their own status in the app) — never the full list. Only managed via
     // scripts/manage-editors.mjs using the Admin SDK, which bypasses these rules.

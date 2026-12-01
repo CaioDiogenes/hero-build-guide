@@ -1,3 +1,4 @@
 <span class="faction-badge" [attr.data-faction]="faction()">
-  {{ labelMap[faction()] }}
+  <app-faction-icon [faction]="faction()" [size]="14" />
+  {{ label() }}
 </span>

@@ -5,7 +5,7 @@
         {
             "id": "introduction",
             "title": "Guide Introduction",
-            "description": "Learn about the purpose of the guide, supported game modes and version 10.2 changes.",
+            "description": "Learn about the purpose of the guide, supported game modes and version 10.4 changes.",
             "route": "/about",
             "category": "Getting started",
             "order": 1,

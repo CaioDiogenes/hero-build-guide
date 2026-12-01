@@ -3,9 +3,9 @@
 .sidebar {
   display: none;
   position: sticky;
-  top: 4.5rem;
+  top: var(--header-height);
   width: 16rem;
-  height: calc(100vh - 4.5rem);
+  height: calc(100vh - var(--header-height));
   padding: var(--space-5) var(--space-4);
   background: rgba(16, 10, 25, 0.72);
   border-right: 1px solid var(--color-border);
@@ -65,20 +65,8 @@
     }
   }
 
-  &__faction-dot {
-    width: 0.55rem;
-    height: 0.55rem;
-
-    background: currentColor;
-    border-radius: 50%;
-
-    box-shadow: 0 0 10px currentColor;
-  }
-
-  @each $faction, $color in $faction-colors {
-    [data-faction='#{$faction}'] {
-      color: $color;
-    }
+  &__link--faction {
+    @include faction-nav-link('.sidebar__link--active');
   }
 }
 

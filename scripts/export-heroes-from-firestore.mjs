@@ -7,28 +7,15 @@
 // Usage:
 //   GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account.json node scripts/export-heroes-from-firestore.mjs
 
-import { readFile, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { cert, initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import * as prettier from 'prettier';
+import { initFirebaseAdmin } from './firebase-admin.mjs';
 
 const factions = ['superman', 'technology', 'dark', 'nature', 'god', 'universe'];
 
-const credentialsPath = process.env.GOOGLE_APPLICATION_CREDENTIALS;
-
-if (!credentialsPath) {
-  console.error(
-    'Set GOOGLE_APPLICATION_CREDENTIALS to the path of a Firebase service account key JSON file.',
-  );
-  process.exit(1);
-}
-
-const serviceAccount = JSON.parse(await readFile(resolve(credentialsPath), 'utf8'));
-
-initializeApp({
-  credential: cert(serviceAccount),
-});
+await initFirebaseAdmin();
 
 const firestore = getFirestore();
 

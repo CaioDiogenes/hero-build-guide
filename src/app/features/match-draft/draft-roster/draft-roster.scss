@@ -1,0 +1,157 @@
+@use 'mixins' as *;
+
+$gold: #e9c46a;
+
+.draft-roster {
+  display: grid;
+  gap: var(--space-2);
+
+  padding: var(--space-3) var(--space-4);
+
+  background: linear-gradient(180deg, rgba(31, 43, 92, 0.97), rgba(22, 32, 74, 0.97));
+  backdrop-filter: blur(8px);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+
+  border: 1px solid rgba(140, 170, 255, 0.25);
+  border-radius: var(--radius-lg);
+
+  &__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  &__faction-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+
+    padding: 0.3rem 0.5rem;
+
+    background: rgba(10, 16, 40, 0.5);
+    border-radius: var(--radius-pill);
+  }
+
+  &__filter {
+    display: grid;
+    place-items: center;
+
+    padding: 2px;
+
+    background: none;
+    border: 2px solid transparent;
+    border-radius: 50%;
+
+    cursor: pointer;
+    opacity: 0.65;
+
+    transition:
+      opacity var(--transition-fast),
+      border-color var(--transition-fast);
+
+    &:hover {
+      opacity: 1;
+    }
+
+    &--active {
+      border-color: white;
+      opacity: 1;
+    }
+
+    &--a-hero {
+      width: 2.15rem;
+      height: 2.15rem;
+
+      color: #0b1a3a;
+      background: linear-gradient(160deg, #bfe3ff, #6fb6f5);
+
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
+    &--all {
+      width: 2.15rem;
+      height: 2.15rem;
+
+      color: #1d2a5a;
+      background: #e8eeff;
+
+      font-size: 0.62rem;
+      font-weight: 900;
+    }
+  }
+
+  &__search {
+    min-width: 12rem;
+    height: 2.2rem;
+    padding: 0 0.9rem;
+
+    color: var(--color-text);
+    background: rgba(10, 16, 40, 0.5);
+
+    border: 1px solid rgba(150, 175, 255, 0.3);
+    border-radius: var(--radius-pill);
+
+    font: inherit;
+    font-size: 0.85rem;
+
+    &:focus {
+      outline: none;
+      border-color: $gold;
+    }
+  }
+
+  &__hint {
+    margin: 0;
+
+    color: rgba(200, 215, 255, 0.6);
+    font-size: 0.78rem;
+  }
+
+  &__list {
+    display: grid;
+    grid-auto-columns: 6.25rem;
+    grid-auto-flow: column;
+    gap: var(--space-3);
+
+    overflow-x: auto;
+    padding: var(--space-2) var(--space-2) var(--space-3);
+
+    scrollbar-color: rgba(150, 175, 255, 0.4) transparent;
+  }
+
+  &__item {
+    cursor: grab;
+
+    &--placed {
+      opacity: 0.4;
+    }
+  }
+
+  &__empty {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  &__item {
+    display: block;
+
+    width: 100%;
+    padding: 0;
+
+    color: inherit;
+    background: none;
+    border: 0;
+
+    font: inherit;
+    text-align: inherit;
+
+    &:focus-visible {
+      outline: 2px solid $gold;
+      outline-offset: 3px;
+    }
+  }
+}

@@ -23,12 +23,17 @@
     <h2>Faction badges</h2>
 
     <div class="cluster">
-      <app-faction-badge faction="superman" />
-      <app-faction-badge faction="technology" />
-      <app-faction-badge faction="dark" />
-      <app-faction-badge faction="nature" />
-      <app-faction-badge faction="god" />
-      <app-faction-badge faction="universe" />
+      @for (faction of factions; track faction.id) {
+        <app-faction-badge [faction]="faction.id" />
+      }
+    </div>
+
+    <h3>Faction icons</h3>
+
+    <div class="cluster">
+      @for (faction of factions; track faction.id) {
+        <app-faction-icon [faction]="faction.id" [size]="32" [attr.title]="faction.shortName" />
+      }
     </div>
   </app-panel>
 

@@ -1,0 +1,22 @@
+@use 'mixins' as *;
+
+:host {
+  display: inline-flex;
+  flex: 0 0 auto;
+
+  width: var(--faction-icon-size, 16px);
+  height: var(--faction-icon-size, 16px);
+
+  border-radius: 50%;
+
+  // Glow in the faction color (set per faction below).
+  filter: drop-shadow(0 0 5px color-mix(in srgb, currentColor 45%, transparent));
+}
+
+@include faction-host-variants(color);
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

@@ -1,9 +1,10 @@
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormControl } from '@angular/forms';
 import { BehaviorSubject, map, catchError, of, combineLatest, startWith } from 'rxjs';
 import { AHeroPveFilterState } from '../../../core/models/a-hero-pve-filter.model';
 import { AHeroUtility, AHeroPveEntry } from '../../../core/models/guide.model';
+import { AppPathService } from '../../../core/services/app-path.service';
 import { GuideService } from '../../../core/services/guide.service';
 import { Chip } from '../../../shared/components/chip/chip';
 import { Panel } from '../../../shared/components/panel/panel';
@@ -18,6 +19,10 @@ import { StatusMessage } from '../../../shared/components/status-message/status-
 })
 export class AHeroPve {
   private readonly guideService = inject(GuideService);
+  private readonly appPath = inject(AppPathService);
+
+  /** Ids whose portrait failed to load — they fall back to the letter avatar. */
+  readonly failedImages = signal<ReadonlySet<string>>(new Set());
 
   readonly utilityOptions: AHeroUtility[] = [
     'Healing',
@@ -84,6 +89,16 @@ export class AHeroPve {
       };
     }),
   );
+
+  imageUrl(hero: AHeroPveEntry): string | undefined {
+    return hero.image && !this.failedImages().has(hero.id)
+      ? this.appPath.getUrl(hero.image)
+      : undefined;
+  }
+
+  onImageError(hero: AHeroPveEntry): void {
+    this.failedImages.update((failed) => new Set(failed).add(hero.id));
+  }
 
   clearFilters(): void {
     this.filterForm.setValue({

@@ -1,0 +1,58 @@
+<app-modal [label]="'Equip ' + hero().name" (closed)="closed.emit()">
+  <div class="artifact-picker">
+    <header class="artifact-picker__header">
+      <h2>Equip {{ hero().name }}</h2>
+      <button
+        type="button"
+        class="artifact-picker__close"
+        aria-label="Close"
+        (click)="closed.emit()"
+      >
+        ×
+      </button>
+    </header>
+
+    <ng-template #option let-name>
+      <button
+        type="button"
+        class="artifact-picker__option"
+        [class.artifact-picker__option--current]="name === current()"
+        [attr.aria-pressed]="name === current()"
+        (click)="chosen.emit(name)"
+      >
+        @if (iconFor(name); as icon) {
+          <img [src]="icon" alt="" width="56" height="56" loading="lazy" />
+        } @else {
+          <span class="artifact-picker__placeholder" aria-hidden="true">?</span>
+        }
+        <span>{{ name }}</span>
+      </button>
+    </ng-template>
+
+    @if (recommended().length) {
+      <section>
+        <h3>Recommended for {{ hero().name }}</h3>
+        <div class="artifact-picker__grid">
+          @for (name of recommended(); track name) {
+            <ng-container *ngTemplateOutlet="option; context: { $implicit: name }" />
+          }
+        </div>
+      </section>
+    }
+
+    <section>
+      <h3>All artifacts</h3>
+      <div class="artifact-picker__grid">
+        @for (name of others(); track name) {
+          <ng-container *ngTemplateOutlet="option; context: { $implicit: name }" />
+        }
+      </div>
+    </section>
+
+    @if (current()) {
+      <button type="button" class="button button--ghost" (click)="chosen.emit(null)">
+        Remove equipment
+      </button>
+    }
+  </div>
+</app-modal>

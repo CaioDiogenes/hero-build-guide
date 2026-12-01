@@ -3,17 +3,20 @@
 .faction-badge {
   display: inline-flex;
   align-items: center;
+  gap: 0.4rem;
 
   padding: 0.35rem 0.7rem;
 
-  color: var(--color-text);
-  background: rgba(255, 255, 255, 0.06);
+  --faction-accent: var(--color-text);
 
-  border: 1px solid currentColor;
+  color: var(--faction-accent);
+  background: color-mix(in srgb, var(--faction-accent) 10%, transparent);
+
+  border: 1px solid color-mix(in srgb, var(--faction-accent) 55%, transparent);
   border-radius: var(--radius-pill);
 
   font-size: 0.75rem;
   font-weight: 700;
 
-  @include faction-variants(color);
+  @include faction-variants(--faction-accent);
 }

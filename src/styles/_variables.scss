@@ -40,13 +40,14 @@
   --tier-a: #62b8ff;
   --tier-b: #a2a9b5;
 
-  /* Faction colors */
-  --faction-superman: #6bbcff;
-  --faction-technology: #5fe1d0;
-  --faction-dark: #b56cff;
-  --faction-nature: #73d975;
-  --faction-god: #ffd36b;
-  --faction-universe: #ec73ff;
+  /* Faction colors — sampled from the in-game faction emblems (public/data/assets/factions/).
+     Universe is lightened slightly from the game's #c521dd to keep 4.5:1 text contrast. */
+  --faction-superman: #f08d1b;
+  --faction-technology: #29b4fa;
+  --faction-dark: #e24848;
+  --faction-nature: #54d635;
+  --faction-god: #ecbc0e;
+  --faction-universe: #cc39e1;
 
   /* Radius */
   --radius-sm: 6px;
@@ -71,10 +72,17 @@
   --shadow-glow: 0 0 24px rgba(155, 98, 255, 0.22);
 
   /* Layout */
+  --header-height: 7.25rem; /* brand row + search row (see layout/header) */
   --container-width: 1280px;
   --page-container-width: 72rem;
 
   /* Transitions */
   --transition-fast: 150ms ease;
   --transition-normal: 250ms ease;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --header-height: 6.5rem; /* nav links with the hero search right below them */
+  }
 }

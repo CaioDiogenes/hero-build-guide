@@ -12,20 +12,9 @@
 // Note: a person must have signed into the app at least once (so a Firebase
 // Auth user record exists for their email) before they can be added.
 
-import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
-import { cert, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
-
-const credentialsPath = process.env.GOOGLE_APPLICATION_CREDENTIALS;
-
-if (!credentialsPath) {
-  console.error(
-    'Set GOOGLE_APPLICATION_CREDENTIALS to the path of a Firebase service account key JSON file.',
-  );
-  process.exit(1);
-}
+import { initFirebaseAdmin } from './firebase-admin.mjs';
 
 const [command, email] = process.argv.slice(2);
 
@@ -39,11 +28,7 @@ if ((command === 'add' || command === 'remove') && !email) {
   process.exit(1);
 }
 
-const serviceAccount = JSON.parse(await readFile(resolve(credentialsPath), 'utf8'));
-
-initializeApp({
-  credential: cert(serviceAccount),
-});
+await initFirebaseAdmin();
 
 const auth = getAuth();
 const firestore = getFirestore();

@@ -34,7 +34,7 @@ app-sidebar {
     display: flex;
     align-items: flex-start;
 
-    min-height: calc(100vh - 4.5rem);
+    min-height: calc(100vh - var(--header-height));
   }
 
   &__content-column {
@@ -43,7 +43,7 @@ app-sidebar {
     flex-direction: column;
 
     min-width: 0;
-    min-height: calc(100vh - 4.5rem);
+    min-height: calc(100vh - var(--header-height));
   }
 
   &__main {

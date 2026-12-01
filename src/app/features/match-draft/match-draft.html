@@ -1,0 +1,214 @@
+<section class="match-draft page-container">
+  <header class="match-draft__header">
+    <div>
+      <p class="match-draft__eyebrow">Team planner</p>
+      <h1>Match draft</h1>
+      <p>Enemy formations and the lineups to counter them, for each team.</p>
+    </div>
+
+    @if (isEditor()) {
+      <div class="match-draft__actions">
+        @if (editing()) {
+          <button type="button" class="button button--ghost" (click)="cancelEditing()">
+            Cancel
+          </button>
+          <button
+            type="button"
+            class="button button--primary"
+            [disabled]="!dirty() || saving()"
+            (click)="save()"
+          >
+            {{ saving() ? 'Saving…' : 'Save draft' }}
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="button button--primary"
+            [disabled]="!lineups()"
+            (click)="startEditing()"
+          >
+            Edit team {{ activeTeam() }}
+          </button>
+        }
+      </div>
+    }
+  </header>
+
+  <app-draft-team-tabs
+    [active]="activeTeam()"
+    [locked]="editing()"
+    (selected)="selectTeam($event)"
+  />
+
+  @if (saveError(); as error) {
+    <p class="match-draft__error" role="alert">{{ error }}</p>
+  }
+
+  @if (isEmpty() && !editing()) {
+    <p class="match-draft__empty-note">
+      No draft for team {{ activeTeam() }} yet.
+      @if (isEditor()) {
+        Use <strong>Edit team {{ activeTeam() }}</strong> to build one.
+      }
+    </p>
+  }
+
+  @if (lineup(); as current) {
+    <div class="match-draft__workspace" cdkDropListGroup>
+      <div class="match-draft__board" [class.match-draft__board--editing]="editing()">
+        <!-- Formation template, rendered once per side -->
+        @for (side of sides; track side) {
+          @if (side === 'ally') {
+            <div class="match-draft__versus" aria-hidden="true">
+              <div class="match-draft__faction-counts">
+                @for (entry of factionCounts().enemy; track entry.faction) {
+                  <span>
+                    <app-faction-icon [faction]="entry.faction" [size]="18" />
+                    {{ entry.count }}
+                  </span>
+                }
+              </div>
+              <strong class="match-draft__vs">VS</strong>
+              <div class="match-draft__faction-counts">
+                @for (entry of factionCounts().ally; track entry.faction) {
+                  <span>
+                    <app-faction-icon [faction]="entry.faction" [size]="18" />
+                    {{ entry.count }}
+                  </span>
+                }
+              </div>
+            </div>
+          }
+
+          <section
+            class="match-draft__side"
+            [class.match-draft__side--enemy]="side === 'enemy'"
+            [attr.aria-label]="side === 'enemy' ? 'Enemy team' : 'Your team'"
+          >
+            <header class="match-draft__side-header">
+              <h2>{{ side === 'enemy' ? 'Enemy' : 'Your team' }}</h2>
+              @if (editing()) {
+                <button type="button" class="match-draft__link" (click)="clearSide(side)">
+                  Clear
+                </button>
+              }
+            </header>
+
+            @for (row of rows[side]; track $index) {
+              <div class="match-draft__row">
+                <span class="match-draft__row-label">{{ row[0] === 0 ? 'Front' : 'Back' }}</span>
+
+                @for (index of row; track index) {
+                  <div
+                    class="match-draft__slot"
+                    [class.match-draft__slot--selected]="isSelected(side, index)"
+                    cdkDropList
+                    cdkDropListSortingDisabled
+                    [cdkDropListData]="slotTarget(side, index)"
+                    [cdkDropListDisabled]="!editing()"
+                    (cdkDropListDropped)="onDrop($event)"
+                  >
+                    @if (heroAt(slugAt(side, index)); as hero) {
+                      <div
+                        class="match-draft__slot-hero"
+                        cdkDrag
+                        [cdkDragData]="{ slug: hero.slug, from: { side, index } }"
+                        [cdkDragDisabled]="!editing()"
+                      >
+                        <button
+                          type="button"
+                          class="match-draft__slot-button"
+                          [attr.aria-label]="slotLabel(side, index)"
+                          [attr.aria-pressed]="editing() ? isSelected(side, index) : null"
+                          [disabled]="!editing()"
+                          (click)="onSlotClick(side, index)"
+                        >
+                          <app-draft-hero-card
+                            [hero]="hero"
+                            [artifact]="slotAt(side, index)?.artifact"
+                          />
+                        </button>
+
+                        @if (editing()) {
+                          <button
+                            type="button"
+                            class="match-draft__equip"
+                            [class.match-draft__equip--set]="slotAt(side, index)?.artifact"
+                            [attr.aria-label]="'Choose equipment for ' + hero.name"
+                            (click)="openEquip(side, index)"
+                          >
+                            {{ slotAt(side, index)?.artifact ? 'Change' : '+ Equip' }}
+                          </button>
+
+                          <button
+                            type="button"
+                            class="match-draft__remove"
+                            [attr.aria-label]="'Remove ' + hero.name"
+                            (click)="removeAt({ side, index })"
+                          >
+                            ×
+                          </button>
+                        }
+                      </div>
+                    } @else {
+                      <button
+                        type="button"
+                        class="match-draft__empty"
+                        [attr.aria-label]="slotLabel(side, index)"
+                        [attr.aria-pressed]="editing() ? isSelected(side, index) : null"
+                        [disabled]="!editing()"
+                        (click)="onSlotClick(side, index)"
+                      >
+                        @if (editing()) {
+                          <span aria-hidden="true">+</span>
+                        }
+                      </button>
+                    }
+                  </div>
+                }
+              </div>
+            }
+          </section>
+        }
+      </div>
+
+      @if (editing()) {
+        <app-draft-roster
+          [heroes]="heroes()"
+          [placed]="current.ally"
+          (picked)="onRosterClick($event)"
+          (returned)="removeAt($event)"
+        />
+
+        <label class="match-draft__notes-editor">
+          <span>Notes</span>
+          <textarea
+            rows="3"
+            maxlength="2000"
+            placeholder="Why this counter works, placement tips, substitutes…"
+            [value]="current.notes ?? ''"
+            (input)="updateNotes($any($event.target).value)"
+          ></textarea>
+        </label>
+      } @else if (current.notes) {
+        <section class="match-draft__notes">
+          <h2>Notes</h2>
+          <p>{{ current.notes }}</p>
+        </section>
+      }
+    </div>
+
+    @if (equipSlot(); as target) {
+      @if (heroAt(slugAt(target.side, target.index)); as equipHero) {
+        <app-artifact-picker
+          [hero]="equipHero"
+          [current]="slotAt(target.side, target.index)?.artifact"
+          (chosen)="onEquipChosen($event)"
+          (closed)="equipSlot.set(null)"
+        />
+      }
+    }
+  } @else {
+    <p class="match-draft__loading">Loading drafts…</p>
+  }
+</section>

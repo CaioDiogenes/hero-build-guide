@@ -1,7 +1,7 @@
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { Router, ActivatedRoute } from '@angular/router';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { Router, ActivatedRoute, ParamMap } from '@angular/router';
 import { BehaviorSubject, map, catchError, of, combineLatest } from 'rxjs';
 import { HeroFilterState, HeroSortOption } from '../../../core/models/hero-filter.model';
 import { Hero } from '../../../core/models/hero.model';
@@ -60,6 +60,19 @@ export class HeroDirectory {
       };
     }),
   );
+
+  constructor() {
+    // Follow external ?search=/filter changes (e.g. the header hero search while
+    // already on this page). Our own updateQueryParams() echoes back here too,
+    // which the equality check turns into a no-op.
+    this.route.queryParamMap.pipe(takeUntilDestroyed(inject(DestroyRef))).subscribe((params) => {
+      const filters = this.filtersFromParams(params);
+
+      if (JSON.stringify(filters) !== JSON.stringify(this.filtersSubject.value)) {
+        this.filtersSubject.next(filters);
+      }
+    });
+  }
 
   onFiltersChanged(filters: HeroFilterState): void {
     this.filtersSubject.next(filters);
@@ -135,8 +148,10 @@ export class HeroDirectory {
   }
 
   private readFiltersFromQueryParams(): HeroFilterState {
-    const queryParams = this.route.snapshot.queryParamMap;
+    return this.filtersFromParams(this.route.snapshot.queryParamMap);
+  }
 
+  private filtersFromParams(queryParams: ParamMap): HeroFilterState {
     return {
       search: queryParams.get('search') ?? '',
 

@@ -11,13 +11,14 @@ import { Hero } from '../../../core/models/hero.model';
 import { HeroService } from '../../../core/services/hero.service';
 import { HeroCard } from '../../heroes/hero-card/hero-card';
 import { FactionBadge } from '../../../shared/components/faction-badge/faction-badge';
+import { FactionIcon } from '../../../shared/components/faction-icon/faction-icon';
 import { StatusMessage } from '../../../shared/components/status-message/status-message';
 import { TierBadge } from '../../../shared/components/tier-badge/tier-badge';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-faction-detail',
-  imports: [AsyncPipe, RouterLink, FactionBadge, HeroCard, StatusMessage, TierBadge],
+  imports: [AsyncPipe, RouterLink, FactionBadge, FactionIcon, HeroCard, StatusMessage, TierBadge],
   templateUrl: './faction-details.html',
   styleUrl: './faction-details.scss',
 })

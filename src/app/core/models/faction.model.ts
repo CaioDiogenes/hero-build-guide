@@ -6,4 +6,6 @@ export interface Faction {
   name: string;
   shortName: string;
   description: string;
+  /** In-game faction emblem, relative to the app base — resolve via AppPathService. */
+  icon: string;
 }

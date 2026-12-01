@@ -1,6 +1,6 @@
 {
     "title": "Hero Build Guide",
-    "version": "10.2",
+    "version": "10.4",
     "author": "Serenity",
     "description": [
         "This guide provides recommended hero build options for both PVP and PVE game modes.",
@@ -42,7 +42,7 @@
         },
         {
             "title": "Annihilation",
-            "description": "At the time of version 10.2, Annihilation is mainly useful for Pierre, Forest Avatar (Epeius), Mikaela and Orochi.",
+            "description": "At the time of version 10.4, Annihilation is mainly useful for Pierre, Forest Avatar (Epeius), Mikaela and Orochi.",
             "type": "info"
         },
         {
@@ -52,15 +52,14 @@
         }
     ],
     "versionNotes": {
-        "version": "10.2",
+        "version": "10.4",
         "changes": [
-            "Added Ayana skin.",
-            "Added Oblivion hero recommendations.",
-            "Added a damage-over-time subsection to the crowd-control section.",
-            "Added Heart of Calamity artifact recommendations.",
-            "Reassessed hero tiers to reflect the current meta.",
-            "Marked relevant heroes as True Damage or Holy Damage.",
-            "Added a disclaimer regarding Phantom stigmata."
+            "Fixed Ignis placement.",
+            "Updated Rex recommendations to reflect the hero buff.",
+            "Added Solari hero recommendations.",
+            "Added Maple hero recommendations.",
+            "Added Astraea skin.",
+            "Added DOT notation to damage-over-time heroes."
         ]
     }
 }

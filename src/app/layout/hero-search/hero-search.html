@@ -1,0 +1,75 @@
+<div class="hero-search" role="search">
+  <svg class="hero-search__icon" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-3.5-3.5" />
+  </svg>
+
+  <input
+    class="hero-search__input"
+    type="search"
+    placeholder="Search heroes…"
+    autocomplete="off"
+    spellcheck="false"
+    aria-label="Search heroes"
+    role="combobox"
+    aria-autocomplete="list"
+    aria-controls="hero-search-listbox"
+    [attr.aria-expanded]="showPanel()"
+    [attr.aria-activedescendant]="activeIndex() >= 0 ? optionId(activeIndex()) : null"
+    [value]="query()"
+    (input)="onInput($any($event.target).value)"
+    (focus)="open.set(true)"
+    (keydown)="onKeydown($event)"
+  />
+
+  @if (showPanel()) {
+    <div class="hero-search__panel">
+      @if (suggestions().length) {
+        <ul id="hero-search-listbox" class="hero-search__list" role="listbox">
+          @for (hero of suggestions(); track hero.slug; let index = $index) {
+            <li
+              class="hero-search__option"
+              role="option"
+              [id]="optionId(index)"
+              [class.hero-search__option--active]="index === activeIndex()"
+              [attr.aria-selected]="index === activeIndex()"
+              (mousedown)="$event.preventDefault()"
+              (mouseenter)="activeIndex.set(index)"
+              (click)="selectHero(hero)"
+            >
+              <img
+                class="hero-search__portrait"
+                [src]="portraitFor(hero)"
+                alt=""
+                width="36"
+                height="36"
+                loading="lazy"
+              />
+
+              <span class="hero-search__text">
+                <strong>{{ hero.name }}</strong>
+                @if (hero.title) {
+                  <small>{{ hero.title }}</small>
+                }
+              </span>
+
+              <app-faction-icon [faction]="hero.faction" [size]="18" />
+              <app-tier-badge [tier]="hero.tier" />
+            </li>
+          }
+        </ul>
+
+        <button
+          type="button"
+          class="hero-search__all"
+          (mousedown)="$event.preventDefault()"
+          (click)="showAllResults()"
+        >
+          Show all results for “{{ query().trim() }}”
+        </button>
+      } @else {
+        <p class="hero-search__empty">No heroes match “{{ query().trim() }}”.</p>
+      }
+    </div>
+  }
+</div>

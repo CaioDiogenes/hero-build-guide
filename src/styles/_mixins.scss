@@ -19,6 +19,37 @@ $faction-colors: (
   }
 }
 
+// Same as faction-variants() but for a component's own host element: `&[data-faction]`
+// inside :host compiles to the never-matching `:host[data-faction]`, so use this at the
+// top level of the stylesheet instead, with `data-faction` bound on the host.
+@mixin faction-host-variants($property: color) {
+  @each $faction, $color in $faction-colors {
+    :host([data-faction='#{$faction}']) {
+      #{$property}: $color;
+    }
+  }
+}
+
+// Navigation link tinted with its own faction color (sidebar, mobile menu) instead
+// of the generic primary purple. Put `data-faction` on the link and pass the
+// active-state class that routerLinkActive applies.
+@mixin faction-nav-link($active-class) {
+  --faction-accent: var(--color-primary);
+
+  @include faction-variants(--faction-accent);
+
+  &:hover {
+    color: var(--faction-accent);
+    background: color-mix(in srgb, var(--faction-accent) 8%, transparent);
+  }
+
+  &#{$active-class} {
+    color: var(--faction-accent);
+    background: color-mix(in srgb, var(--faction-accent) 14%, transparent);
+    border-color: color-mix(in srgb, var(--faction-accent) 40%, transparent);
+  }
+}
+
 // Page/section hero banner: radial-gradient accent(s) over the surface color,
 // bordered card, optional glow shadow. Matches every guide/feature page header.
 @mixin page-hero($accent, $accent-secondary: null, $glow: false) {

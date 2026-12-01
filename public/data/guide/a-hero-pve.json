@@ -40,6 +40,7 @@
         {
             "id": "cheetah-girl",
             "name": "Cheetah Girl",
+            "image": "data/assets/a-heroes/cheetah-girl.webp",
             "description": "Stuns a random enemy in the front row for two turns, increases allied Armor and drains enemy energy.",
             "utilities": [
                 "Stun",
@@ -96,6 +97,7 @@
         {
             "id": "miss-usa",
             "name": "Miss USA",
+            "image": "data/assets/a-heroes/miss-usa.webp",
             "description": "Increases the attack and Armor of allied Superman heroes.",
             "utilities": [
                 "Attack Buff",

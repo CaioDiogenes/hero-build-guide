@@ -87,7 +87,7 @@ export class HeroService {
     return this.heroes$.pipe(
       take(1),
       switchMap(async () => {
-        await runInInjectionContext(this.injector, () =>
+        await this.run(() =>
           setDoc(doc(this.firestore, 'heroes', hero.slug), stripUndefined(hero)),
         );
         await this.logEdit(hero.slug, undefined, hero);
@@ -99,9 +99,7 @@ export class HeroService {
     return this.getHeroBySlug(slug).pipe(
       take(1),
       switchMap(async (previousHero) => {
-        await runInInjectionContext(this.injector, () =>
-          setDoc(doc(this.firestore, 'heroes', slug), stripUndefined(hero)),
-        );
+        await this.run(() => setDoc(doc(this.firestore, 'heroes', slug), stripUndefined(hero)));
         await this.logEdit(slug, previousHero, hero);
       }),
     );
@@ -114,7 +112,7 @@ export class HeroService {
   ): Promise<void> {
     const editor = this.auth.currentUser;
 
-    await runInInjectionContext(this.injector, () =>
+    await this.run(() =>
       addDoc(collection(this.firestore, 'heroEdits'), {
         heroSlug,
         editorUid: editor?.uid ?? null,
@@ -124,6 +122,10 @@ export class HeroService {
         timestamp: serverTimestamp(),
       }),
     );
+  }
+
+  private run<T>(fn: () => T): T {
+    return runInInjectionContext(this.injector, fn);
   }
 }
 

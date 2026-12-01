@@ -6,12 +6,12 @@
         title="Unable to load hero"
         message="Something went wrong while loading the hero data."
       >
-        <a class="button button--primary" routerLink="/heroes"> Return to heroes </a>
+        <a class="button button--primary" routerLink="/"> Return to heroes </a>
       </app-status-message>
     } @else if (viewModel.navigation; as navigation) {
       @let hero = navigation.hero;
 
-      <a class="hero-detail__back" routerLink="/heroes">
+      <a class="hero-detail__back" routerLink="/">
         <span aria-hidden="true">←</span>
         Back to heroes
       </a>
@@ -216,7 +216,7 @@
         title="Hero not found"
         message="The requested hero does not exist in the current guide."
       >
-        <a class="button button--primary" routerLink="/heroes"> Browse heroes </a>
+        <a class="button button--primary" routerLink="/"> Browse heroes </a>
       </app-status-message>
     }
   } @else {

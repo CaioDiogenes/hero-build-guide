@@ -16,12 +16,12 @@ const validTiers = new Set(heroTaxonomy.tiers);
 const validTypes = new Set(heroTaxonomy.types);
 
 const expectedCounts = {
-  superman: 14,
+  superman: 17,
   technology: 16,
   dark: 16,
   nature: 19,
   god: 12,
-  universe: 9,
+  universe: 10,
 };
 
 const requiredStringFields = ['id', 'slug', 'name', 'faction', 'tier'];
@@ -223,8 +223,8 @@ for (const check of duplicateChecks) {
   }
 }
 
-if (allHeroes.length !== 86) {
-  addError(`Expected 86 heroes in total, found ${allHeroes.length}.`);
+if (allHeroes.length !== 90) {
+  addError(`Expected 90 heroes in total, found ${allHeroes.length}.`);
 }
 
 for (const gem of [...allGemNames].sort()) {

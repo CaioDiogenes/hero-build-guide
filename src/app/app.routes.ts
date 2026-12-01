@@ -1,14 +1,11 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
+  // The hero directory is the home page. /heroes is kept as a redirect so old links
+  // and bookmarks (including ?search=/?faction= filters, which redirects preserve)
+  // still work; hero details stay at /heroes/:slug.
   {
     path: '',
-    title: 'Hero Build Guide',
-    loadComponent: () =>
-      import('./features/guide/credits/credits').then((component) => component.Credits),
-  },
-  {
-    path: 'heroes',
     title: 'Heroes | Hero Build Guide',
     loadComponent: () =>
       import('./features/heroes/hero-directory/hero-directory').then(
@@ -16,10 +13,21 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'heroes',
+    pathMatch: 'full',
+    redirectTo: '',
+  },
+  {
     path: 'heroes/:slug',
     title: 'Hero Details | Hero Build Guide',
     loadComponent: () =>
       import('./features/heroes/hero-detail/hero-detail').then((component) => component.HeroDetail),
+  },
+  {
+    path: 'match-draft',
+    title: 'Match Draft | Hero Build Guide',
+    loadComponent: () =>
+      import('./features/match-draft/match-draft').then((component) => component.MatchDraft),
   },
   {
     path: 'factions/:slug',

@@ -105,6 +105,22 @@
     font-weight: 900;
   }
 
+  // High-res portrait art (~450px wide), cropped to the face/upper body.
+  &__portrait {
+    flex: 0 0 auto;
+
+    width: 6rem;
+    height: 6rem;
+
+    object-fit: cover;
+    object-position: center 15%;
+
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-sm);
+  }
+
   &__utilities {
     display: flex;
     flex-wrap: wrap;

@@ -15,7 +15,11 @@
     padding: var(--space-6);
 
     background:
-      radial-gradient(circle at top left, var(--color-primary-soft), transparent 28rem),
+      radial-gradient(
+        circle at top left,
+        color-mix(in srgb, var(--faction-accent) 22%, transparent),
+        transparent 28rem
+      ),
       var(--color-surface);
 
     border: 1px solid color-mix(in srgb, var(--faction-accent) 35%, var(--color-border));
@@ -39,6 +43,12 @@
     p {
       margin: 0;
     }
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
   }
 
   &__hero-count {

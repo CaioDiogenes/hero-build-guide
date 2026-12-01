@@ -11,6 +11,7 @@
     "list:hero-routes": "node scripts/list-hero-routes.mjs",
     "migrate:heroes": "node scripts/migrate-heroes-to-firestore.mjs",
     "export:heroes": "node scripts/export-heroes-from-firestore.mjs",
+    "push:heroes": "node scripts/push-heroes-to-firestore.mjs",
     "sync:heroes": "npm run export:heroes && npm run validate:data",
     "editors": "node scripts/manage-editors.mjs",
     "format": "prettier --write \"src/**/*.{ts,html,scss}\" \"scripts/**/*.mjs\"",
@@ -19,6 +20,7 @@
   "private": true,
   "packageManager": "npm@11.12.0",
   "dependencies": {
+    "@angular/cdk": "~21.2.0",
     "@angular/common": "^21.2.0",
     "@angular/compiler": "^21.2.0",
     "@angular/core": "^21.2.0",

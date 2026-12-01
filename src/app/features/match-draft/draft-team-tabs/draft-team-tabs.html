@@ -1,0 +1,15 @@
+<nav class="draft-team-tabs" aria-label="Teams">
+  @for (id of teamIds; track id) {
+    <button
+      type="button"
+      class="draft-team-tabs__tab"
+      [class.draft-team-tabs__tab--active]="id === active()"
+      [attr.aria-current]="id === active() ? 'true' : null"
+      [disabled]="locked() && id !== active()"
+      [attr.aria-label]="'Team ' + id"
+      (click)="selected.emit(id)"
+    >
+      {{ id }}
+    </button>
+  }
+</nav>

@@ -6,14 +6,14 @@
       <a
         routerLink="/"
         routerLinkActive="sidebar__link--active"
-        [routerLinkActiveOptions]="{ exact: true }"
+        [routerLinkActiveOptions]="homeLinkActiveOptions"
         class="sidebar__link"
       >
-        Home
+        All heroes
       </a>
 
-      <a routerLink="/heroes" routerLinkActive="sidebar__link--active" class="sidebar__link">
-        All heroes
+      <a routerLink="/match-draft" routerLinkActive="sidebar__link--active" class="sidebar__link">
+        Match draft
       </a>
 
       <a routerLink="/about" routerLinkActive="sidebar__link--active" class="sidebar__link">
@@ -28,10 +28,10 @@
         <a
           [routerLink]="faction.route"
           routerLinkActive="sidebar__link--active"
-          class="sidebar__link"
+          class="sidebar__link sidebar__link--faction"
           [attr.data-faction]="faction.id"
         >
-          <span class="sidebar__faction-dot"></span>
+          <app-faction-icon [faction]="faction.id" [size]="18" />
           {{ faction.label }}
         </a>
       }

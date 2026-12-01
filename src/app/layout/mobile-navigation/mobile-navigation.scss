@@ -113,6 +113,14 @@
       background: var(--color-primary-soft);
       border-color: rgba(155, 98, 255, 0.3);
     }
+
+    &--faction {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+
+      @include faction-nav-link('.mobile-navigation__link--active');
+    }
   }
 }
 

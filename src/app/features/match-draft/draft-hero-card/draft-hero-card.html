@@ -1,0 +1,41 @@
+<div class="draft-hero-card__frame">
+  @if (hero().imageUrl && !fallback.failed()) {
+    <img
+      class="draft-hero-card__portrait"
+      [src]="hero().imageUrl"
+      [alt]="hero().name"
+      draggable="false"
+      loading="lazy"
+      decoding="async"
+      (error)="fallback.onError()"
+    />
+  } @else {
+    <div class="draft-hero-card__avatar" aria-hidden="true">{{ hero().name.charAt(0) }}</div>
+  }
+
+  @if (hero().faction; as faction) {
+    <app-faction-icon
+      class="draft-hero-card__faction"
+      [faction]="faction"
+      [size]="compact() ? 16 : 24"
+    />
+  }
+
+  @if (artifact(); as artifactName) {
+    <span class="draft-hero-card__artifact" [title]="artifactName">
+      @if (artifactIcon(); as icon) {
+        <img [src]="icon" [alt]="artifactName" draggable="false" />
+      } @else {
+        {{ artifactName.charAt(0) }}
+      }
+    </span>
+  }
+
+  @if (hero().tier; as tier) {
+    <app-tier-badge class="draft-hero-card__tier" [tier]="tier" />
+  } @else if (hero().kind === 'a-hero') {
+    <span class="draft-hero-card__tier draft-hero-card__a-hero">A-Hero</span>
+  }
+
+  <span class="draft-hero-card__name">{{ hero().name }}</span>
+</div>

@@ -5,15 +5,25 @@
 
       <span class="header__brand-copy">
         <strong>Hero Build Guide</strong>
-        <small>Version 10.2</small>
+        <small>Version {{ guideVersion }}</small>
       </span>
     </a>
 
-    <nav class="header__desktop-navigation" aria-label="Primary navigation">
-      <a routerLink="/">Home</a>
-      <a routerLink="/heroes">Heroes</a>
-      <a routerLink="/about">About</a>
-    </nav>
+    <div class="header__center">
+      <nav class="header__desktop-navigation" aria-label="Primary navigation">
+        <a
+          routerLink="/"
+          routerLinkActive="header__nav-link--active"
+          [routerLinkActiveOptions]="homeLinkActiveOptions"
+          >Heroes</a
+        >
+        <a routerLink="/match-draft" routerLinkActive="header__nav-link--active">Match draft</a>
+        <a routerLink="/guide" routerLinkActive="header__nav-link--active">Guide</a>
+        <a routerLink="/about" routerLinkActive="header__nav-link--active">About</a>
+      </nav>
+
+      <app-hero-search class="header__search" />
+    </div>
 
     <div class="header__auth">
       @if (currentUser(); as user) {

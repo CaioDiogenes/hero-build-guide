@@ -1,0 +1,47 @@
+$gold: #e9c46a;
+$gold-deep: #b07a2a;
+
+// Numbered hexagon team tabs, styled after the game's team selector.
+.draft-team-tabs {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+
+  &__tab {
+    display: grid;
+    place-items: center;
+
+    width: 2.6rem;
+    height: 2.6rem;
+
+    color: var(--color-text);
+    background: linear-gradient(160deg, #3b4f9a, #263569);
+
+    border: 2px solid rgba(150, 175, 255, 0.45);
+    clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+
+    font-size: 1rem;
+    font-weight: 900;
+
+    cursor: pointer;
+    transition:
+      transform var(--transition-fast),
+      filter var(--transition-fast);
+
+    &:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.15);
+    }
+
+    &--active {
+      color: #3a2405;
+      background: linear-gradient(160deg, #ffe39a, $gold 45%, $gold-deep);
+      border-color: #fff1c2;
+    }
+
+    &:disabled:not(.draft-team-tabs__tab--active) {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+}

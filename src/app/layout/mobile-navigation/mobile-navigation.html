@@ -37,20 +37,20 @@
         <a
           routerLink="/"
           routerLinkActive="mobile-navigation__link--active"
-          [routerLinkActiveOptions]="{ exact: true }"
-          class="mobile-navigation__link"
-          (click)="close()"
-        >
-          Home
-        </a>
-
-        <a
-          routerLink="/heroes"
-          routerLinkActive="mobile-navigation__link--active"
+          [routerLinkActiveOptions]="homeLinkActiveOptions"
           class="mobile-navigation__link"
           (click)="close()"
         >
           All heroes
+        </a>
+
+        <a
+          routerLink="/match-draft"
+          routerLinkActive="mobile-navigation__link--active"
+          class="mobile-navigation__link"
+          (click)="close()"
+        >
+          Match draft
         </a>
 
         <a
@@ -63,6 +63,19 @@
         </a>
 
         <p class="mobile-navigation__section-title">Factions</p>
+
+        @for (faction of factions; track faction.id) {
+          <a
+            [routerLink]="faction.route"
+            routerLinkActive="mobile-navigation__link--active"
+            class="mobile-navigation__link mobile-navigation__link--faction"
+            [attr.data-faction]="faction.id"
+            (click)="close()"
+          >
+            <app-faction-icon [faction]="faction.id" [size]="18" />
+            {{ faction.label }}
+          </a>
+        }
 
         <p class="mobile-navigation__section-title">Guide</p>
 
@@ -129,17 +142,6 @@
         >
           Credits
         </a>
-
-        @for (faction of factions; track faction.id) {
-          <a
-            [routerLink]="faction.route"
-            routerLinkActive="mobile-navigation__link--active"
-            class="mobile-navigation__link"
-            (click)="close()"
-          >
-            {{ faction.label }}
-          </a>
-        }
       </nav>
     </aside>
   </div>

@@ -28,9 +28,7 @@ export class AuthService {
   readonly isEditor$ = this.currentUser$.pipe(
     switchMap((user) =>
       user
-        ? runInInjectionContext(this.injector, () =>
-            docData(doc(this.firestore, 'editors', user.uid)),
-          ).pipe(
+        ? this.run(() => docData(doc(this.firestore, 'editors', user.uid))).pipe(
             map((editorDoc) => editorDoc !== undefined),
             catchError(() => of(false)),
           )
@@ -43,12 +41,19 @@ export class AuthService {
   );
 
   async signInWithGoogle(): Promise<void> {
-    await runInInjectionContext(this.injector, () =>
-      signInWithPopup(this.auth, new GoogleAuthProvider()),
-    );
+    try {
+      await this.run(() => signInWithPopup(this.auth, new GoogleAuthProvider()));
+    } catch (error) {
+      // Popup closed/blocked by the user — nothing to recover from here.
+      console.warn('Sign-in failed', error);
+    }
   }
 
   async signOut(): Promise<void> {
-    await runInInjectionContext(this.injector, () => signOut(this.auth));
+    await this.run(() => signOut(this.auth));
+  }
+
+  private run<T>(fn: () => T): T {
+    return runInInjectionContext(this.injector, fn);
   }
 }

@@ -1,0 +1,78 @@
+<section class="draft-roster" aria-label="Hero roster">
+  <div class="draft-roster__toolbar">
+    <div class="draft-roster__faction-filter" role="group" aria-label="Filter by faction">
+      <button
+        type="button"
+        class="draft-roster__filter draft-roster__filter--all"
+        [class.draft-roster__filter--active]="faction() === ''"
+        [attr.aria-pressed]="faction() === ''"
+        (click)="faction.set('')"
+      >
+        ALL
+      </button>
+      @for (option of factions; track option.id) {
+        <button
+          type="button"
+          class="draft-roster__filter"
+          [class.draft-roster__filter--active]="faction() === option.id"
+          [attr.aria-pressed]="faction() === option.id"
+          [attr.aria-label]="option.shortName"
+          [title]="option.shortName"
+          (click)="faction.set(option.id)"
+        >
+          <app-faction-icon [faction]="option.id" [size]="28" />
+        </button>
+      }
+      <button
+        type="button"
+        class="draft-roster__filter draft-roster__filter--a-hero"
+        [class.draft-roster__filter--active]="faction() === 'a-hero'"
+        [attr.aria-pressed]="faction() === 'a-hero'"
+        aria-label="A-heroes"
+        title="A-heroes"
+        (click)="faction.set('a-hero')"
+      >
+        A
+      </button>
+    </div>
+
+    <input
+      class="draft-roster__search"
+      type="search"
+      placeholder="Filter roster…"
+      aria-label="Filter roster by name"
+      [value]="search()"
+      (input)="search.set($any($event.target).value)"
+    />
+  </div>
+
+  <p class="draft-roster__hint">
+    Drag heroes onto the board, between slots to swap, or back here to remove — or click a slot,
+    then a hero.
+  </p>
+
+  <div
+    class="draft-roster__list"
+    cdkDropList
+    cdkDropListSortingDisabled
+    cdkDropListOrientation="horizontal"
+    [cdkDropListData]="dropTarget"
+    (cdkDropListDropped)="onDrop($event)"
+  >
+    @for (hero of visibleHeroes(); track hero.slug) {
+      <button
+        type="button"
+        class="draft-roster__item"
+        [class.draft-roster__item--placed]="isPlaced(hero.slug)"
+        cdkDrag
+        [cdkDragData]="{ slug: hero.slug, from: null }"
+        [attr.aria-label]="'Place ' + hero.name"
+        (click)="picked.emit(hero)"
+      >
+        <app-draft-hero-card [hero]="hero" [compact]="true" />
+      </button>
+    } @empty {
+      <p class="draft-roster__empty">No heroes match.</p>
+    }
+  </div>
+</section>

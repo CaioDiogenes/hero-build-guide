@@ -1,10 +1,14 @@
 import { Faction, HeroFaction } from '../models/faction.model';
 import heroTaxonomy from './hero-taxonomy.json';
 
-// Display metadata for each faction. The canonical set of factions lives in
-// hero-taxonomy.json, which scripts/validate-heroes.mjs also reads, so the
-// two never drift apart.
-const FACTION_METADATA: Record<HeroFaction, Omit<Faction, 'id' | 'slug'>> = {
+// Display metadata for each faction — the single place for a faction's name,
+// description and icon. Icons are the in-game emblems at
+// public/data/assets/factions/<slug>.webp (rendered by shared/components/faction-icon). Colors live
+// alongside the other design tokens as `--faction-<slug>` in _variables.scss and
+// are applied via `[data-faction]` + the faction-variants() mixin. The canonical
+// set of factions lives in hero-taxonomy.json, which scripts/validate-heroes.mjs
+// also reads, so the two never drift apart.
+const FACTION_METADATA: Record<HeroFaction, Omit<Faction, 'id' | 'slug' | 'icon'>> = {
   superman: {
     name: 'Superman Faction',
     shortName: 'Superman',
@@ -43,6 +47,7 @@ export const FACTIONS: Faction[] = heroTaxonomy.factions.map((slug) => {
   return {
     id: faction,
     slug: faction,
+    icon: `data/assets/factions/${faction}.webp`,
     ...FACTION_METADATA[faction],
   };
 });
@@ -58,6 +63,12 @@ export const FACTION_NAVIGATION: FactionNavigationItem[] = FACTIONS.map((faction
   label: faction.shortName,
   route: `/factions/${faction.slug}`,
 }));
+
+const FACTIONS_BY_ID = new Map(FACTIONS.map((faction) => [faction.id, faction]));
+
+export function getFaction(id: HeroFaction): Faction {
+  return FACTIONS_BY_ID.get(id)!;
+}
 
 export function getFactionBySlug(slug: string): Faction | undefined {
   return FACTIONS.find((faction) => faction.slug === slug);
