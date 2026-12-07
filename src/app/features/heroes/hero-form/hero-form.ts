@@ -1,6 +1,15 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { catchError, of } from 'rxjs';
 import {
   HERO_FACTION_OPTIONS,
   HERO_TIER_OPTIONS,
@@ -30,41 +39,27 @@ export class HeroForm {
   readonly submitHero = output<HeroDraft>();
   readonly cancelled = output<void>();
 
+  readonly showInvalid = signal(false);
+
   readonly factionOptions = HERO_FACTION_OPTIONS;
   readonly tierOptions = HERO_TIER_OPTIONS;
   readonly typeOptions = HERO_TYPE_OPTIONS;
 
-  // Suggested values for the closed-vocabulary fields — the game rarely
-  // introduces genuinely new stigmata/collections/artifacts/gems, so these
-  // are derived from every hero already in Firestore rather than hardcoded.
-  readonly stigmaOptions = toSignal(
-    this.heroService.getDistinctValues((hero) => [...hero.stigmataFourSet, ...hero.stigmataTwoSet]),
-    { initialValue: [] },
-  );
-  readonly collectionOptions = toSignal(
-    this.heroService.getDistinctValues((hero) => hero.collections),
-    { initialValue: [] },
-  );
-  readonly artifactOptions = toSignal(
-    this.heroService.getDistinctValues((hero) => hero.artifacts),
-    {
-      initialValue: [],
-    },
-  );
-  readonly gemOptions = toSignal(
-    this.heroService.getDistinctValues((hero) => hero.gems),
-    {
-      initialValue: [],
-    },
-  );
+  readonly stigmaOptions = this.valuesInUse((hero) => [
+    ...hero.stigmataFourSet,
+    ...hero.stigmataTwoSet,
+  ]);
+  readonly collectionOptions = this.valuesInUse((hero) => hero.collections);
+  readonly artifactOptions = this.valuesInUse((hero) => hero.artifacts);
+  readonly gemOptions = this.valuesInUse((hero) => hero.gems);
 
   readonly form = this.fb.group({
-    name: this.fb.control('', { validators: [Validators.required] }),
+    name: this.fb.control('', { validators: [Validators.required, Validators.pattern(/\S/)] }),
     title: this.fb.control(''),
     faction: this.fb.control<HeroFaction | ''>('', { validators: [Validators.required] }),
     types: this.fb.control<HeroType[]>([]),
     tier: this.fb.control<HeroTier | ''>('', { validators: [Validators.required] }),
-    minimumRelics: this.fb.control<number | null>(null),
+    minimumRelics: this.fb.control<number | null>(null, { validators: [Validators.min(0)] }),
     minimumExclusiveEquipment: this.fb.control(0, {
       validators: [Validators.required, Validators.min(0)],
     }),
@@ -83,10 +78,6 @@ export class HeroForm {
   private initializedSlug: string | undefined;
 
   constructor() {
-    // hero() comes from a live Firestore listener, which can re-emit the same
-    // document (e.g. cache-then-server snapshots) while the user is mid-edit.
-    // Only (re)initialize the form when the hero identity actually changes, so
-    // those re-emissions don't clobber in-progress, unsaved input.
     effect(() => {
       const hero = this.hero();
 
@@ -137,6 +128,7 @@ export class HeroForm {
   onSubmit(): void {
     if (this.form.invalid || this.hasNoTypeSelected) {
       this.form.markAllAsTouched();
+      this.showInvalid.set(true);
       return;
     }
 
@@ -163,5 +155,12 @@ export class HeroForm {
     };
 
     this.submitHero.emit(draft);
+  }
+
+  private valuesInUse(selector: (hero: Hero) => string[]) {
+    return toSignal(
+      this.heroService.getDistinctValues(selector).pipe(catchError(() => of([] as string[]))),
+      { initialValue: [] },
+    );
   }
 }

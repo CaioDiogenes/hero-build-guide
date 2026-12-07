@@ -1,17 +1,3 @@
-// Manages the Firestore /editors allowlist that firestore.rules checks before
-// allowing hero writes (see isEditor() in firestore.rules). Editors are looked
-// up by email via Firebase Auth, then granted/revoked by adding/removing a doc
-// at editors/{uid} — this collection is not client-writable, so this script
-// (or the Firebase console) is the only way to change who can edit.
-//
-// Usage:
-//   GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account.json node scripts/manage-editors.mjs add someone@example.com
-//   GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account.json node scripts/manage-editors.mjs remove someone@example.com
-//   GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account.json node scripts/manage-editors.mjs list
-//
-// Note: a person must have signed into the app at least once (so a Firebase
-// Auth user record exists for their email) before they can be added.
-
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
 import { initFirebaseAdmin } from './firebase-admin.mjs';

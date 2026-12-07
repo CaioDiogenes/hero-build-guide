@@ -65,6 +65,8 @@
 
   &__clear {
     align-self: end;
+
+    white-space: nowrap;
   }
 }
 
@@ -78,7 +80,13 @@
   }
 }
 
-@include respond-min(1150px) {
+@include respond-min(1000px) {
+  .hero-filters {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  }
+}
+
+@include respond-min(1400px) {
   .hero-filters {
     grid-template-columns: minmax(15rem, 2fr) repeat(4, minmax(8rem, 1fr)) auto;
   }

@@ -1,11 +1,36 @@
 import { IsActiveMatchOptions } from '@angular/router';
 
-// routerLinkActive options for links to the home page (the hero directory): only
-// an exact "/" counts, but directory filters in the query string (?search=,
-// ?faction=, …) must not switch the highlight off.
+export interface NavigationLink {
+  label: string;
+  route: string;
+  activeOptions: IsActiveMatchOptions | { exact: boolean };
+}
+
 export const HOME_LINK_ACTIVE_OPTIONS: IsActiveMatchOptions = {
   paths: 'exact',
   queryParams: 'ignored',
   matrixParams: 'ignored',
   fragment: 'ignored',
 };
+
+const section = (label: string, route: string): NavigationLink => ({
+  label,
+  route,
+  activeOptions: { exact: false },
+});
+
+export const MAIN_LINKS: NavigationLink[] = [
+  { label: 'All heroes', route: '/', activeOptions: HOME_LINK_ACTIVE_OPTIONS },
+  section('Match draft', '/match-draft'),
+  section('Tools', '/tools'),
+];
+
+export const GUIDE_LINKS: NavigationLink[] = [
+  { label: 'Guide library', route: '/guide', activeOptions: { exact: true } },
+  section('Introduction', '/about'),
+  section('Team building', '/guide/team-building'),
+  section('A-Hero PVE', '/guide/a-hero-pve'),
+  section('CC and DOT', '/guide/cc-dot'),
+  section('Acronyms and FAQ', '/guide/acronyms-faq'),
+  section('Credits', '/guide/credits'),
+];

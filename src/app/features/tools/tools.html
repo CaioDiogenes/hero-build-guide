@@ -1,0 +1,37 @@
+<section class="tools page-container">
+  <header>
+    <h1>Tools</h1>
+    <p>Search for a hero or weapon to see what you still need to upgrade it.</p>
+  </header>
+
+  <app-item-search #search [items]="items()" (chosen)="select($event)" />
+
+  @if (heroes() === undefined && !selected()) {
+    <app-status-message type="loading" title="Loading heroes" />
+  } @else if (heroes() === null) {
+    <app-status-message
+      type="error"
+      title="Unable to load heroes"
+      message="Weapons still work. Reload the page to try again."
+    />
+  }
+
+  @if (selected(); as item) {
+    <div class="tools__selected">
+      @if (item.image) {
+        <img [src]="item.image" alt="" width="64" height="64" />
+      }
+      <h2>{{ item.name }}</h2>
+      <span>{{ item.label }}</span>
+      <button type="button" class="button button--ghost" (click)="clear(); search.focus()">
+        Clear
+      </button>
+    </div>
+
+    @if (item.type === 'hero') {
+      <app-awakening-calculator [hero]="item" />
+    } @else {
+      <app-equipment-calculator [weapon]="item.id" [type]="item.type" />
+    }
+  }
+</section>

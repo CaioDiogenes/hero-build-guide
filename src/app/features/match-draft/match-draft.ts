@@ -1,6 +1,7 @@
 import { CdkDrag, CdkDragDrop, CdkDropList, CdkDropListGroup } from '@angular/cdk/drag-drop';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, of } from 'rxjs';
 
 import { FACTIONS } from '../../core/constants/factions';
 import { DraftHero } from '../../core/models/draft-hero.model';
@@ -22,11 +23,6 @@ import { DraftRoster } from './draft-roster/draft-roster';
 import { DraftTeamTabs } from './draft-team-tabs/draft-team-tabs';
 import { DragPayload, DropTarget, SlotRef } from './match-draft.types';
 
-// Match draft board (/match-draft): per team tab, the enemy formation on top and the
-// counter formation below, mirroring the in-game match screen. Anyone can view;
-// editors (AuthService.isEditor$, enforced again by firestore.rules) get Edit mode:
-// drag heroes from the roster onto slots, between slots to swap, or back onto the
-// roster to remove. Clicking a slot then a roster hero does the same without dragging.
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-match-draft',
@@ -42,13 +38,15 @@ import { DragPayload, DropTarget, SlotRef } from './match-draft.types';
   ],
   templateUrl: './match-draft.html',
   styleUrl: './match-draft.scss',
+  host: {
+    '(window:beforeunload)': 'onBeforeUnload($event)',
+  },
 })
 export class MatchDraft {
   private readonly lineupService = inject(LineupService);
 
   readonly sides: readonly LineupSide[] = ['enemy', 'ally'];
   readonly factions = FACTIONS;
-  /** Row order per side, so each front row (slots 0–2) sits next to the VS line. */
   readonly rows: Record<LineupSide, number[][]> = {
     enemy: [
       [3, 4, 5],
@@ -64,12 +62,11 @@ export class MatchDraft {
   readonly heroes = toSignal(inject(DraftHeroService).draftHeroes$, {
     initialValue: [] as DraftHero[],
   });
-  readonly lineups = toSignal(this.lineupService.lineups$);
+  readonly lineups = toSignal(this.lineupService.lineups$.pipe(catchError(() => of(null))));
 
   readonly activeTeam = signal<LineupTeamId>('1');
   readonly draft = signal<Lineup | null>(null);
   readonly selectedSlot = signal<SlotRef | null>(null);
-  /** Slot whose artifact picker is open. */
   readonly equipSlot = signal<SlotRef | null>(null);
   readonly saving = signal(false);
   readonly saveError = signal<string | null>(null);
@@ -84,7 +81,6 @@ export class MatchDraft {
     this.lineups()?.find((lineup) => lineup.id === this.activeTeam()),
   );
 
-  /** What the board shows: the working copy while editing, otherwise the saved draft. */
   readonly lineup = computed(() => this.draft() ?? this.savedLineup());
 
   readonly isEmpty = computed(() => {
@@ -100,7 +96,6 @@ export class MatchDraft {
     return !!draft && !!saved && JSON.stringify(draft) !== JSON.stringify(saved);
   });
 
-  /** Faction head-count per side, shown beside the VS line (faction bonuses). */
   readonly factionCounts = computed(() => {
     const lineup = this.lineup();
     const count = (formation: Formation) =>
@@ -126,8 +121,6 @@ export class MatchDraft {
   slugAt(side: LineupSide, index: number): string | null {
     return this.slotAt(side, index)?.hero ?? null;
   }
-
-  // --- equipment ---------------------------------------------------------------
 
   openEquip(side: LineupSide, index: number): void {
     if (this.editing() && this.slugAt(side, index)) {
@@ -186,14 +179,24 @@ export class MatchDraft {
   cancelEditing(): void {
     this.draft.set(null);
     this.selectedSlot.set(null);
+    this.equipSlot.set(null);
     this.saveError.set(null);
+  }
+
+  canLeave(): boolean {
+    return !this.dirty() || confirm('Leave without saving this draft?');
+  }
+
+  onBeforeUnload(event: BeforeUnloadEvent): void {
+    if (this.dirty()) {
+      event.preventDefault();
+    }
   }
 
   async save(): Promise<void> {
     const draft = this.draft();
-    const saved = this.savedLineup();
 
-    if (!draft || !saved) {
+    if (!draft) {
       return;
     }
 
@@ -201,7 +204,7 @@ export class MatchDraft {
     this.saveError.set(null);
 
     try {
-      await this.lineupService.saveLineup(saved, draft);
+      await this.lineupService.saveLineup(draft);
       this.cancelEditing();
     } catch (error) {
       console.error('Saving lineup failed', error);
@@ -218,8 +221,6 @@ export class MatchDraft {
   updateNotes(notes: string): void {
     this.update((lineup) => (lineup.notes = notes));
   }
-
-  // --- drag & drop -----------------------------------------------------------
 
   slotTarget(side: LineupSide, index: number): DropTarget {
     return { side, index };
@@ -238,8 +239,6 @@ export class MatchDraft {
     }
   }
 
-  // --- click-to-place (keyboard / no-drag fallback) ---------------------------
-
   onSlotClick(side: LineupSide, index: number): void {
     if (!this.editing()) {
       return;
@@ -248,7 +247,6 @@ export class MatchDraft {
     const selected = this.selectedSlot();
 
     if (selected && !(selected.side === side && selected.index === index)) {
-      // Second slot clicked: move/swap the selected slot's hero here.
       const slug = this.slugAt(selected.side, selected.index);
 
       if (slug) {
@@ -273,9 +271,6 @@ export class MatchDraft {
     this.update((lineup) => (lineup[slot.side][slot.index] = null));
   }
 
-  // From the roster: put a new copy of the hero in the target slot, replacing whatever was
-  // there (the same hero may fill several slots, e.g. 5 Wolf + 1 Einstein). Between slots:
-  // swap. Slots move as a whole, so a hero's equipped artifact goes with them.
   private place(slug: string, from: SlotRef | null, target: SlotRef): void {
     this.update((lineup) => {
       const targetFormation = lineup[target.side];

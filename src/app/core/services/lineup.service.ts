@@ -1,12 +1,11 @@
 import { Injectable, Injector, inject, runInInjectionContext } from '@angular/core';
 import {
   Firestore,
-  addDoc,
   collection,
   collectionData,
   doc,
+  runTransaction,
   serverTimestamp,
-  setDoc,
 } from '@angular/fire/firestore';
 import { Auth } from '@angular/fire/auth';
 import { Observable, map, shareReplay } from 'rxjs';
@@ -19,10 +18,6 @@ import {
   createEmptyLineup,
 } from '../models/lineup.model';
 
-// Match drafts live in Firestore `lineups/{teamId}` — publicly readable, writable only
-// by allowlisted editors (firestore.rules re-checks `editors/{uid}` exactly as for
-// heroes). Like HeroService, every save also appends to an audit collection
-// (`lineupEdits`), since there is no review step.
 @Injectable({
   providedIn: 'root',
 })
@@ -31,7 +26,6 @@ export class LineupService {
   private readonly auth = inject(Auth);
   private readonly injector = inject(Injector);
 
-  /** Always all LINEUP_TEAM_IDS in order; teams never saved yet come back empty. */
   readonly lineups$: Observable<Lineup[]> = this.run(() =>
     collectionData(collection(this.firestore, 'lineups'), { idField: 'id' }),
   ).pipe(
@@ -43,21 +37,28 @@ export class LineupService {
     shareReplay({ bufferSize: 1, refCount: true }),
   );
 
-  async saveLineup(previous: Lineup, next: Lineup): Promise<void> {
-    const { id, ...data } = normalize(next);
-    const editor = this.auth.currentUser;
+  saveLineup(lineup: Lineup): Promise<void> {
+    const { id, ...data } = normalize(lineup);
 
-    await this.run(() => setDoc(doc(this.firestore, 'lineups', id), data));
-    await this.run(() =>
-      addDoc(collection(this.firestore, 'lineupEdits'), {
-        lineupId: id,
-        editorUid: editor?.uid ?? null,
-        editorEmail: editor?.email ?? null,
-        previousValue: normalize(previous),
-        newValue: normalize(next),
-        timestamp: serverTimestamp(),
-      }),
-    );
+    return this.run(() => {
+      const lineupRef = doc(this.firestore, 'lineups', id);
+      const editRef = doc(collection(this.firestore, 'lineupEdits'));
+      const editor = this.auth.currentUser;
+
+      return runTransaction(this.firestore, async (transaction) => {
+        const live = await transaction.get(lineupRef);
+
+        transaction.set(lineupRef, data);
+        transaction.set(editRef, {
+          lineupId: id,
+          editorUid: editor?.uid ?? null,
+          editorEmail: editor?.email ?? null,
+          previousValue: live.data() ?? null,
+          newValue: data,
+          timestamp: serverTimestamp(),
+        });
+      });
+    });
   }
 
   private run<T>(fn: () => T): T {
@@ -65,9 +66,6 @@ export class LineupService {
   }
 }
 
-// Pads/trims formations to exactly LINEUP_SLOT_COUNT, drops empty `notes`/`artifact`
-// (Firestore rejects `undefined`), and upgrades drafts saved before equipment existed,
-// whose slots were bare hero-slug strings.
 function normalize(lineup: Lineup): Lineup {
   const toSlot = (value: DraftSlot | string | null | undefined): DraftSlot | null => {
     if (!value) {

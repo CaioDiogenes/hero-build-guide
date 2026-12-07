@@ -27,8 +27,6 @@ function setup(guide: unknown) {
 describe('DraftHeroService', () => {
   it('merges regular heroes and A-heroes into one draftable list', async () => {
     const service = setup(of({ heroes: aHeroes }));
-    // The list first emits before the A-hero guide loads; both sources complete here,
-    // so the last emission is the fully merged list.
     const all = await lastValueFrom(service.draftHeroes$);
 
     expect(all.map((hero) => hero.slug)).toEqual([

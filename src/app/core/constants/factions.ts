@@ -1,13 +1,6 @@
 import { Faction, HeroFaction } from '../models/faction.model';
 import heroTaxonomy from './hero-taxonomy.json';
 
-// Display metadata for each faction — the single place for a faction's name,
-// description and icon. Icons are the in-game emblems at
-// public/data/assets/factions/<slug>.webp (rendered by shared/components/faction-icon). Colors live
-// alongside the other design tokens as `--faction-<slug>` in _variables.scss and
-// are applied via `[data-faction]` + the faction-variants() mixin. The canonical
-// set of factions lives in hero-taxonomy.json, which scripts/validate-heroes.mjs
-// also reads, so the two never drift apart.
 const FACTION_METADATA: Record<HeroFaction, Omit<Faction, 'id' | 'slug' | 'icon'>> = {
   superman: {
     name: 'Superman Faction',

@@ -1,15 +1,15 @@
 import { Injectable, Injector, inject, runInInjectionContext } from '@angular/core';
+import { Auth } from '@angular/fire/auth';
 import {
   Firestore,
-  addDoc,
   collection,
   collectionData,
   doc,
+  runTransaction,
   serverTimestamp,
-  setDoc,
 } from '@angular/fire/firestore';
-import { Auth } from '@angular/fire/auth';
-import { map, shareReplay, switchMap, take, Observable } from 'rxjs';
+import { Observable, map, shareReplay } from 'rxjs';
+
 import { HeroFaction } from '../models/faction.model';
 import { HeroNavigation } from '../models/hero-navigation.model';
 import { Hero } from '../models/hero.model';
@@ -23,19 +23,14 @@ export class HeroService {
   private readonly injector = inject(Injector);
 
   private readonly heroes$ = collectionData(collection(this.firestore, 'heroes')).pipe(
-    map((heroes) => heroes as Hero[]),
-    shareReplay({
-      bufferSize: 1,
-      refCount: true,
-    }),
+    map((heroes) =>
+      (heroes as Hero[]).sort((first, second) => first.name.localeCompare(second.name)),
+    ),
+    shareReplay({ bufferSize: 1, refCount: true }),
   );
 
   getHeroes(): Observable<Hero[]> {
     return this.heroes$;
-  }
-
-  getHeroBySlug(slug: string): Observable<Hero | undefined> {
-    return this.heroes$.pipe(map((heroes) => heroes.find((hero) => hero.slug === slug)));
   }
 
   getHeroesByFaction(faction: HeroFaction): Observable<Hero[]> {
@@ -44,94 +39,66 @@ export class HeroService {
 
   getDistinctValues(selector: (hero: Hero) => string[]): Observable<string[]> {
     return this.heroes$.pipe(
-      map((heroes) => {
-        const values = new Set<string>();
-
-        for (const hero of heroes) {
-          for (const value of selector(hero)) {
-            values.add(value);
-          }
-        }
-
-        return [...values].sort((first, second) => first.localeCompare(second));
-      }),
+      map((heroes) =>
+        [...new Set(heroes.flatMap(selector))].sort((first, second) => first.localeCompare(second)),
+      ),
     );
   }
 
   getHeroNavigationBySlug(slug: string): Observable<HeroNavigation | undefined> {
     return this.heroes$.pipe(
       map((heroes) => {
-        const sortedHeroes = [...heroes].sort((first, second) =>
-          first.name.localeCompare(second.name),
-        );
+        const index = heroes.findIndex((hero) => hero.slug === slug);
 
-        const currentIndex = sortedHeroes.findIndex((hero) => hero.slug === slug);
+        return index === -1
+          ? undefined
+          : {
+              hero: heroes[index],
+              previousHero: heroes[index - 1],
+              nextHero: heroes[index + 1],
+            };
+      }),
+    );
+  }
 
-        if (currentIndex === -1) {
-          return undefined;
+  addHero(hero: Hero): Promise<boolean> {
+    return this.write(hero, true);
+  }
+
+  updateHero(hero: Hero): Promise<boolean> {
+    return this.write(hero, false);
+  }
+
+  private write(hero: Hero, isNew: boolean): Promise<boolean> {
+    return runInInjectionContext(this.injector, () => {
+      const heroRef = doc(this.firestore, 'heroes', hero.slug);
+      const editRef = doc(collection(this.firestore, 'heroEdits'));
+      const editor = this.auth.currentUser;
+      const newValue = stripUndefined(hero);
+
+      return runTransaction(this.firestore, async (transaction) => {
+        const live = await transaction.get(heroRef);
+
+        if (live.exists() === isNew) {
+          return false;
         }
 
-        return {
-          hero: sortedHeroes[currentIndex],
+        transaction.set(heroRef, newValue);
+        transaction.set(editRef, {
+          heroSlug: hero.slug,
+          editorUid: editor?.uid ?? null,
+          editorEmail: editor?.email ?? null,
+          previousValue: live.data() ?? null,
+          newValue,
+          timestamp: serverTimestamp(),
+        });
 
-          previousHero: currentIndex > 0 ? sortedHeroes[currentIndex - 1] : undefined,
-
-          nextHero:
-            currentIndex < sortedHeroes.length - 1 ? sortedHeroes[currentIndex + 1] : undefined,
-        };
-      }),
-    );
-  }
-
-  addHero(hero: Hero): Observable<void> {
-    return this.heroes$.pipe(
-      take(1),
-      switchMap(async () => {
-        await this.run(() =>
-          setDoc(doc(this.firestore, 'heroes', hero.slug), stripUndefined(hero)),
-        );
-        await this.logEdit(hero.slug, undefined, hero);
-      }),
-    );
-  }
-
-  updateHero(slug: string, hero: Hero): Observable<void> {
-    return this.getHeroBySlug(slug).pipe(
-      take(1),
-      switchMap(async (previousHero) => {
-        await this.run(() => setDoc(doc(this.firestore, 'heroes', slug), stripUndefined(hero)));
-        await this.logEdit(slug, previousHero, hero);
-      }),
-    );
-  }
-
-  private async logEdit(
-    heroSlug: string,
-    previousValue: Hero | undefined,
-    newValue: Hero,
-  ): Promise<void> {
-    const editor = this.auth.currentUser;
-
-    await this.run(() =>
-      addDoc(collection(this.firestore, 'heroEdits'), {
-        heroSlug,
-        editorUid: editor?.uid ?? null,
-        editorEmail: editor?.email ?? null,
-        previousValue: previousValue ? stripUndefined(previousValue) : null,
-        newValue: stripUndefined(newValue),
-        timestamp: serverTimestamp(),
-      }),
-    );
-  }
-
-  private run<T>(fn: () => T): T {
-    return runInInjectionContext(this.injector, fn);
+        return true;
+      });
+    });
   }
 }
 
-// Firestore rejects literal `undefined` field values — Hero's optional fields
-// (title, placement, minimumRelics, notes) are built as `undefined` rather than
-// omitted, so writes need this before hitting setDoc()/addDoc().
 function stripUndefined<T extends object>(value: T): Partial<T> {
   return Object.fromEntries(
     Object.entries(value).filter(([, fieldValue]) => fieldValue !== undefined),

@@ -1,0 +1,65 @@
+<section class="calculator" aria-label="Weapon upgrade calculator">
+  <div class="filter-bar calculator__fields">
+    <div>
+      <label for="equipment-from">Current level</label>
+      <select #from id="equipment-from" (change)="setFrom(from.value)">
+        @for (level of currentLevels; track level) {
+          <option [value]="level" [selected]="level === progress().from">{{ level }}</option>
+        }
+      </select>
+    </div>
+
+    <div>
+      <label for="equipment-to">Target level</label>
+      <select #to id="equipment-to" (change)="setTo(to.value)">
+        @for (level of targetLevels(); track level) {
+          <option [value]="level" [selected]="level === progress().to">{{ level }}</option>
+        }
+      </select>
+    </div>
+
+    <div>
+      <label for="equipment-owned">{{ material() }} owned</label>
+      <input
+        #ownedInput
+        id="equipment-owned"
+        type="number"
+        min="0"
+        inputmode="numeric"
+        [value]="owned()"
+        (input)="setOwned(ownedInput.value)"
+      />
+    </div>
+  </div>
+
+  <div class="calculator__totals" aria-live="polite">
+    <p>
+      <span>{{ material() }} missing</span>
+      <strong>{{ total().missing | number }}</strong>
+      <small>of {{ total().needed | number }} needed</small>
+    </p>
+  </div>
+
+  <details class="calculator__details">
+    <summary>Cost per level</summary>
+
+    <table class="calculator__table">
+      <thead>
+        <tr>
+          <th scope="col">Level</th>
+          <th scope="col">Needs</th>
+          <th scope="col">Missing</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (step of steps(); track step.level) {
+          <tr [class.calculator__row--ready]="step.missing === 0">
+            <th scope="row">{{ step.level }}</th>
+            <td>{{ step.needed | number }}</td>
+            <td>{{ step.missing ? (step.missing | number) : 'Ready' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </details>
+</section>

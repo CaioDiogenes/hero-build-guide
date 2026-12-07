@@ -9,8 +9,6 @@ import { HeroService } from '../core/services/hero.service';
 import { LineupService } from '../core/services/lineup.service';
 import { LINEUP_TEAM_IDS, createEmptyLineup } from '../core/models/lineup.model';
 
-// Stand-ins for the Firebase-backed services, so component specs never need a
-// real Firebase app/Auth/Firestore. Signed out, not an editor, no heroes.
 const fakeAuthService: Partial<AuthService> = {
   currentUser$: of(null),
   isEditor$: of(false),
@@ -20,12 +18,11 @@ const fakeAuthService: Partial<AuthService> = {
 
 const fakeHeroService: Partial<HeroService> = {
   getHeroes: () => of([]),
-  getHeroBySlug: () => of(undefined),
   getHeroesByFaction: () => of([]),
   getHeroNavigationBySlug: () => of(undefined),
   getDistinctValues: () => of([]),
-  addHero: () => of(undefined),
-  updateHero: () => of(undefined),
+  addHero: async () => true,
+  updateHero: async () => true,
 };
 
 const fakeLineupService: Partial<LineupService> = {

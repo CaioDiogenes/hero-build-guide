@@ -1,24 +1,18 @@
 <aside class="sidebar">
   <nav class="sidebar__navigation" aria-label="Guide navigation">
     <section class="sidebar__section">
-      <p class="sidebar__section-title">Guide</p>
+      <p class="sidebar__section-title">Explore</p>
 
-      <a
-        routerLink="/"
-        routerLinkActive="sidebar__link--active"
-        [routerLinkActiveOptions]="homeLinkActiveOptions"
-        class="sidebar__link"
-      >
-        All heroes
-      </a>
-
-      <a routerLink="/match-draft" routerLinkActive="sidebar__link--active" class="sidebar__link">
-        Match draft
-      </a>
-
-      <a routerLink="/about" routerLinkActive="sidebar__link--active" class="sidebar__link">
-        About the guide
-      </a>
+      @for (link of mainLinks; track link.route) {
+        <a
+          [routerLink]="link.route"
+          routerLinkActive="sidebar__link--active"
+          [routerLinkActiveOptions]="link.activeOptions"
+          class="sidebar__link"
+        >
+          {{ link.label }}
+        </a>
+      }
     </section>
 
     <section class="sidebar__section">
@@ -38,72 +32,19 @@
     </section>
 
     <section class="sidebar__section">
-      <p class="sidebar__section-title">Development</p>
-
-      <a routerLink="/style-guide" routerLinkActive="sidebar__link--active" class="sidebar__link">
-        Style guide
-      </a>
-    </section>
-
-    <section class="sidebar__section">
       <p class="sidebar__section-title">Guide</p>
 
-      <a
-        routerLink="/guide"
-        routerLinkActive="sidebar__link--active"
-        [routerLinkActiveOptions]="{ exact: true }"
-        class="sidebar__link"
-      >
-        Guide library
-      </a>
-
-      <a
-        routerLink="/about"
-        routerLinkActive="sidebar__link--active"
-        class="sidebar__link sidebar__link--nested"
-      >
-        Introduction
-      </a>
-
-      <a
-        routerLink="/guide/team-building"
-        routerLinkActive="sidebar__link--active"
-        class="sidebar__link sidebar__link--nested"
-      >
-        Team building
-      </a>
-
-      <a
-        routerLink="/guide/a-hero-pve"
-        routerLinkActive="sidebar__link--active"
-        class="sidebar__link sidebar__link--nested"
-      >
-        A-Hero PVE
-      </a>
-
-      <a
-        routerLink="/guide/cc-dot"
-        routerLinkActive="sidebar__link--active"
-        class="sidebar__link sidebar__link--nested"
-      >
-        CC and DOT
-      </a>
-
-      <a
-        routerLink="/guide/acronyms-faq"
-        routerLinkActive="sidebar__link--active"
-        class="sidebar__link sidebar__link--nested"
-      >
-        Acronyms and FAQ
-      </a>
-
-      <a
-        routerLink="/guide/credits"
-        routerLinkActive="sidebar__link--active"
-        class="sidebar__link sidebar__link--nested"
-      >
-        Credits
-      </a>
+      @for (link of guideLinks; track link.route; let first = $first) {
+        <a
+          [routerLink]="link.route"
+          routerLinkActive="sidebar__link--active"
+          [routerLinkActiveOptions]="link.activeOptions"
+          class="sidebar__link"
+          [class.sidebar__link--nested]="!first"
+        >
+          {{ link.label }}
+        </a>
+      }
     </section>
   </nav>
 </aside>

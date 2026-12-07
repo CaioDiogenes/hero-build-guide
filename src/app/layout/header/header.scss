@@ -12,8 +12,6 @@
   border-bottom: 1px solid var(--color-border);
   backdrop-filter: blur(14px);
 
-  // Mobile: brand + menu button, search on its own row below.
-  // Desktop: brand | nav with the search right under it | auth.
   &__content {
     display: grid;
     grid-template-areas:

@@ -1,20 +1,7 @@
-import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { readLocalHeroes } from './hero-data.mjs';
 
-const factions = ['superman', 'technology', 'dark', 'nature', 'god', 'universe'];
+const heroes = await readLocalHeroes();
 
-const heroes = [];
-
-for (const faction of factions) {
-  const path = resolve(`public/data/heroes/${faction}.json`);
-
-  const data = JSON.parse(await readFile(path, 'utf8'));
-
-  heroes.push(...data);
-}
-
-const sortedHeroes = heroes.sort((first, second) => first.name.localeCompare(second.name));
-
-for (const hero of sortedHeroes) {
+for (const hero of heroes.sort((first, second) => first.name.localeCompare(second.name))) {
   console.log(`/heroes/${hero.slug}`);
 }

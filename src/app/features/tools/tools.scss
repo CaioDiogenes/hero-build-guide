@@ -1,0 +1,46 @@
+@use 'mixins' as *;
+
+.tools {
+  display: grid;
+  gap: var(--space-5);
+
+  h1 {
+    margin-bottom: var(--space-2);
+  }
+
+  header p {
+    margin: 0;
+  }
+
+  &__selected {
+    @include card-surface;
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+
+    min-height: 6rem;
+    padding: var(--space-4) var(--space-5);
+
+    img {
+      width: 4rem;
+      height: 4rem;
+
+      border-radius: var(--radius-md);
+      object-fit: contain;
+    }
+
+    h2 {
+      margin: 0;
+
+      font-size: 1.2rem;
+    }
+
+    span {
+      margin-left: auto;
+
+      color: var(--color-text-muted);
+      font-size: 0.85rem;
+    }
+  }
+}

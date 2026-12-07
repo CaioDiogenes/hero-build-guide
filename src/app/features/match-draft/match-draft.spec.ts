@@ -8,7 +8,6 @@ import { DragPayload, DropTarget } from './match-draft.types';
 
 const hero = (slug: string): DraftHero => ({ slug, name: slug, kind: 'hero', artifacts: [] });
 
-// Simulates a CDK drop of `payload` onto `target` — onDrop only reads these two fields.
 const drop = (target: DropTarget, payload: DragPayload) =>
   ({ container: { data: target }, item: { data: payload } }) as unknown as CdkDragDrop<
     DropTarget,
@@ -32,7 +31,6 @@ describe('MatchDraft', () => {
     component.startEditing();
   });
 
-  // Hero slug per slot (null when empty).
   const ally = () => component.lineup()!.ally.map((slot) => slot?.hero ?? null);
   const enemy = () => component.lineup()!.enemy.map((slot) => slot?.hero ?? null);
 
@@ -62,7 +60,6 @@ describe('MatchDraft', () => {
     expect(ally()[4]).toBe('anna');
     expect(enemy()[0]).toBe('anna');
 
-    // Dropping onto a filled slot replaces only that slot.
     component.onDrop(drop({ side: 'ally', index: 4 }, { slug: 'zeus', from: null }));
     expect(ally()[0]).toBe('anna');
     expect(ally()[4]).toBe('zeus');
@@ -114,6 +111,20 @@ describe('MatchDraft', () => {
     component.onEquipChosen(null);
 
     expect(component.slotAt('ally', 0)).toEqual({ hero: 'anna' });
+  });
+
+  it('asks before leaving only when there are unsaved changes', () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+
+    expect(component.canLeave()).toBe(true);
+    expect(confirm).not.toHaveBeenCalled();
+
+    component.onRosterClick(hero('anna'));
+    expect(component.canLeave()).toBe(false);
+
+    component.cancelEditing();
+    expect(component.canLeave()).toBe(true);
+    confirm.mockRestore();
   });
 
   it('does not open the picker for an empty slot', () => {

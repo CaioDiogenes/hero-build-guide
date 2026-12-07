@@ -34,33 +34,17 @@
       </div>
 
       <nav class="mobile-navigation__links">
-        <a
-          routerLink="/"
-          routerLinkActive="mobile-navigation__link--active"
-          [routerLinkActiveOptions]="homeLinkActiveOptions"
-          class="mobile-navigation__link"
-          (click)="close()"
-        >
-          All heroes
-        </a>
-
-        <a
-          routerLink="/match-draft"
-          routerLinkActive="mobile-navigation__link--active"
-          class="mobile-navigation__link"
-          (click)="close()"
-        >
-          Match draft
-        </a>
-
-        <a
-          routerLink="/about"
-          routerLinkActive="mobile-navigation__link--active"
-          class="mobile-navigation__link"
-          (click)="close()"
-        >
-          About
-        </a>
+        @for (link of mainLinks; track link.route) {
+          <a
+            [routerLink]="link.route"
+            routerLinkActive="mobile-navigation__link--active"
+            [routerLinkActiveOptions]="link.activeOptions"
+            class="mobile-navigation__link"
+            (click)="close()"
+          >
+            {{ link.label }}
+          </a>
+        }
 
         <p class="mobile-navigation__section-title">Factions</p>
 
@@ -79,69 +63,17 @@
 
         <p class="mobile-navigation__section-title">Guide</p>
 
-        <a
-          routerLink="/guide"
-          routerLinkActive="mobile-navigation__link--active"
-          [routerLinkActiveOptions]="{ exact: true }"
-          class="mobile-navigation__link"
-          (click)="close()"
-        >
-          Guide library
-        </a>
-
-        <a
-          routerLink="/about"
-          routerLinkActive="mobile-navigation__link--active"
-          class="mobile-navigation__link"
-          (click)="close()"
-        >
-          Introduction
-        </a>
-
-        <a
-          routerLink="/guide/team-building"
-          routerLinkActive="mobile-navigation__link--active"
-          class="mobile-navigation__link"
-          (click)="close()"
-        >
-          Team building
-        </a>
-
-        <a
-          routerLink="/guide/a-hero-pve"
-          routerLinkActive="mobile-navigation__link--active"
-          class="mobile-navigation__link"
-          (click)="close()"
-        >
-          A-Hero PVE
-        </a>
-
-        <a
-          routerLink="/guide/cc-dot"
-          routerLinkActive="mobile-navigation__link--active"
-          class="mobile-navigation__link"
-          (click)="close()"
-        >
-          CC and DOT
-        </a>
-
-        <a
-          routerLink="/guide/acronyms-faq"
-          routerLinkActive="mobile-navigation__link--active"
-          class="mobile-navigation__link"
-          (click)="close()"
-        >
-          Acronyms and FAQ
-        </a>
-
-        <a
-          routerLink="/guide/credits"
-          routerLinkActive="mobile-navigation__link--active"
-          class="mobile-navigation__link"
-          (click)="close()"
-        >
-          Credits
-        </a>
+        @for (link of guideLinks; track link.route) {
+          <a
+            [routerLink]="link.route"
+            routerLinkActive="mobile-navigation__link--active"
+            [routerLinkActiveOptions]="link.activeOptions"
+            class="mobile-navigation__link"
+            (click)="close()"
+          >
+            {{ link.label }}
+          </a>
+        }
       </nav>
     </aside>
   </div>

@@ -50,8 +50,6 @@
 
     box-shadow: var(--shadow-md), var(--shadow-glow);
 
-    // Lift everything except the backdrop above the blurred wallpaper + scrim
-    // so the blur never touches text/badges/buttons.
     > :not(.hero-detail__backdrop) {
       position: relative;
       z-index: 1;
@@ -70,9 +68,6 @@
     filter: blur(28px);
     opacity: 0.45;
 
-    // Darkening scrim over the blurred art so text stays readable regardless
-    // of how bright the underlying portrait is. Rendered inside the same
-    // filtered box on purpose - blurring a soft gradient is a no-op visually.
     &::after {
       content: '';
       position: absolute;

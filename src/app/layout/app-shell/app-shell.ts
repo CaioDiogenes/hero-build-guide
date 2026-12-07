@@ -31,6 +31,11 @@ export class AppShell {
       });
   }
 
+  skipToContent(event: Event, main: HTMLElement): void {
+    event.preventDefault();
+    main.focus();
+  }
+
   openMobileMenu(): void {
     this.mobileMenuOpen.set(true);
   }

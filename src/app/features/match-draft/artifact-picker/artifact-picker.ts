@@ -1,15 +1,13 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, of } from 'rxjs';
 
 import { DraftHero } from '../../../core/models/draft-hero.model';
 import { ArtifactImageService } from '../../../core/services/artifact-image.service';
 import { HeroService } from '../../../core/services/hero.service';
 import { Modal } from '../../../shared/components/modal/modal';
 
-// Dialog for equipping an artifact on a drafted hero: the hero's recommended artifacts
-// (from the guide, Hero.artifacts — none for A-heroes) first, then every other artifact
-// any hero uses.
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-artifact-picker',
@@ -23,12 +21,13 @@ export class ArtifactPicker {
   readonly hero = input.required<DraftHero>();
   readonly current = input<string | undefined>();
 
-  /** The chosen artifact, or null to unequip. */
   readonly chosen = output<string | null>();
   readonly closed = output<void>();
 
   private readonly allArtifacts = toSignal(
-    inject(HeroService).getDistinctValues((hero) => hero.artifacts),
+    inject(HeroService)
+      .getDistinctValues((hero) => hero.artifacts)
+      .pipe(catchError(() => of([] as string[]))),
     { initialValue: [] as string[] },
   );
 

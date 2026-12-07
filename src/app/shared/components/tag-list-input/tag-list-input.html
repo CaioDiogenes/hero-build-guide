@@ -20,14 +20,15 @@
   <div class="tag-list-input__editor">
     <div class="tag-list-input__input-wrap">
       <input
+        #draftInput
         type="text"
         class="tag-list-input__input"
-        [ngModel]="draft()"
-        (ngModelChange)="draft.set($event)"
+        [value]="draft()"
+        (input)="draft.set(draftInput.value)"
         [disabled]="disabled()"
         (keydown.enter)="$event.preventDefault(); addFromDraft()"
         (focus)="focused.set(true)"
-        (blur)="focused.set(false)"
+        (blur)="onBlur()"
         placeholder="Add and press Enter"
         autocomplete="off"
       />

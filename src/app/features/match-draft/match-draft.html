@@ -56,7 +56,6 @@
   @if (lineup(); as current) {
     <div class="match-draft__workspace" cdkDropListGroup>
       <div class="match-draft__board" [class.match-draft__board--editing]="editing()">
-        <!-- Formation template, rendered once per side -->
         @for (side of sides; track side) {
           @if (side === 'ally') {
             <div class="match-draft__versus" aria-hidden="true">
@@ -208,6 +207,8 @@
         />
       }
     }
+  } @else if (lineups() === null) {
+    <p class="match-draft__error" role="alert">The drafts could not be loaded.</p>
   } @else {
     <p class="match-draft__loading">Loading drafts…</p>
   }

@@ -126,6 +126,12 @@
     <app-tag-list-input formControlName="notes" />
   </div>
 
+  @if (showInvalid() && form.invalid) {
+    <p class="hero-form__error" role="alert">
+      Enter a name, faction and tier, and use 0 or more for equipment and relics.
+    </p>
+  }
+
   <div class="hero-form__actions">
     <button type="button" class="button button--ghost" (click)="cancelled.emit()">Cancel</button>
 

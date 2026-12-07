@@ -6,68 +6,116 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // Allowlist: only users with a doc at /editors/{uid} can write hero data.
-    // Managed via scripts/manage-editors.mjs (firebase-admin), never client-writable.
     function isEditor() {
       return isSignedIn() && exists(/databases/$(database)/documents/editors/$(request.auth.uid));
     }
 
-    // Hero data: publicly readable (the site itself needs no login to browse),
-    // writable only by allowlisted editors. There is no review queue — see
-    // /heroEdits below for the audit trail that offsets that risk.
+    function isText(value, maxLength) {
+      return value is string && value.size() > 0 && value.size() <= maxLength;
+    }
+
+    function isOptionalText(data, field, maxLength) {
+      return !(field in data) || isText(data[field], maxLength);
+    }
+
+    function isShortList(value) {
+      return value is list && value.size() <= 50;
+    }
+
+    function isCount(value) {
+      return value is number && value >= 0;
+    }
+
+    function isValidHero(hero, heroId) {
+      return hero.keys().hasOnly([
+          'id', 'slug', 'name', 'title', 'faction', 'types', 'tier', 'minimumRelics',
+          'minimumExclusiveEquipment', 'placement', 'statFocus', 'stigmataFourSet',
+          'stigmataTwoSet', 'collections', 'artifacts', 'generalTalentsPvp', 'gems',
+          'gemTalents', 'notes'
+        ])
+        && hero.slug == heroId
+        && hero.id == heroId
+        && heroId.size() <= 100
+        && heroId.matches('^[a-z0-9]+(-[a-z0-9]+)*$')
+        && isText(hero.name, 100)
+        && isOptionalText(hero, 'title', 200)
+        && isOptionalText(hero, 'placement', 200)
+        && hero.faction in ['superman', 'technology', 'dark', 'nature', 'god', 'universe']
+        && hero.tier in ['S+', 'S', 'A', 'B']
+        && hero.types is list
+        && hero.types.size() > 0
+        && hero.types.hasOnly([
+          'Tank', 'DPS', 'Support', 'Buffer', 'Debuffer', 'CC', 'Healer', 'True DMG',
+          'Holy DMG', 'DOT'
+        ])
+        && isCount(hero.minimumExclusiveEquipment)
+        && (!('minimumRelics' in hero) || isCount(hero.minimumRelics))
+        && isShortList(hero.statFocus)
+        && isShortList(hero.stigmataFourSet)
+        && isShortList(hero.stigmataTwoSet)
+        && isShortList(hero.collections)
+        && isShortList(hero.artifacts)
+        && isShortList(hero.generalTalentsPvp)
+        && isShortList(hero.gems)
+        && isShortList(hero.gemTalents)
+        && (!('notes' in hero) || isShortList(hero.notes));
+    }
+
+    function isValidSlot(slot) {
+      return slot == null
+        || (slot is map
+            && slot.keys().hasOnly(['hero', 'artifact'])
+            && isText(slot.hero, 100)
+            && isOptionalText(slot, 'artifact', 100));
+    }
+
+    function isValidFormation(formation) {
+      return formation is list
+        && formation.size() == 6
+        && isValidSlot(formation[0])
+        && isValidSlot(formation[1])
+        && isValidSlot(formation[2])
+        && isValidSlot(formation[3])
+        && isValidSlot(formation[4])
+        && isValidSlot(formation[5]);
+    }
+
+    function isOwnEdit(edit, subject) {
+      return edit.keys().hasOnly([
+          subject, 'editorUid', 'editorEmail', 'previousValue', 'newValue', 'timestamp'
+        ])
+        && isText(edit[subject], 100)
+        && edit.editorUid == request.auth.uid
+        && edit.timestamp == request.time;
+    }
+
     match /heroes/{heroId} {
       allow read: if true;
-
-      allow create, update: if isEditor()
-        && request.resource.data.slug == heroId
-        && request.resource.data.id is string && request.resource.data.id.size() > 0
-        && request.resource.data.slug is string && request.resource.data.slug.size() > 0
-        && request.resource.data.name is string && request.resource.data.name.size() > 0
-        && request.resource.data.faction in
-             ['superman', 'technology', 'dark', 'nature', 'god', 'universe']
-        && request.resource.data.tier in ['S+', 'S', 'A', 'B']
-        && request.resource.data.types is list
-        && request.resource.data.minimumExclusiveEquipment is number
-        && request.resource.data.minimumExclusiveEquipment >= 0;
-
+      allow create, update: if isEditor() && isValidHero(request.resource.data, heroId);
       allow delete: if false;
     }
 
-    // Append-only audit log written alongside every hero create/update
-    // (see HeroService.logEdit). No UI reads this yet; it exists so a bad
-    // edit can be traced and manually rolled back.
     match /heroEdits/{editId} {
-      allow create: if isEditor();
+      allow create: if isEditor() && isOwnEdit(request.resource.data, 'heroSlug');
       allow read, update, delete: if false;
     }
 
-    // Match drafts (one doc per team tab 1–5, see core/models/lineup.model.ts):
-    // publicly readable, writable only by allowlisted editors, and only in the
-    // exact shape the app writes — two 6-slot formations plus optional notes.
     match /lineups/{lineupId} {
       allow read: if true;
-
       allow create, update: if isEditor()
         && lineupId in ['1', '2', '3', '4', '5']
         && request.resource.data.keys().hasOnly(['enemy', 'ally', 'notes'])
-        && request.resource.data.enemy is list && request.resource.data.enemy.size() == 6
-        && request.resource.data.ally is list && request.resource.data.ally.size() == 6
-        && (!('notes' in request.resource.data)
-            || (request.resource.data.notes is string
-                && request.resource.data.notes.size() <= 2000));
-
+        && isValidFormation(request.resource.data.enemy)
+        && isValidFormation(request.resource.data.ally)
+        && isOptionalText(request.resource.data, 'notes', 2000);
       allow delete: if false;
     }
 
-    // Append-only audit log for lineup saves (see LineupService.saveLineup).
     match /lineupEdits/{editId} {
-      allow create: if isEditor();
+      allow create: if isEditor() && isOwnEdit(request.resource.data, 'lineupId');
       allow read, update, delete: if false;
     }
 
-    // Editor allowlist. A signed-in user may only read their OWN slot (to check
-    // their own status in the app) — never the full list. Only managed via
-    // scripts/manage-editors.mjs using the Admin SDK, which bypasses these rules.
     match /editors/{uid} {
       allow read: if isSignedIn() && request.auth.uid == uid;
       allow write: if false;

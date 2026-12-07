@@ -6,14 +6,13 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 const MAX_SUGGESTIONS = 8;
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-tag-list-input',
-  imports: [FormsModule],
   templateUrl: './tag-list-input.html',
   styleUrl: './tag-list-input.scss',
   providers: [
@@ -25,9 +24,6 @@ const MAX_SUGGESTIONS = 8;
   ],
 })
 export class TagListInput implements ControlValueAccessor {
-  // Known values to suggest while typing (e.g. every gem name already used
-  // across heroes). Optional — fields with no fixed vocabulary omit this.
-  // Typing something that matches no suggestion is still accepted as freeform.
   readonly options = input<string[]>([]);
 
   readonly values = signal<string[]>([]);
@@ -67,6 +63,11 @@ export class TagListInput implements ControlValueAccessor {
 
   setDisabledState(isDisabled: boolean): void {
     this.disabled.set(isDisabled);
+  }
+
+  onBlur(): void {
+    this.focused.set(false);
+    this.onTouched();
   }
 
   addFromDraft(): void {

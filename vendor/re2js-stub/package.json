@@ -1,0 +1,12 @@
+{
+  "name": "re2js",
+  "version": "2.10.0",
+  "private": true,
+  "description": "Replaces the RE2 engine that Firestore only needs for pipeline regex functions",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "import": "./index.js",
+    "require": "./index.cjs"
+  }
+}

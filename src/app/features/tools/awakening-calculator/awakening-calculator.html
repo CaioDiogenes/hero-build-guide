@@ -1,0 +1,83 @@
+<section class="calculator" aria-label="Hero awakening calculator">
+  <div class="filter-bar calculator__fields">
+    <div>
+      <label for="awakening-from">Current level</label>
+      <select #from id="awakening-from" (change)="setFrom(from.value)">
+        @for (level of currentLevels; track level.index) {
+          <option [value]="level.index" [selected]="level.index === progress().from">
+            {{ level.name }}
+          </option>
+        }
+      </select>
+    </div>
+
+    <div>
+      <label for="awakening-to">Target level</label>
+      <select #to id="awakening-to" (change)="setTo(to.value)">
+        @for (level of targetLevels(); track level.index) {
+          <option [value]="level.index" [selected]="level.index === progress().to">
+            {{ level.name }}
+          </option>
+        }
+      </select>
+    </div>
+
+    <div>
+      <label for="awakening-same">Spare {{ hero().name }} copies</label>
+      <input
+        #sameInput
+        id="awakening-same"
+        type="number"
+        min="0"
+        inputmode="numeric"
+        [value]="progress().same"
+        (input)="setSame(sameInput.value)"
+      />
+    </div>
+
+    <div>
+      <label for="awakening-other">Other hero copies</label>
+      <input
+        #otherInput
+        id="awakening-other"
+        type="number"
+        min="0"
+        inputmode="numeric"
+        [value]="otherOwned()"
+        (input)="setOther(otherInput.value)"
+      />
+    </div>
+  </div>
+
+  <div class="calculator__totals" aria-live="polite">
+    <p>
+      <span>{{ hero().name }} copies missing</span>
+      <strong>{{ same().missing }}</strong>
+      <small>of {{ same().needed }} needed</small>
+    </p>
+    <p>
+      <span>Other hero copies missing</span>
+      <strong>{{ other().missing }}</strong>
+      <small>of {{ other().needed }} needed</small>
+    </p>
+  </div>
+
+  <table class="calculator__table">
+    <thead>
+      <tr>
+        <th scope="col">Level</th>
+        <th scope="col">Needs</th>
+        <th scope="col">Missing</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (step of steps(); track step.level) {
+        <tr [class.calculator__row--ready]="step.missing === 0">
+          <th scope="row">{{ step.level }}</th>
+          <td>{{ step.needed }} × {{ step.material === 'same' ? hero().name : 'other hero' }}</td>
+          <td>{{ step.missing || 'Ready' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

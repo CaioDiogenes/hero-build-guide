@@ -1,21 +1,6 @@
-// Targeted push: writes only the named heroes from public/data/heroes/*.json to the
-// Firestore `heroes` collection. Use this (not migrate-heroes-to-firestore.mjs) to land
-// bulk JSON edits — e.g. a new Hero Build Guide revision — without overwriting every
-// other hero's live contributor edits.
-//
-// Dry-run by default: prints, per slug, whether it would be created/updated/unchanged
-// and which fields differ from the live doc. Review that output before re-running with
-// --apply, since an update replaces the live doc wholesale. Each applied write also
-// appends a `heroEdits` audit entry, mirroring HeroService.logEdit in the app.
-//
-// Usage:
-//   GOOGLE_APPLICATION_CREDENTIALS=/path/to/key.json npm run push:heroes -- ariel maple
-//   GOOGLE_APPLICATION_CREDENTIALS=/path/to/key.json npm run push:heroes -- --apply ariel maple
-
-import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
 import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import { initFirebaseAdmin } from './firebase-admin.mjs';
+import { readLocalHeroes } from './hero-data.mjs';
 
 const args = process.argv.slice(2);
 const apply = args.includes('--apply');
@@ -26,18 +11,7 @@ if (slugs.length === 0) {
   process.exit(1);
 }
 
-const heroTaxonomy = JSON.parse(
-  await readFile(resolve('src/app/core/constants/hero-taxonomy.json'), 'utf8'),
-);
-
-const localHeroes = new Map();
-
-for (const faction of heroTaxonomy.factions) {
-  const data = JSON.parse(await readFile(resolve(`public/data/heroes/${faction}.json`), 'utf8'));
-  for (const hero of data) {
-    localHeroes.set(hero.slug, hero);
-  }
-}
+const localHeroes = new Map((await readLocalHeroes()).map((hero) => [hero.slug, hero]));
 
 const unknown = slugs.filter((slug) => !localHeroes.has(slug));
 

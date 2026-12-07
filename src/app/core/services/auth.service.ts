@@ -11,10 +11,6 @@ export class AuthService {
   private readonly firestore = inject(Firestore);
   private readonly injector = inject(Injector);
 
-  // authState() only emits once Firebase has determined the real signed-in/out
-  // state — never a synthetic "not signed in yet" value — so anything derived
-  // from it (isEditor$, the authGuard) can safely take(1) without a false
-  // "not an editor" reading during rehydration on a fresh page load.
   readonly currentUser$ = authState(this.auth).pipe(
     shareReplay({
       bufferSize: 1,
@@ -22,9 +18,6 @@ export class AuthService {
     }),
   );
 
-  // A user can edit/add heroes only if they have a doc at /editors/{uid} — see
-  // firestore.rules and scripts/manage-editors.mjs. Being signed in alone is
-  // not enough.
   readonly isEditor$ = this.currentUser$.pipe(
     switchMap((user) =>
       user
@@ -44,7 +37,6 @@ export class AuthService {
     try {
       await this.run(() => signInWithPopup(this.auth, new GoogleAuthProvider()));
     } catch (error) {
-      // Popup closed/blocked by the user — nothing to recover from here.
       console.warn('Sign-in failed', error);
     }
   }

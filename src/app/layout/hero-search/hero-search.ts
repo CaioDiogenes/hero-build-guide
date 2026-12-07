@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
-import { filter } from 'rxjs';
+import { catchError, filter, of } from 'rxjs';
 
 import { Hero } from '../../core/models/hero.model';
 import { HeroImageService } from '../../core/services/hero-image.service';
@@ -19,9 +19,6 @@ import { TierBadge } from '../../shared/components/tier-badge/tier-badge';
 
 const MAX_SUGGESTIONS = 6;
 
-// Header search: suggests matching heroes while typing (click/Enter on one opens
-// it), and a plain Enter shows every match on the home directory via ?search=,
-// which HeroDirectory reads. While on the directory, the box mirrors its ?search=.
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-hero-search',
@@ -29,7 +26,7 @@ const MAX_SUGGESTIONS = 6;
   templateUrl: './hero-search.html',
   styleUrl: './hero-search.scss',
   host: {
-    '(document:click)': 'onDocumentClick($event)',
+    '(focusout)': 'onFocusOut($event)',
   },
 })
 export class HeroSearch {
@@ -37,7 +34,12 @@ export class HeroSearch {
   private readonly elementRef = inject(ElementRef<HTMLElement>);
   private readonly heroImageService = inject(HeroImageService);
 
-  private readonly heroes = toSignal(inject(HeroService).getHeroes(), { initialValue: [] });
+  private readonly heroes = toSignal(
+    inject(HeroService)
+      .getHeroes()
+      .pipe(catchError(() => of([]))),
+    { initialValue: [] },
+  );
 
   readonly query = signal('');
   readonly open = signal(false);
@@ -143,8 +145,8 @@ export class HeroSearch {
     });
   }
 
-  onDocumentClick(event: MouseEvent): void {
-    if (!this.elementRef.nativeElement.contains(event.target as Node)) {
+  onFocusOut(event: FocusEvent): void {
+    if (!this.elementRef.nativeElement.contains(event.relatedTarget as Node | null)) {
       this.close();
     }
   }

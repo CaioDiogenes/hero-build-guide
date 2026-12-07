@@ -1,9 +1,8 @@
 import { Routes } from '@angular/router';
 
+import type { MatchDraft } from './features/match-draft/match-draft';
+
 export const routes: Routes = [
-  // The hero directory is the home page. /heroes is kept as a redirect so old links
-  // and bookmarks (including ?search=/?faction= filters, which redirects preserve)
-  // still work; hero details stay at /heroes/:slug.
   {
     path: '',
     title: 'Heroes | Hero Build Guide',
@@ -26,8 +25,14 @@ export const routes: Routes = [
   {
     path: 'match-draft',
     title: 'Match Draft | Hero Build Guide',
+    canDeactivate: [(draft: MatchDraft) => draft.canLeave()],
     loadComponent: () =>
       import('./features/match-draft/match-draft').then((component) => component.MatchDraft),
+  },
+  {
+    path: 'tools',
+    title: 'Tools | Hero Build Guide',
+    loadComponent: () => import('./features/tools/tools').then((component) => component.Tools),
   },
   {
     path: 'factions/:slug',
@@ -42,12 +47,6 @@ export const routes: Routes = [
     title: 'About | Hero Build Guide',
     loadComponent: () =>
       import('./features/about/about/about').then((component) => component.About),
-  },
-  {
-    path: 'style-guide',
-    title: 'Style Guide | Hero Build Guide',
-    loadComponent: () =>
-      import('./features/style-guide/style-guide').then((component) => component.StyleGuide),
   },
   {
     path: 'guide',

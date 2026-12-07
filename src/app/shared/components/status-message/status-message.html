@@ -1,4 +1,8 @@
-<section class="status-message" [attr.data-type]="type()">
+<section
+  class="status-message"
+  [attr.data-type]="type()"
+  [attr.role]="type() === 'error' ? 'alert' : 'status'"
+>
   @if (type() === 'loading') {
     <span class="status-message__spinner"></span>
   }

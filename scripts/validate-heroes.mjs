@@ -1,15 +1,10 @@
 import { readFile, access } from 'node:fs/promises';
 import { resolve } from 'node:path';
-
-const heroTaxonomy = JSON.parse(
-  await readFile(resolve('src/app/core/constants/hero-taxonomy.json'), 'utf8'),
-);
+import { factions, heroFilePath, heroTaxonomy } from './hero-data.mjs';
 
 const artifactIcons = JSON.parse(
   await readFile(resolve('src/app/core/constants/artifact-icons.json'), 'utf8'),
 );
-
-const factions = heroTaxonomy.factions;
 
 const validTiers = new Set(heroTaxonomy.tiers);
 
@@ -38,8 +33,6 @@ const requiredArrayFields = [
   'gemTalents',
 ];
 
-// Mirrors src/app/core/utils/slug.util.ts. Kept as a separate copy because this
-// script runs as plain Node outside the Angular build and can't import from src/app.
 function toSlug(name) {
   return name
     .toLowerCase()
@@ -73,7 +66,7 @@ function validateNonEmptyStrings(hero, field, values) {
 }
 
 for (const faction of factions) {
-  const filePath = resolve(`public/data/heroes/${faction}.json`);
+  const filePath = heroFilePath(faction);
 
   let heroes;
 

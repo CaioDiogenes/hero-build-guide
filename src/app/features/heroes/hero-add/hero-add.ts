@@ -1,7 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, output, signal } from '@angular/core';
-import { take } from 'rxjs';
 import { toSlug } from '../../../core/utils/slug.util';
-import { Hero } from '../../../core/models/hero.model';
 import { HeroService } from '../../../core/services/hero.service';
 import { Modal } from '../../../shared/components/modal/modal';
 import { HeroDraft, HeroForm } from '../hero-form/hero-form';
@@ -22,7 +20,7 @@ export class HeroAdd {
   readonly saving = signal(false);
   readonly errorMessage = signal<string | undefined>(undefined);
 
-  onSave(draft: HeroDraft): void {
+  async onSave(draft: HeroDraft): Promise<void> {
     const slug = toSlug(draft.name);
 
     if (!slug) {
@@ -33,32 +31,19 @@ export class HeroAdd {
     this.saving.set(true);
     this.errorMessage.set(undefined);
 
-    this.heroService
-      .getHeroes()
-      .pipe(take(1))
-      .subscribe((heroes) => {
-        if (heroes.some((hero) => hero.slug === slug)) {
-          this.saving.set(false);
-          this.errorMessage.set(
-            `A hero with the slug "${slug}" already exists. Choose a different name.`,
-          );
-          return;
-        }
-
-        const hero: Hero = { ...draft, id: slug, slug };
-
-        this.heroService.addHero(hero).subscribe({
-          next: () => {
-            this.saving.set(false);
-            this.created.emit(slug);
-          },
-
-          error: (error) => {
-            console.error('addHero failed:', error);
-            this.saving.set(false);
-            this.errorMessage.set('Failed to add hero. Please try again.');
-          },
-        });
-      });
+    try {
+      if (await this.heroService.addHero({ ...draft, id: slug, slug })) {
+        this.created.emit(slug);
+      } else {
+        this.errorMessage.set(
+          `A hero with the slug "${slug}" already exists. Choose a different name.`,
+        );
+      }
+    } catch (error) {
+      console.error('addHero failed:', error);
+      this.errorMessage.set('Failed to add hero. Please try again.');
+    } finally {
+      this.saving.set(false);
+    }
   }
 }

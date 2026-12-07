@@ -10,10 +10,6 @@ import { GuideService } from './guide.service';
 import { HeroImageService } from './hero-image.service';
 import { HeroService } from './hero.service';
 
-// Everything draftable on the match draft board: regular heroes plus the A-heroes from
-// the A-Hero PVE guide, in one list, plus draft-only A-heroes the guide doesn't cover
-// (core/constants/extra-a-heroes.json). If the A-hero guide fails to load, the board still
-// works with the rest.
 @Injectable({
   providedIn: 'root',
 })
@@ -22,7 +18,9 @@ export class DraftHeroService {
   private readonly heroImages = inject(HeroImageService);
 
   readonly draftHeroes$: Observable<DraftHero[]> = combineLatest([
-    inject(HeroService).getHeroes(),
+    inject(HeroService)
+      .getHeroes()
+      .pipe(catchError(() => of([] as Hero[]))),
     inject(GuideService)
       .getAHeroPveGuide()
       .pipe(

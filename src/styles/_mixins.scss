@@ -9,8 +9,6 @@ $faction-colors: (
   universe: var(--faction-universe),
 );
 
-// Generates one `&[data-faction='<slug>'] { <property>: <color> }` block per
-// faction so the mapping only has to be maintained in $faction-colors above.
 @mixin faction-variants($property: color) {
   @each $faction, $color in $faction-colors {
     &[data-faction='#{$faction}'] {
@@ -19,9 +17,6 @@ $faction-colors: (
   }
 }
 
-// Same as faction-variants() but for a component's own host element: `&[data-faction]`
-// inside :host compiles to the never-matching `:host[data-faction]`, so use this at the
-// top level of the stylesheet instead, with `data-faction` bound on the host.
 @mixin faction-host-variants($property: color) {
   @each $faction, $color in $faction-colors {
     :host([data-faction='#{$faction}']) {
@@ -30,9 +25,6 @@ $faction-colors: (
   }
 }
 
-// Navigation link tinted with its own faction color (sidebar, mobile menu) instead
-// of the generic primary purple. Put `data-faction` on the link and pass the
-// active-state class that routerLinkActive applies.
 @mixin faction-nav-link($active-class) {
   --faction-accent: var(--color-primary);
 
@@ -50,8 +42,6 @@ $faction-colors: (
   }
 }
 
-// Page/section hero banner: radial-gradient accent(s) over the surface color,
-// bordered card, optional glow shadow. Matches every guide/feature page header.
 @mixin page-hero($accent, $accent-secondary: null, $glow: false) {
   display: grid;
   gap: var(--space-4);
@@ -83,9 +73,6 @@ $faction-colors: (
   }
 }
 
-// Small uppercase label above a page/section heading. A class selector
-// already outranks the global `p` color rule in _typography.scss by
-// specificity, so callers don't need `!important`.
 @mixin eyebrow-label($color: var(--color-primary)) {
   color: $color;
 
@@ -95,8 +82,6 @@ $faction-colors: (
   text-transform: uppercase;
 }
 
-// The border + radius + shadow combo shared by cards, panels and list items
-// sitting directly on the page background.
 @mixin card-surface($radius: var(--radius-lg)) {
   background: var(--color-surface);
 

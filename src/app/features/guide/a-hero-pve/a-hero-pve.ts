@@ -1,8 +1,7 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormControl } from '@angular/forms';
-import { BehaviorSubject, map, catchError, of, combineLatest, startWith } from 'rxjs';
-import { AHeroPveFilterState } from '../../../core/models/a-hero-pve-filter.model';
+import { map, catchError, of, combineLatest, startWith } from 'rxjs';
 import { AHeroUtility, AHeroPveEntry } from '../../../core/models/guide.model';
 import { AppPathService } from '../../../core/services/app-path.service';
 import { GuideService } from '../../../core/services/guide.service';
@@ -21,7 +20,6 @@ export class AHeroPve {
   private readonly guideService = inject(GuideService);
   private readonly appPath = inject(AppPathService);
 
-  /** Ids whose portrait failed to load — they fall back to the letter avatar. */
   readonly failedImages = signal<ReadonlySet<string>>(new Set());
 
   readonly utilityOptions: AHeroUtility[] = [
@@ -44,11 +42,6 @@ export class AHeroPve {
     utility: new FormControl<AHeroUtility | ''>('', {
       nonNullable: true,
     }),
-  });
-
-  private readonly filtersSubject = new BehaviorSubject<AHeroPveFilterState>({
-    search: '',
-    utility: '',
   });
 
   readonly filters$ = this.filterForm.valueChanges.pipe(

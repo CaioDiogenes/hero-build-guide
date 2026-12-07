@@ -9,8 +9,6 @@
 
 @include faction-host-variants(--card-accent);
 
-// The slant: the frame is skewed, the portrait counter-skewed (and slightly scaled
-// to cover the corners) so the art itself stays upright, like the in-game cards.
 .draft-hero-card__frame {
   position: relative;
 

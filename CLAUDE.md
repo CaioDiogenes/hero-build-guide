@@ -20,8 +20,8 @@ npm run sync:heroes        # export Firestore heroes -> public/data/heroes/*.jso
 npm run export:heroes      # export-only, no validation
 npm run push:heroes -- <slug...>          # dry-run: diff named heroes' JSON vs live Firestore
 npm run push:heroes -- --apply <slug...>  # write only those heroes (+ heroEdits audit entries)
-npm run migrate:heroes     # one-time seed of Firestore from the static JSON — do not rerun once
-                            # contributors have made live edits, it will overwrite their changes
+npm run migrate:heroes     # one-time seed of Firestore from the static JSON; refuses to run when
+                            # Firestore already has heroes, since it would overwrite live edits
 ```
 
 To run a single test file, pass a path filter to the Vitest-backed test runner, e.g.
@@ -34,6 +34,9 @@ hard-fails on required fields, valid `tier`/`types` enums (sourced from
 duplicate `id`/`slug`. It also **warns** (non-fatal) on missing icon assets for portraits, gems,
 artifacts, stigmata, and collections — see the icon-mapping pattern below. The expected-count
 table in `scripts/validate-heroes.mjs` must be updated by hand if heroes are added/removed.
+
+**Do not write comments in code** (no `//`, `/* */`, `/** */` or `<!-- -->`). Use clear names, and put
+anything that needs explaining in this file.
 
 ## Architecture
 
@@ -65,20 +68,33 @@ lazy-loaded via `loadComponent` in `src/app/app.routes.ts`.
   `hero-filters`, `hero-form` — the shared reactive form embedded by both `hero-edit` and
   `hero-add`, which are modal content, not routes — see "Collaborative hero editing" below),
   `factions/faction-details`, `guide` (`guide-index` plus one folder per guide page:
-  `beginner-team`, `a-hero-pve`, `cc-dot`, `acronyms-faq`, `credits`), `about`, `style-guide`
+  `beginner-team`, `a-hero-pve`, `cc-dot`, `acronyms-faq`, `credits`), `about`, `match-draft`, `tools`
 - `layout/` — `AppShell` wraps every route (header, sidebar, mobile-navigation, footer,
   `router-outlet`); it auto-closes the mobile menu on `NavigationEnd`. The header holds
   `HeroSearch` (`layout/hero-search/`) right under the nav links: live hero suggestions (click or
   arrow+Enter opens a hero), plain Enter navigates to `/?search=`, which `HeroDirectory` follows
   via `queryParamMap`. The header's height is the `--header-height` token (`_variables.scss`,
   differs per breakpoint) — the sidebar and app shell offset by it, so never hardcode it
-- `shared/components/` — presentational components: `badge`, `tier-badge`, `faction-badge`,
+- `shared/components/` — presentational components: `tier-badge`, `faction-badge`,
   `faction-icon` (renders the faction's in-game emblem — use it anywhere a faction is shown;
   `faction-badge` already embeds it),
   `chip`, `panel`, `status-message`, `build-section`, `modal` (native `<dialog>` wrapper — see
   "Collaborative hero editing" below), `tag-list-input` (a `ControlValueAccessor` chip editor for
   the `string[]` fields on `Hero`, used throughout `HeroForm`; its optional `options` input drives
   a suggestion dropdown)
+
+**App setup (`app.config.ts`):** Firestore uses a persistent multi-tab cache, so repeat visits show
+heroes immediately and then refresh. All lazy routes are preloaded, and the router restores scroll
+positions; navigations that only change filters pass `scroll: 'manual'`. Streams read with
+`toSignal()` need a `catchError`, because an errored signal throws in the template.
+
+**re2js:** `package.json` points `re2js` at `vendor/re2js-stub`. Firestore bundles that 150 kB regex
+engine only for pipeline regex functions, which this app does not use. To use them, remove the
+`re2js` dependency and run `npm install`. The stub's version must keep satisfying the range
+`@firebase/firestore` asks for, otherwise npm installs the real package next to it.
+
+**Navigation links** for the sidebar and mobile menu live in `core/constants/navigation.ts`
+(`MAIN_LINKS`, `GUIDE_LINKS`).
 
 **Data loading pattern:** guide/faction content lives as static JSON under `public/data/` (not an
 API), fetched with `HttpClient` and cached via `shareReplay({ bufferSize: 1, refCount: true })`.
@@ -90,8 +106,9 @@ data/asset fetch must go through this service. **Hero data is the exception** �
 **Hero data:** lives in Firestore (collection `heroes`, one document per hero, doc ID = hero
 `slug`), not static JSON — this is what lets signed-in contributors add/edit heroes directly in
 the app. `HeroService` reads it via `collectionData()` from `@angular/fire/firestore` instead of
-`HttpClient`, but keeps the same public method signatures (`getHeroes()`, `getHeroBySlug()`,
-`getHeroesByFaction()`, `getHeroNavigationBySlug()`) plus `addHero()`/`updateHero()`. The shape is
+`HttpClient`, but keeps the same public method signatures (`getHeroes()`,
+`getHeroesByFaction()`, `getHeroNavigationBySlug()`) plus `addHero()`/`updateHero()`. Heroes are
+always emitted sorted by name. The shape is
 still defined by the `Hero` interface in `core/models/hero.model.ts`.
 `public/data/heroes/{superman,technology,dark,nature,god,universe}.json` still exists, but only as
 a generated backup/offline snapshot — regenerate it with `npm run export:heroes` (or
@@ -135,10 +152,10 @@ wrapper: presence in the DOM *is* the open state, mirroring how `MobileNavigatio
 — no separate `open` input). Both wrap the shared `HeroForm` (`features/heroes/hero-form/`),
 which emits a `HeroDraft` (`Hero` minus `id`/`slug`); the caller attaches the slug — generated
 from the name via `core/utils/slug.util.ts` for new heroes, checked for uniqueness against the
-loaded hero list before creating. Because `hero-detail` stays mounted underneath the edit modal
+live database inside the transaction (`addHero()` resolves to `false` if the slug is taken). Because `hero-detail` stays mounted underneath the edit modal
 and reads Firestore live, closing the modal after a successful save shows the updated data with
 no extra refetch. There is no review queue — writes go live immediately. Every
-`HeroService.addHero()`/`updateHero()` call also appends an entry to the `heroEdits` Firestore
+`HeroService.addHero()`/`updateHero()` call is one transaction that also appends an entry to the `heroEdits` Firestore
 collection (`heroSlug`, `editorUid`/`editorEmail`, `previousValue`, `newValue`, `timestamp`) — an
 append-only audit trail that exists specifically *because* there's no review step, so a bad edit
 can still be traced and manually rolled back.
@@ -169,6 +186,14 @@ without dragging. Placing from the roster always adds a new copy (replacing only
 slot), so the same hero can fill several slots. The roster strip is its own component
 (`draft-roster`, pinned to the viewport bottom in edit mode) and joins the board's
 `cdkDropListGroup` through DI; the team tabs are `draft-team-tabs`.
+
+**Tools** (`/tools`, `features/tools/`): public upgrade calculators. One search bar (`item-search`)
+finds heroes and weapons (artifacts); the chosen item decides which calculator shows: awakening
+copies for a hero, upgrade material for a weapon. Cost tables and the evil/divine weapon lists live
+in `core/constants/upgrade-costs.ts` (normal artifacts are left out because their costs are
+unknown; the evil costs for levels 17–20 are inferred from the confirmed 15,900 total, not read in
+game), the math in `core/utils/upgrade-cost.util.ts`. Progress is remembered per hero/weapon in
+localStorage via `storedSignal()`.
 
 Firestore security is defined in `firestore.rules` (public read on `heroes`; write requires
 `isEditor()` plus field/enum checks mirroring `scripts/validate-heroes.mjs`; `heroEdits` is

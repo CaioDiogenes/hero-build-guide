@@ -1,11 +1,3 @@
-// Shared Firebase Admin SDK bootstrap for the scripts in this directory. Reads the
-// service account key path from GOOGLE_APPLICATION_CREDENTIALS and initializes the
-// Admin app — callers then use firebase-admin/firestore and firebase-admin/auth as
-// usual to get Firestore/Auth instances.
-//
-// Usage:
-//   GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account.json node scripts/<script>.mjs
-
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { cert, initializeApp } from 'firebase-admin/app';

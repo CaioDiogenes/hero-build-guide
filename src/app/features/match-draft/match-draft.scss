@@ -56,14 +56,10 @@ $gold: #e9c46a;
     text-align: center;
   }
 
-  // --- board ----------------------------------------------------------------
-
   &__workspace {
     display: grid;
     gap: var(--space-5);
 
-    // In edit mode the roster stays pinned to the bottom of the viewport (like the
-    // in-game hero strip), so heroes can be dragged onto any slot without scrolling.
     app-draft-roster {
       position: sticky;
       z-index: 5;
@@ -161,8 +157,6 @@ $gold: #e9c46a;
 
     border-radius: var(--radius-sm);
 
-    // CDK appends a placeholder to the list under the pointer; slots hold one hero,
-    // so hide it and highlight the slot instead.
     .cdk-drag-placeholder {
       display: none;
     }
@@ -274,7 +268,6 @@ $gold: #e9c46a;
       filter var(--transition-fast),
       box-shadow var(--transition-fast);
 
-    // Lift + gold glow on hover/keyboard focus, press down on click.
     &:hover,
     &:focus-visible {
       outline: none;
@@ -327,8 +320,6 @@ $gold: #e9c46a;
     cursor: pointer;
   }
 
-  // --- VS divider ------------------------------------------------------------
-
   &__versus {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -369,8 +360,6 @@ $gold: #e9c46a;
       gap: 0.25rem;
     }
   }
-
-  // --- notes -------------------------------------------------------------------
 
   &__notes,
   &__notes-editor {

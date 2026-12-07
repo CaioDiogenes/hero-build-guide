@@ -21,25 +21,23 @@ export class HeroEdit {
   readonly saving = signal(false);
   readonly errorMessage = signal<string | undefined>(undefined);
 
-  onSave(draft: HeroDraft): void {
-    const hero = this.hero();
+  async onSave(draft: HeroDraft): Promise<void> {
+    const { id, slug } = this.hero();
 
     this.saving.set(true);
     this.errorMessage.set(undefined);
 
-    const updatedHero: Hero = { ...draft, id: hero.id, slug: hero.slug };
-
-    this.heroService.updateHero(hero.slug, updatedHero).subscribe({
-      next: () => {
-        this.saving.set(false);
+    try {
+      if (await this.heroService.updateHero({ ...draft, id, slug })) {
         this.saved.emit();
-      },
-
-      error: (error) => {
-        console.error('updateHero failed:', error);
-        this.saving.set(false);
-        this.errorMessage.set('Failed to save changes. Please try again.');
-      },
-    });
+      } else {
+        this.errorMessage.set('This hero no longer exists.');
+      }
+    } catch (error) {
+      console.error('updateHero failed:', error);
+      this.errorMessage.set('Failed to save changes. Please try again.');
+    } finally {
+      this.saving.set(false);
+    }
   }
 }

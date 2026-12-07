@@ -10,17 +10,11 @@ import { FactionIcon } from '../../../shared/components/faction-icon/faction-ico
 import { DraftHeroCard } from '../draft-hero-card/draft-hero-card';
 import { DragPayload, DropTarget, SlotRef } from '../match-draft.types';
 
-// Ranked heroes first by tier; A-heroes (no tier) after them.
 const TIER_ORDER: Record<HeroTier, number> = { 'S+': 0, S: 1, A: 2, B: 3 };
 const UNRANKED = 4;
 
-/** Roster filter: a faction, the A-heroes, or everything (''). */
 export type RosterFilter = HeroFaction | 'a-hero' | '';
 
-// The draggable hero strip under the match draft board (edit mode only), with the
-// in-game style faction filter (ALL + emblems). Its drop list joins the board's
-// cdkDropListGroup via DI, so board heroes dropped back here are reported as
-// `returned` (= remove from that slot).
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-draft-roster',
@@ -30,7 +24,6 @@ export type RosterFilter = HeroFaction | 'a-hero' | '';
 })
 export class DraftRoster {
   readonly heroes = input.required<DraftHero[]>();
-  /** Slugs already on your side of the board — dimmed in the strip. */
   readonly placed = input<Formation>([]);
 
   readonly picked = output<DraftHero>();

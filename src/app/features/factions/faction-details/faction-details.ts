@@ -46,7 +46,7 @@ export class FactionDetails {
       return this.heroService.getHeroesByFaction(faction.id).pipe(
         map((heroes) => ({
           faction,
-          heroes: [...heroes].sort((first, second) => first.name.localeCompare(second.name)),
+          heroes,
           tierSummary: this.createTierSummary(heroes),
           error: false,
         })),

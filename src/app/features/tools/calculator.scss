@@ -1,0 +1,75 @@
+@use 'mixins' as *;
+
+.calculator {
+  display: grid;
+  gap: var(--space-5);
+
+  p {
+    margin: 0;
+  }
+
+  &__fields {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+
+    > div {
+      align-content: end;
+    }
+  }
+
+  &__totals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-4);
+
+    p {
+      @include card-surface;
+
+      display: grid;
+      gap: var(--space-1);
+
+      padding: var(--space-5);
+    }
+
+    strong {
+      color: var(--color-text);
+      font-size: 2.2rem;
+      line-height: 1.1;
+    }
+  }
+
+  &__details summary {
+    margin-bottom: var(--space-3);
+
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  &__table {
+    width: 100%;
+
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+
+    th,
+    td {
+      padding: var(--space-3);
+
+      border-bottom: 1px solid var(--color-border);
+      text-align: left;
+    }
+
+    thead th {
+      color: var(--color-text-muted);
+      font-size: 0.8rem;
+    }
+
+    th:last-child,
+    td:last-child {
+      text-align: right;
+    }
+  }
+
+  &__row--ready td:last-child {
+    color: var(--color-success);
+  }
+}

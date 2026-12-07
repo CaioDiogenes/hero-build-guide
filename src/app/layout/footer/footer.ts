@@ -11,5 +11,4 @@ import { GUIDE_VERSION } from '../../core/constants/guide-version';
 })
 export class Footer {
   readonly guideVersion = GUIDE_VERSION;
-  readonly currentYear = new Date().getFullYear();
 }

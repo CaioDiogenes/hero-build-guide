@@ -59,7 +59,6 @@ export type AHeroUtility =
 export interface AHeroPveEntry {
   id: string;
   name: string;
-  /** Portrait art under public/data/assets/a-heroes/, relative to the app base (resolve via AppPathService). */
   image?: string;
   description: string;
   utilities: AHeroUtility[];

@@ -57,13 +57,9 @@
     <label for="sort-filter"> Sort by </label>
 
     <select id="sort-filter" [formControl]="form.controls.sort">
-      <option value="name-asc">Name: A–Z</option>
-
-      <option value="name-desc">Name: Z–A</option>
-
-      <option value="tier-high">Highest tier</option>
-
-      <option value="tier-low">Lowest tier</option>
+      @for (option of sortOptions; track option.value) {
+        <option [value]="option.value">{{ option.label }}</option>
+      }
     </select>
   </div>
 
