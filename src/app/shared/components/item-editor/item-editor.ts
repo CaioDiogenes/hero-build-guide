@@ -11,12 +11,13 @@ import {
 import { ITEM_TYPES } from '../../../core/constants/item-types';
 import { ItemType } from '../../../core/models/item.model';
 import { ItemService } from '../../../core/services/item.service';
-import { toIconDataUrl } from '../../../core/utils/icon-file.util';
 import { toSlug } from '../../../core/utils/slug.util';
+import { ImagePicker } from '../image-picker/image-picker';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-item-editor',
+  imports: [ImagePicker],
   templateUrl: './item-editor.html',
   styleUrl: './item-editor.scss',
 })
@@ -38,19 +39,6 @@ export class ItemEditor {
 
   readonly singular = computed(() => ITEM_TYPES[this.type()].singular);
   readonly slug = computed(() => toSlug(this.fixedName() ?? this.typedName()));
-
-  async chooseImage(file: File | undefined): Promise<void> {
-    if (!file) {
-      return;
-    }
-
-    try {
-      this.image.set(await toIconDataUrl(file));
-      this.error.set('');
-    } catch {
-      this.error.set('This image cannot be read. Try a PNG or JPG.');
-    }
-  }
 
   async save(): Promise<void> {
     const image = this.image();

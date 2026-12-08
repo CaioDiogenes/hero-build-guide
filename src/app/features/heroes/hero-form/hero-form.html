@@ -2,6 +2,23 @@
   <fieldset class="hero-form__section">
     <legend>Basics</legend>
 
+    <div class="hero-form__picture hero-form__field--full">
+      <app-image-picker
+        label="Hero picture"
+        [image]="picture()"
+        (picked)="uploadedImage.set($event); imageFailed.set(false)"
+        (failed)="imageFailed.set(true)"
+      />
+      <div>
+        <span class="hero-form__label">Picture</span>
+        @if (imageFailed()) {
+          <p class="hero-form__error">This image cannot be read. Try a PNG or JPG.</p>
+        } @else {
+          <p>Click the box to choose one. It is saved with the hero.</p>
+        }
+      </div>
+    </div>
+
     <div class="hero-form__field">
       <label for="hero-name">Name</label>
       <input id="hero-name" type="text" formControlName="name" autocomplete="off" />

@@ -80,6 +80,18 @@
     }
   }
 
+  &__picture {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+
+    p {
+      margin: 0;
+
+      font-size: 0.85rem;
+    }
+  }
+
   &__field {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

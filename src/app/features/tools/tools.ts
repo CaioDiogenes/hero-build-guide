@@ -47,7 +47,7 @@ export class Tools {
             name: hero.name,
             type: 'hero',
             label: 'Hero',
-            image: this.heroImages.getImageUrl(hero.slug),
+            image: this.heroImages.getImageUrl(hero),
             crystals: crystalsPerCopy(hero),
           })),
         ),

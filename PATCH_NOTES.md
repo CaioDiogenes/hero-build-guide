@@ -6,6 +6,7 @@ Newest first. Add an entry here for every deploy, and keep "Next session" up to 
 
 Waiting on the owner:
 
+- [ ] Upload a picture for Demonic Solari (edit the hero).
 - [ ] Check in game: the gems "Accuracy" (only on Eve) and "Balas" (only on Sovereign).
 - [ ] Confirm that "Nadja" in the store notes is Wadjet (a guess).
 - [ ] Check the Evil weapon costs for levels 17–20 in game. The site uses 500 for 17–18 and 600 for
@@ -18,8 +19,15 @@ To decide:
 
 - [ ] Database limit: the free Firestore plan allows 50,000 reads a day and the hero list uses 90, so
       about 550 visits a day. Idea: visitors load heroes from a static file, only editors read live.
+- [ ] The live site has 91 heroes, but `scripts/validate-heroes.mjs` expects 90. Update its counts before
+      the next `npm run sync:heroes`.
 - [ ] Optional: let editors rename and delete items.
 - [ ] Show a message when sign-in fails. Today the popup just closes.
+
+## 2026-12-08: hero pictures
+
+- Editors can choose a hero's picture in the add and edit hero popup. It is saved with the hero.
+- Firestore rules allow the new `portrait` field on heroes.
 
 ## 2026-12-08: Items page
 

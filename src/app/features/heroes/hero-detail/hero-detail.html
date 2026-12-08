@@ -20,7 +20,7 @@
         <div
           class="hero-detail__backdrop"
           aria-hidden="true"
-          [style.background-image]="'url(' + heroImageService.getImageUrl(hero.slug) + ')'"
+          [style.background-image]="'url(' + heroImageService.getImageUrl(hero) + ')'"
         ></div>
 
         <div class="hero-detail__identity">
@@ -28,7 +28,7 @@
             @if (!fallback.failed()) {
               <img
                 class="hero-detail__image"
-                [src]="heroImageService.getImageUrl(hero.slug)"
+                [src]="heroImageService.getImageUrl(hero)"
                 [alt]="hero.name"
                 width="80"
                 height="80"

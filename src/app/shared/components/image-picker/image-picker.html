@@ -1,0 +1,12 @@
+@if (image() && !fallback.failed()) {
+  <img [src]="image()" alt="" width="64" height="64" (error)="fallback.onError()" />
+} @else {
+  <span>Choose image</span>
+}
+<input
+  #fileInput
+  type="file"
+  accept="image/*"
+  [attr.aria-label]="label()"
+  (change)="choose(fileInput.files?.[0]); fileInput.value = ''"
+/>

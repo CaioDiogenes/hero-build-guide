@@ -10,7 +10,7 @@
           @if (!fallback.failed()) {
             <img
               class="hero-card__image"
-              [src]="heroImageService.getImageUrl(hero().slug)"
+              [src]="heroImageService.getImageUrl(hero())"
               [alt]="hero().name"
               width="64"
               height="64"

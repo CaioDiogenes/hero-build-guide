@@ -1,18 +1,9 @@
 <div class="item-editor" role="group" [attr.aria-label]="'Save ' + singular()">
-  <label class="item-editor__image">
-    @if (image() ?? currentImage(); as preview) {
-      <img [src]="preview" alt="" width="64" height="64" />
-    } @else {
-      <span>Choose image</span>
-    }
-    <input
-      #fileInput
-      type="file"
-      accept="image/*"
-      aria-label="Image"
-      (change)="chooseImage(fileInput.files?.[0]); fileInput.value = ''"
-    />
-  </label>
+  <app-image-picker
+    [image]="image() ?? currentImage()"
+    (picked)="image.set($event); error.set('')"
+    (failed)="error.set('This image cannot be read. Try a PNG or JPG.')"
+  />
 
   @if (fixedName()) {
     <p class="item-editor__hint">Click the picture to choose a new one.</p>

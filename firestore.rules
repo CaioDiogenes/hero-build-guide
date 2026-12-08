@@ -18,6 +18,11 @@ service cloud.firestore {
       return !(field in data) || isText(data[field], maxLength);
     }
 
+    function isIcon(value) {
+      return isText(value, 200000)
+        && value.matches('^data:image/(webp|png);base64,[A-Za-z0-9+/=]+$');
+    }
+
     function isShortList(value) {
       return value is list && value.size() <= 50;
     }
@@ -28,7 +33,7 @@ service cloud.firestore {
 
     function isValidHero(hero, heroId) {
       return hero.keys().hasOnly([
-          'id', 'slug', 'name', 'title', 'faction', 'types', 'tier', 'minimumRelics',
+          'id', 'slug', 'name', 'title', 'portrait', 'faction', 'types', 'tier', 'minimumRelics',
           'minimumExclusiveEquipment', 'placement', 'statFocus', 'stigmataFourSet',
           'stigmataTwoSet', 'collections', 'artifacts', 'generalTalentsPvp', 'gems',
           'gemTalents', 'notes'
@@ -40,6 +45,7 @@ service cloud.firestore {
         && isText(hero.name, 100)
         && isOptionalText(hero, 'title', 200)
         && isOptionalText(hero, 'placement', 200)
+        && (!('portrait' in hero) || isIcon(hero.portrait))
         && hero.faction in ['superman', 'technology', 'dark', 'nature', 'god', 'universe']
         && hero.tier in ['S+', 'S', 'A', 'B']
         && hero.types is list
@@ -124,8 +130,7 @@ service cloud.firestore {
         && itemId.matches('^[a-z0-9]+(-[a-z0-9]+)*$')
         && request.resource.data.keys().hasOnly(['name', 'image'])
         && isText(request.resource.data.name, 100)
-        && isText(request.resource.data.image, 200000)
-        && request.resource.data.image.matches('^data:image/(webp|png);base64,[A-Za-z0-9+/=]+$');
+        && isIcon(request.resource.data.image);
       allow delete: if false;
     }
 

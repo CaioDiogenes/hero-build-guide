@@ -19,6 +19,7 @@ export interface Hero {
   slug: string;
   name: string;
   title?: string;
+  portrait?: string;
 
   faction: HeroFaction;
   types: HeroType[];

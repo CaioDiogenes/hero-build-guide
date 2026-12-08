@@ -1,0 +1,43 @@
+:host {
+  position: relative;
+
+  display: grid;
+  flex: none;
+  place-items: center;
+
+  width: 4.5rem;
+  height: 4.5rem;
+
+  color: var(--color-text-muted);
+
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+
+  overflow: hidden;
+}
+
+:host(:hover),
+:host(:focus-within) {
+  border-color: var(--color-primary);
+}
+
+img {
+  width: 4rem;
+  height: 4rem;
+
+  object-fit: contain;
+}
+
+input {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+
+  opacity: 0;
+  cursor: pointer;
+}

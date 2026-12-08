@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   effect,
   inject,
   input,
@@ -15,7 +16,9 @@ import {
 } from '../../../core/constants/hero-options';
 import { HeroFaction } from '../../../core/models/faction.model';
 import { Hero, HeroTier, HeroType } from '../../../core/models/hero.model';
+import { HeroImageService } from '../../../core/services/hero-image.service';
 import { injectItemNames } from '../../../core/utils/item-names';
+import { ImagePicker } from '../../../shared/components/image-picker/image-picker';
 import { TagListInput } from '../../../shared/components/tag-list-input/tag-list-input';
 import { ItemAdd } from '../item-add/item-add';
 
@@ -24,12 +27,13 @@ export type HeroDraft = Omit<Hero, 'id' | 'slug'>;
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-hero-form',
-  imports: [ItemAdd, ReactiveFormsModule, TagListInput],
+  imports: [ImagePicker, ItemAdd, ReactiveFormsModule, TagListInput],
   templateUrl: './hero-form.html',
   styleUrl: './hero-form.scss',
 })
 export class HeroForm {
   private readonly fb = inject(NonNullableFormBuilder);
+  private readonly heroImages = inject(HeroImageService);
 
   readonly hero = input<Hero>();
   readonly submitLabel = input('Save changes');
@@ -39,6 +43,14 @@ export class HeroForm {
   readonly cancelled = output<void>();
 
   readonly showInvalid = signal(false);
+  readonly uploadedImage = signal<string | undefined>(undefined);
+  readonly imageFailed = signal(false);
+
+  readonly picture = computed(() => {
+    const hero = this.hero();
+
+    return this.uploadedImage() ?? (hero && this.heroImages.getImageUrl(hero));
+  });
 
   readonly factionOptions = HERO_FACTION_OPTIONS;
   readonly tierOptions = HERO_TIER_OPTIONS;
@@ -133,6 +145,7 @@ export class HeroForm {
     const draft: HeroDraft = {
       name: value.name.trim(),
       title: value.title.trim() || undefined,
+      portrait: this.uploadedImage() ?? this.hero()?.portrait,
       faction: value.faction as HeroFaction,
       types: value.types,
       tier: value.tier as HeroTier,

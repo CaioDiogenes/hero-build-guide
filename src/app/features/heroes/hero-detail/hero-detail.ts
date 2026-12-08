@@ -56,8 +56,6 @@ export class HeroDetail {
   readonly viewModel$ = this.route.paramMap.pipe(
     map((params) => params.get('slug') ?? ''),
 
-    tap(() => this.fallback.reset()),
-
     switchMap((slug) =>
       this.heroService.getHeroNavigationBySlug(slug).pipe(
         map((navigation) => ({
@@ -76,6 +74,8 @@ export class HeroDetail {
 
     tap((viewModel) => {
       const hero = viewModel.navigation?.hero;
+
+      this.fallback.reset();
 
       this.title.setTitle(
         hero ? `${hero.name} Build | Hero Build Guide` : 'Hero Not Found | Hero Build Guide',

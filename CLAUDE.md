@@ -192,6 +192,11 @@ first stigma saves are in `stigmaEdits`), because Firebase Storage needs a paid 
 artifacts). Items cannot be renamed or deleted in the app. `validate:data` still warns about items
 without a file.
 
+**Hero portraits:** `HeroImageService.getImageUrl(hero)` returns `hero.portrait` (a 128px data URL an editor
+picked in `HeroForm` with `ImagePicker`, stored in the hero document) or else
+`assets/heroes/<slug>.webp`. Some hero documents still have an old, unused `image` path; the form drops
+it on save.
+
 **Match draft** (`/match-draft`, `features/match-draft/`): per team tab 1–5, an enemy formation and
 the counter formation, each 2 rows × 3 slots (`core/models/lineup.model.ts`: indexes 0–2 front row,
 3–5 back, empty = `null`; a filled slot is `{ hero, artifact? }` so equipment moves with the

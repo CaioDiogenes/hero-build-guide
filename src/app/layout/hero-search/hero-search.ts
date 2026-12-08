@@ -84,7 +84,7 @@ export class HeroSearch {
   }
 
   portraitFor(hero: Hero): string {
-    return this.heroImageService.getImageUrl(hero.slug);
+    return this.heroImageService.getImageUrl(hero);
   }
 
   optionId(index: number): string {

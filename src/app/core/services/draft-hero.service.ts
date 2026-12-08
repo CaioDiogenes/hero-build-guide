@@ -47,7 +47,7 @@ export class DraftHeroService {
       faction: hero.faction,
       tier: hero.tier,
       artifacts: hero.artifacts,
-      imageUrl: this.heroImages.getImageUrl(hero.slug),
+      imageUrl: this.heroImages.getImageUrl(hero),
     };
   }
 
