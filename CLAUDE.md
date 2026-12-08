@@ -8,9 +8,12 @@ Read `PATCH_NOTES.md` first: it lists what changed in each deploy and what is st
 session". Update it with every deploy. Commit, push or deploy only when the owner asks. To publish:
 `npm run deploy:cloudflare` (needs `npx wrangler@4 login` once). The site is at
 https://hbg.hero-build-guide.workers.dev, set up in `wrangler.jsonc` (static files only, unknown paths
-serve `index.html`) and `public/_headers` (caching). The old GitHub Pages site stays up until it
-becomes a redirect; it is published with `npx ng deploy --base-href=/hero-build-guide/` (in Git Bash,
-prefix it with `MSYS_NO_PATHCONV=1`).
+serve `index.html`) and `public/_headers` (caching). The old GitHub Pages
+address (branch `gh-pages`) only serves `redirect/index.html`, which opens the same page on the new
+site and passes saved Tools levels in the URL hash; `importToolsProgress()` (`core/utils/`) validates
+and stores them once, before the app starts. Publish changes to the redirect with
+`npx angular-cli-ghpages@latest --dir=redirect`. A new site address must be changed there and added to
+Firebase's authorized domains.
 `good to know.txt` holds the owner's game notes (costs, store list); it is local only, not in git.
 
 ## Commands
@@ -24,7 +27,6 @@ npm run list:hero-routes   # print /heroes/:slug for every hero, sorted by name
 npm run format              # prettier --write across src/ and scripts/
 npm run format:check        # prettier --check (same scope) — run before considering work done
 npm run deploy:cloudflare  # build and deploy to Cloudflare
-npx ng deploy --base-href=/hero-build-guide/   # deploy to the old GitHub Pages site
 
 # Firestore hero data sync (requires GOOGLE_APPLICATION_CREDENTIALS to point at a
 # Firebase service account key — see "Collaborative hero editing" below)
@@ -111,8 +113,8 @@ engine only for pipeline regex functions, which this app does not use. To use th
 **Data loading pattern:** guide/faction content lives as static JSON under `public/data/` (not an
 API), fetched with `HttpClient` and cached via `shareReplay({ bufferSize: 1, refCount: true })`.
 URLs for that content are always resolved via `AppPathService.getUrl(path)`, which builds against
-`document.baseURI` rather than a root-absolute path — required because the app deploys to a
-GitHub Pages subpath, where a literal `/data/...` URL would 404 in production. Every new
+`document.baseURI` rather than a root-absolute path — so the app also works when it
+is served from a subpath. Every new
 data/asset fetch must go through this service. **Hero data is the exception** — see below.
 
 **Hero data:** lives in Firestore (collection `heroes`, one document per hero, doc ID = hero

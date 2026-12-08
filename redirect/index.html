@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hero Build Guide has moved</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href="https://hbg.hero-build-guide.workers.dev/" />
+    <script>
+      const path = location.pathname.replace(/^\/hero-build-guide\/?/, '');
+      const target = new URL('https://hbg.hero-build-guide.workers.dev/');
+      target.pathname = '/' + path;
+      target.search = location.search;
+      target.hash = location.hash;
+
+      try {
+        const awakening = JSON.parse(localStorage.getItem('hbg-tools-awakening'));
+        const equipment = JSON.parse(localStorage.getItem('hbg-tools-equipment'));
+
+        if (awakening || equipment) {
+          target.hash =
+            'tools-progress=' + encodeURIComponent(JSON.stringify({ awakening, equipment }));
+        }
+      } catch {}
+
+      location.replace(target);
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content="0; url=https://hbg.hero-build-guide.workers.dev/" />
+    </noscript>
+    <style>
+      body {
+        margin: 20vh 1rem;
+        color: #f7f2ff;
+        background: #090611;
+        font-family: system-ui, sans-serif;
+        text-align: center;
+      }
+
+      a {
+        color: #ad7aff;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Hero Build Guide has moved</h1>
+    <p><a href="https://hbg.hero-build-guide.workers.dev/">Open the new site</a></p>
+  </body>
+</html>

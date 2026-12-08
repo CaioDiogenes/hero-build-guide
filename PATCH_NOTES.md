@@ -6,10 +6,6 @@ Newest first. Add an entry here for every deploy, and keep "Next session" up to 
 
 Waiting on the owner:
 
-- [ ] Save one hero and one match draft on the live site. The stricter Firestore rules were deployed
-      after the last confirmed save. If saving fails, restore the old rules:
-      `git show 93f376f:firestore.rules > firestore.rules`, then
-      `npx firebase-tools deploy --only firestore:rules --project hero-build-guide`.
 - [ ] Confirm that "Nadja" in the store notes is Wadjet (a guess).
 - [ ] Check the Evil weapon costs for levels 17–20 in game. The site uses 500 for 17–18 and 600 for
       19–20, so that the total matches 15,900. The notes say 600 and 800.
@@ -21,17 +17,17 @@ To decide:
 
 - [ ] Database limit: the free Firestore plan allows 50,000 reads a day and the hero list uses 90, so
       about 550 visits a day. Idea: visitors load heroes from a static file, only editors read live.
+- [ ] Show a message when sign-in fails. Today the popup just closes.
 
-Move to Cloudflare:
+## 2026-12-08: GitHub Pages redirects to Cloudflare
 
-- [ ] Owner: keep the address `hbg.hero-build-guide.workers.dev`, or rename the account's
-      `workers.dev` subdomain to `corchc`. Decide before sharing the link.
-- [ ] Owner: add the address to Firebase's authorized domains, then sign in there and save one hero
-      and one match draft.
-- [ ] Then replace the GitHub Pages site with a redirect that opens the same page and carries over
-      saved Tools levels. Keep the repo and its Pages setting on. Until then, the old site still has
-      the popup typing bug.
-- [ ] Then remove `angular-cli-ghpages` and the unused local `.github/` workflow.
+- The site's address is now https://hbg.hero-build-guide.workers.dev. Old links open the same page
+  there. Keep the GitHub repo and its Pages setting on, or old links stop working.
+- Saved Tools levels are copied over on the first visit from the old address.
+- The owner confirmed that sign-in and saving a hero and a match draft work on the new site, with the
+  stricter Firestore rules.
+- Removed the GitHub Pages deploy tool. Do not commit the local `.github/` workflow: it would deploy
+  the app to GitHub Pages.
 
 ## 2026-12-08: Cloudflare and popup typing fix
 
