@@ -48,3 +48,6 @@ serviceAccountKey.json
 *serviceAccountKey*.json
 *firebase-adminsdk*.json
 .firebase/
+
+# Cloudflare
+.wrangler/

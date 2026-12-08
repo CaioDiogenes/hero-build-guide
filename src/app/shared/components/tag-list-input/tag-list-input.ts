@@ -30,7 +30,7 @@ export class TagListInput implements ControlValueAccessor {
   readonly values = signal<string[]>([]);
   readonly draft = signal('');
   readonly disabled = signal(false);
-  readonly focused = signal(false);
+  readonly suggesting = signal(false);
 
   readonly filteredOptions = computed(() => {
     const available = this.options().filter((option) => !this.values().includes(option));
@@ -44,7 +44,7 @@ export class TagListInput implements ControlValueAccessor {
   });
 
   readonly showSuggestions = computed(
-    () => this.focused() && this.options().length > 0 && this.filteredOptions().length > 0,
+    () => this.suggesting() && this.options().length > 0 && this.filteredOptions().length > 0,
   );
 
   private onChange: (value: string[]) => void = () => {};
@@ -67,7 +67,7 @@ export class TagListInput implements ControlValueAccessor {
   }
 
   onBlur(): void {
-    this.focused.set(false);
+    this.suggesting.set(false);
     this.onTouched();
   }
 
@@ -86,6 +86,8 @@ export class TagListInput implements ControlValueAccessor {
 
   private addValue(value: string): void {
     const trimmed = value.trim();
+
+    this.suggesting.set(false);
 
     if (!trimmed || this.values().includes(trimmed)) {
       this.draft.set('');

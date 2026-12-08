@@ -6,7 +6,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Read `PATCH_NOTES.md` first: it lists what changed in each deploy and what is still open under "Next
 session". Update it with every deploy. Commit, push or deploy only when the owner asks. To publish:
-`npx ng deploy --base-href=/hero-build-guide/` (in Git Bash, prefix it with `MSYS_NO_PATHCONV=1`).
+`npm run deploy:cloudflare` (needs `npx wrangler@4 login` once). The site is at
+https://hbg.hero-build-guide.workers.dev, set up in `wrangler.jsonc` (static files only, unknown paths
+serve `index.html`) and `public/_headers` (caching). The old GitHub Pages site stays up until it
+becomes a redirect; it is published with `npx ng deploy --base-href=/hero-build-guide/` (in Git Bash,
+prefix it with `MSYS_NO_PATHCONV=1`).
 `good to know.txt` holds the owner's game notes (costs, store list); it is local only, not in git.
 
 ## Commands
@@ -19,7 +23,8 @@ npm run validate:data      # validate all hero JSON files in public/data/heroes/
 npm run list:hero-routes   # print /heroes/:slug for every hero, sorted by name
 npm run format              # prettier --write across src/ and scripts/
 npm run format:check        # prettier --check (same scope) — run before considering work done
-npx ng deploy --base-href=/hero-build-guide/   # deploy to GitHub Pages
+npm run deploy:cloudflare  # build and deploy to Cloudflare
+npx ng deploy --base-href=/hero-build-guide/   # deploy to the old GitHub Pages site
 
 # Firestore hero data sync (requires GOOGLE_APPLICATION_CREDENTIALS to point at a
 # Firebase service account key — see "Collaborative hero editing" below)
@@ -158,7 +163,9 @@ current page via the shared `Modal` component (`shared/components/modal/`, a nat
 wrapper: presence in the DOM *is* the open state, mirroring how `MobileNavigation` already works
 — no separate `open` input). Close it with `modal.dismiss()`, which plays the closing animation
 before `closed` fires. Setting `heading` gives the wide form layout (title bar, full screen on
-phones). Keep `backdrop-filter` off its backdrop: it makes the popup lag. Both wrap the shared
+phones). Keep `backdrop-filter` off its backdrop: it makes the popup lag. Angular cancels an event whose
+template handler returns `false`, so handlers on the dialog must return nothing (an inline
+`flag = false` blocked every field in the popup once). Both wrap the shared
 `HeroForm` (`features/heroes/hero-form/`),
 which emits a `HeroDraft` (`Hero` minus `id`/`slug`); the caller attaches the slug — generated
 from the name via `core/utils/slug.util.ts` for new heroes, checked for uniqueness against the

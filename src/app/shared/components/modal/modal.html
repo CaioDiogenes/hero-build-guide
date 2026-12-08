@@ -6,7 +6,7 @@
   [attr.aria-label]="heading() ?? label()"
   (cancel)="onCancel($event)"
   (close)="onDialogClose($event)"
-  (pointerdown)="pressedBackdrop = isBackdrop($event)"
+  (pointerdown)="onPointerDown($event)"
   (click)="onClick($event)"
 >
   <div class="modal__panel">

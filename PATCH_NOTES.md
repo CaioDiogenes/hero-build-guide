@@ -21,10 +21,23 @@ To decide:
 
 - [ ] Database limit: the free Firestore plan allows 50,000 reads a day and the hero list uses 90, so
       about 550 visits a day. Idea: visitors load heroes from a static file, only editors read live.
-- [ ] Hosting: stay on GitHub Pages or move to Cloudflare Pages. Moving needs the new address in
-      Firebase's authorized domains and a redirect from the old one.
-- [ ] `.github/` is not in git. Its workflow publishes on every push to `master`, but GitHub Pages is
-      currently set to serve the `gh-pages` branch, so that setting must change first.
+
+Move to Cloudflare:
+
+- [ ] Owner: keep the address `hbg.hero-build-guide.workers.dev`, or rename the account's
+      `workers.dev` subdomain to `corchc`. Decide before sharing the link.
+- [ ] Owner: add the address to Firebase's authorized domains, then sign in there and save one hero
+      and one match draft.
+- [ ] Then replace the GitHub Pages site with a redirect that opens the same page and carries over
+      saved Tools levels. Keep the repo and its Pages setting on. Until then, the old site still has
+      the popup typing bug.
+- [ ] Then remove `angular-cli-ghpages` and the unused local `.github/` workflow.
+
+## 2026-12-08: Cloudflare and popup typing fix
+
+- The site is also live on Cloudflare. This version is not on GitHub Pages.
+- Fields in the add and edit hero popup accept typing again (broken by the previous release).
+- The suggestion list closes after adding a tag, so it no longer covers the next field.
 
 ## 2026-12-08: smoother hero popup and Tools fix on phones
 

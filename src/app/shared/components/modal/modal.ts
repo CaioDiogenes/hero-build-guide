@@ -26,7 +26,7 @@ export class Modal implements AfterViewInit {
   readonly closing = signal(false);
   readonly closeDuration = `${CLOSE_DURATION_MS}ms`;
 
-  pressedBackdrop = false;
+  private pressedBackdrop = false;
 
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
@@ -59,13 +59,17 @@ export class Modal implements AfterViewInit {
     }
   }
 
+  onPointerDown(event: Event): void {
+    this.pressedBackdrop = this.isBackdrop(event);
+  }
+
   onClick(event: MouseEvent): void {
     if (this.pressedBackdrop && this.isBackdrop(event)) {
       this.dismiss();
     }
   }
 
-  isBackdrop(event: Event): boolean {
+  private isBackdrop(event: Event): boolean {
     return event.target === this.dialog().nativeElement;
   }
 }

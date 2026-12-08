@@ -1,0 +1,8 @@
+/*.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+/*.css
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+/data/assets/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
