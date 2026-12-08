@@ -7,6 +7,7 @@ import { of } from 'rxjs';
 import { AuthService } from '../core/services/auth.service';
 import { HeroService } from '../core/services/hero.service';
 import { LineupService } from '../core/services/lineup.service';
+import { StigmaService } from '../core/services/stigma.service';
 import { LINEUP_TEAM_IDS, createEmptyLineup } from '../core/models/lineup.model';
 
 const fakeAuthService: Partial<AuthService> = {
@@ -30,6 +31,11 @@ const fakeLineupService: Partial<LineupService> = {
   saveLineup: async () => undefined,
 };
 
+const fakeStigmaService = {
+  stigmata: () => [],
+  saveStigma: async () => undefined,
+};
+
 export function provideTestServices(): (Provider | EnvironmentProviders)[] {
   return [
     provideRouter([]),
@@ -38,5 +44,6 @@ export function provideTestServices(): (Provider | EnvironmentProviders)[] {
     { provide: AuthService, useValue: fakeAuthService },
     { provide: HeroService, useValue: fakeHeroService },
     { provide: LineupService, useValue: fakeLineupService },
+    { provide: StigmaService, useValue: fakeStigmaService },
   ];
 }

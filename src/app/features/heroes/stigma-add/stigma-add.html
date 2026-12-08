@@ -1,0 +1,53 @@
+@if (open()) {
+  <div class="stigma-add" role="group" aria-label="New stigma">
+    <label class="stigma-add__image">
+      @if (image(); as preview) {
+        <img [src]="preview" alt="Icon preview" width="64" height="64" />
+      } @else {
+        <span>Choose image</span>
+      }
+      <input
+        #fileInput
+        type="file"
+        accept="image/*"
+        aria-label="Stigma image"
+        (change)="chooseImage(fileInput.files?.[0]); fileInput.value = ''"
+      />
+    </label>
+
+    <input
+      #nameInput
+      class="stigma-add__name"
+      type="text"
+      placeholder="Stigma name"
+      aria-label="Stigma name"
+      maxlength="100"
+      autocomplete="off"
+      [value]="name()"
+      (input)="name.set(nameInput.value)"
+      (keydown.enter)="$event.preventDefault(); save()"
+    />
+
+    <div class="stigma-add__actions">
+      <button type="button" class="button button--ghost" (click)="close()">Close</button>
+      <button
+        type="button"
+        class="button button--primary"
+        [disabled]="saving() || !image() || !slug()"
+        (click)="save()"
+      >
+        {{ saving() ? 'Saving…' : 'Save stigma' }}
+      </button>
+    </div>
+  </div>
+} @else {
+  <button type="button" class="button button--ghost" (click)="open.set(true)">
+    + New stigma or image
+  </button>
+}
+
+@if (message(); as text) {
+  <p class="stigma-add__message" [class.stigma-add__message--error]="failed()" role="status">
+    {{ text }}
+  </p>
+}

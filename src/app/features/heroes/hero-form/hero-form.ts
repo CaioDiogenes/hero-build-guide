@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   effect,
   inject,
   input,
@@ -18,20 +19,23 @@ import {
 import { HeroFaction } from '../../../core/models/faction.model';
 import { Hero, HeroTier, HeroType } from '../../../core/models/hero.model';
 import { HeroService } from '../../../core/services/hero.service';
+import { StigmaService } from '../../../core/services/stigma.service';
 import { TagListInput } from '../../../shared/components/tag-list-input/tag-list-input';
+import { StigmaAdd } from '../stigma-add/stigma-add';
 
 export type HeroDraft = Omit<Hero, 'id' | 'slug'>;
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-hero-form',
-  imports: [ReactiveFormsModule, TagListInput],
+  imports: [ReactiveFormsModule, StigmaAdd, TagListInput],
   templateUrl: './hero-form.html',
   styleUrl: './hero-form.scss',
 })
 export class HeroForm {
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly heroService = inject(HeroService);
+  private readonly savedStigmata = inject(StigmaService).stigmata;
 
   readonly hero = input<Hero>();
   readonly submitLabel = input('Save changes');
@@ -46,10 +50,15 @@ export class HeroForm {
   readonly tierOptions = HERO_TIER_OPTIONS;
   readonly typeOptions = HERO_TYPE_OPTIONS;
 
-  readonly stigmaOptions = this.valuesInUse((hero) => [
+  private readonly stigmataInUse = this.valuesInUse((hero) => [
     ...hero.stigmataFourSet,
     ...hero.stigmataTwoSet,
   ]);
+  readonly stigmaOptions = computed(() =>
+    [
+      ...new Set([...this.stigmataInUse(), ...this.savedStigmata().map((stigma) => stigma.name)]),
+    ].sort((first, second) => first.localeCompare(second)),
+  );
   readonly collectionOptions = this.valuesInUse((hero) => hero.collections);
   readonly artifactOptions = this.valuesInUse((hero) => hero.artifacts);
   readonly gemOptions = this.valuesInUse((hero) => hero.gems);

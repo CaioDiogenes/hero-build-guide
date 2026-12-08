@@ -1,0 +1,103 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.stigma-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+
+  padding: var(--space-3);
+
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  &__image {
+    position: relative;
+
+    display: grid;
+    flex: none;
+    place-items: center;
+
+    width: 4.5rem;
+    height: 4.5rem;
+
+    color: var(--color-text-muted);
+
+    border: 1px dashed var(--color-border-strong);
+    border-radius: var(--radius-md);
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+
+    cursor: pointer;
+    overflow: hidden;
+
+    &:hover,
+    &:focus-within {
+      border-color: var(--color-primary);
+    }
+
+    input {
+      position: absolute;
+      inset: 0;
+
+      width: 100%;
+
+      opacity: 0;
+      cursor: pointer;
+    }
+  }
+
+  &__name {
+    flex: 1 1 9rem;
+
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.65rem 0.8rem;
+
+    color: var(--color-text);
+    background: var(--color-background-soft);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    outline: none;
+
+    &:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px var(--color-primary-soft);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  &__message {
+    margin: var(--space-2) 0 0;
+
+    color: var(--color-success);
+    font-size: 0.85rem;
+
+    &--error {
+      color: var(--color-error);
+    }
+  }
+}
+
+@include respond-max(699px) {
+  .stigma-add__actions {
+    flex: 1 0 100%;
+
+    .button {
+      flex: 1;
+    }
+  }
+}

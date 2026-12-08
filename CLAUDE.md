@@ -186,6 +186,12 @@ Firestore via `HeroService.getDistinctValues()`, and passes them to `TagListInpu
 is still accepted as freeform on Enter/Add — the dropdown is a convenience, not a restriction, so
 new game content is never blocked.
 
+**Uploaded stigmata:** `StigmaAdd` (inside `HeroForm`) lets editors save a stigma's name and image.
+`toIconDataUrl()` crops the image to a 128px square data URL, stored in Firestore `stigmata/{slug}` via
+`StigmaService` (public read, editor-only write, audit in `stigmaEdits`), because Firebase Storage needs
+a paid plan. `StigmaImageService` prefers an uploaded image over the file in `assets/stigmas/`, and
+saved names join the form's suggestions. `validate:data` still warns about stigmata without a file.
+
 **Match draft** (`/match-draft`, `features/match-draft/`): per team tab 1–5, an enemy formation and
 the counter formation, each 2 rows × 3 slots (`core/models/lineup.model.ts`: indexes 0–2 front row,
 3–5 back, empty = `null`; a filled slot is `{ hero, artifact? }` so equipment moves with the

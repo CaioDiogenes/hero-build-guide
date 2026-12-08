@@ -6,6 +6,7 @@ Newest first. Add an entry here for every deploy, and keep "Next session" up to 
 
 Waiting on the owner:
 
+- [ ] Upload the Blood Pact picture (edit Maple). It is the first real save of a stigma.
 - [ ] Confirm that "Nadja" in the store notes is Wadjet (a guess).
 - [ ] Check the Evil weapon costs for levels 17–20 in game. The site uses 500 for 17–18 and 600 for
       19–20, so that the total matches 15,900. The notes say 600 and 800.
@@ -18,6 +19,12 @@ To decide:
 - [ ] Database limit: the free Firestore plan allows 50,000 reads a day and the hero list uses 90, so
       about 550 visits a day. Idea: visitors load heroes from a static file, only editors read live.
 - [ ] Show a message when sign-in fails. Today the popup just closes.
+
+## 2026-12-08: add stigmata with a picture
+
+- Editors can save a new stigma, or a new picture for an existing one, in the add and edit hero popup
+  ("+ New stigma or image").
+- New Firestore rules for `stigmata` and `stigmaEdits`. Hero and match draft rules are unchanged.
 
 ## 2026-12-08: GitHub Pages redirects to Cloudflare
 
