@@ -1,58 +1,62 @@
-<div class="tag-list-input">
-  <ul class="tag-list-input__tags">
-    @for (value of values(); track value; let index = $index) {
-      <li class="tag-list-input__tag">
-        <span>{{ value }}</span>
+<div class="tag-list-input" [class.tag-list-input--disabled]="disabled()">
+  @for (value of values(); track value; let index = $index) {
+    <span class="tag-list-input__tag">
+      <span>{{ value }}</span>
 
-        <button
-          type="button"
-          class="tag-list-input__remove"
-          [disabled]="disabled()"
-          (click)="remove(index)"
-          [attr.aria-label]="'Remove ' + value"
-        >
-          &times;
-        </button>
-      </li>
-    }
-  </ul>
-
-  <div class="tag-list-input__editor">
-    <div class="tag-list-input__input-wrap">
-      <input
-        #draftInput
-        type="text"
-        class="tag-list-input__input"
-        [value]="draft()"
-        (input)="draft.set(draftInput.value)"
+      <button
+        type="button"
+        class="tag-list-input__remove"
         [disabled]="disabled()"
-        (keydown.enter)="$event.preventDefault(); addFromDraft()"
-        (focus)="focused.set(true)"
-        (blur)="onBlur()"
-        placeholder="Add and press Enter"
-        autocomplete="off"
-      />
+        (click)="remove(index)"
+        [attr.aria-label]="'Remove ' + value"
+      >
+        &times;
+      </button>
+    </span>
+  }
 
-      @if (showSuggestions()) {
-        <ul class="tag-list-input__suggestions">
-          @for (option of filteredOptions(); track option) {
-            <li>
-              <button type="button" (mousedown)="$event.preventDefault(); selectOption(option)">
-                {{ option }}
-              </button>
-            </li>
-          }
-        </ul>
-      }
-    </div>
+  <input
+    #draftInput
+    type="text"
+    class="tag-list-input__input"
+    [attr.aria-label]="label()"
+    [value]="draft()"
+    (input)="draft.set(draftInput.value)"
+    [disabled]="disabled()"
+    (keydown.enter)="$event.preventDefault(); addFromDraft()"
+    (focus)="focused.set(true)"
+    (blur)="onBlur()"
+    placeholder="Add…"
+    autocomplete="off"
+    enterkeyhint="done"
+  />
 
+  @if (draft().trim()) {
     <button
       type="button"
       class="tag-list-input__add"
-      [disabled]="disabled() || !draft().trim()"
+      [disabled]="disabled()"
+      (mousedown)="$event.preventDefault()"
       (click)="addFromDraft()"
     >
       Add
     </button>
-  </div>
+  }
+
+  @if (showSuggestions()) {
+    <ul class="tag-list-input__suggestions">
+      @for (option of filteredOptions(); track option) {
+        <li>
+          <button
+            type="button"
+            tabindex="-1"
+            (mousedown)="$event.preventDefault()"
+            (click)="selectOption(option)"
+          >
+            {{ option }}
+          </button>
+        </li>
+      }
+    </ul>
+  }
 </div>

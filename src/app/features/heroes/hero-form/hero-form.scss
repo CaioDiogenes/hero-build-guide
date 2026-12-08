@@ -1,10 +1,12 @@
 @use 'mixins' as *;
 
-.hero-form {
-  display: grid;
-  gap: var(--space-5);
+:host {
+  display: block;
+}
 
-  label {
+.hero-form {
+  label:not(.hero-form__checkbox),
+  &__label {
     display: block;
 
     margin-bottom: var(--space-2);
@@ -53,19 +55,41 @@
     background: var(--color-background-soft);
   }
 
-  &__grid {
+  &__section {
     display: grid;
     gap: var(--space-4);
+
+    min-width: 0;
+    margin: 0;
+    padding: var(--space-5);
+
+    border: 0;
+    border-bottom: 1px solid var(--color-border);
+
+    &:last-of-type {
+      border-bottom: 0;
+    }
+
+    legend {
+      float: left;
+
+      padding: 0;
+
+      color: var(--color-primary-tint);
+      font-weight: 800;
+    }
   }
 
   &__field {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
   }
 
   &__checkbox-group {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-3);
+    gap: var(--space-2);
   }
 
   &__checkbox {
@@ -131,15 +155,54 @@
     font-size: 0.8rem;
   }
 
-  &__actions {
+  &__footer {
+    position: sticky;
+    z-index: 20;
+    bottom: 0;
+
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
     gap: var(--space-3);
+
+    padding: var(--space-3) var(--space-5);
+
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+
+    .hero-form__error {
+      flex: 1 0 100%;
+
+      margin: 0;
+    }
   }
 }
 
 @include respond-min(700px) {
-  .hero-form__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .hero-form {
+    &__section {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &__section legend,
+    &__field--full {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+@include respond-max(699px) {
+  .hero-form {
+    &__section {
+      padding: var(--space-4);
+    }
+
+    &__footer {
+      padding: var(--space-3) var(--space-4);
+
+      .button {
+        flex: 1;
+      }
+    }
   }
 }

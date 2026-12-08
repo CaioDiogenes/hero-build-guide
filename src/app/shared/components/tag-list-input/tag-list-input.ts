@@ -24,6 +24,7 @@ const MAX_SUGGESTIONS = 8;
   ],
 })
 export class TagListInput implements ControlValueAccessor {
+  readonly label = input<string>();
   readonly options = input<string[]>([]);
 
   readonly values = signal<string[]>([]);

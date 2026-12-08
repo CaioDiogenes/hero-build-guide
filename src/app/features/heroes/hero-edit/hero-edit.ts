@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { Hero } from '../../../core/models/hero.model';
 import { HeroService } from '../../../core/services/hero.service';
 import { Modal } from '../../../shared/components/modal/modal';
@@ -9,7 +17,6 @@ import { HeroDraft, HeroForm } from '../hero-form/hero-form';
   selector: 'app-hero-edit',
   imports: [Modal, HeroForm],
   templateUrl: './hero-edit.html',
-  styleUrl: './hero-edit.scss',
 })
 export class HeroEdit {
   private readonly heroService = inject(HeroService);
@@ -17,6 +24,8 @@ export class HeroEdit {
   readonly hero = input.required<Hero>();
   readonly saved = output<void>();
   readonly cancelled = output<void>();
+
+  private readonly modal = viewChild(Modal);
 
   readonly saving = signal(false);
   readonly errorMessage = signal<string | undefined>(undefined);
@@ -29,6 +38,7 @@ export class HeroEdit {
 
     try {
       if (await this.heroService.updateHero({ ...draft, id, slug })) {
+        await this.modal()?.dismiss();
         this.saved.emit();
       } else {
         this.errorMessage.set('This hero no longer exists.');

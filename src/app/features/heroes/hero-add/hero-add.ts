@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject, output, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { toSlug } from '../../../core/utils/slug.util';
 import { HeroService } from '../../../core/services/hero.service';
 import { Modal } from '../../../shared/components/modal/modal';
@@ -9,13 +16,14 @@ import { HeroDraft, HeroForm } from '../hero-form/hero-form';
   selector: 'app-hero-add',
   imports: [Modal, HeroForm],
   templateUrl: './hero-add.html',
-  styleUrl: './hero-add.scss',
 })
 export class HeroAdd {
   private readonly heroService = inject(HeroService);
 
   readonly created = output<string>();
   readonly cancelled = output<void>();
+
+  private readonly modal = viewChild(Modal);
 
   readonly saving = signal(false);
   readonly errorMessage = signal<string | undefined>(undefined);
@@ -33,6 +41,7 @@ export class HeroAdd {
 
     try {
       if (await this.heroService.addHero({ ...draft, id: slug, slug })) {
+        await this.modal()?.dismiss();
         this.created.emit(slug);
       } else {
         this.errorMessage.set(

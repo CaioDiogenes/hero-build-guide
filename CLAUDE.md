@@ -2,6 +2,13 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Continuing work
+
+Read `PATCH_NOTES.md` first: it lists what changed in each deploy and what is still open under "Next
+session". Update it with every deploy. Commit, push or deploy only when the owner asks. To publish:
+`npx ng deploy --base-href=/hero-build-guide/` (in Git Bash, prefix it with `MSYS_NO_PATHCONV=1`).
+`good to know.txt` holds the owner's game notes (costs, store list); it is local only, not in git.
+
 ## Commands
 
 ```bash
@@ -12,7 +19,7 @@ npm run validate:data      # validate all hero JSON files in public/data/heroes/
 npm run list:hero-routes   # print /heroes/:slug for every hero, sorted by name
 npm run format              # prettier --write across src/ and scripts/
 npm run format:check        # prettier --check (same scope) — run before considering work done
-npx ng deploy              # deploy to GitHub Pages via angular-cli-ghpages
+npx ng deploy --base-href=/hero-build-guide/   # deploy to GitHub Pages
 
 # Firestore hero data sync (requires GOOGLE_APPLICATION_CREDENTIALS to point at a
 # Firebase service account key — see "Collaborative hero editing" below)
@@ -149,7 +156,10 @@ Add/edit happens in a modal, not a routed page — clicking "Add hero" or "Edit 
 `HeroAdd`/`HeroEdit` (`features/heroes/hero-add/`, `features/heroes/hero-edit/`) inline over the
 current page via the shared `Modal` component (`shared/components/modal/`, a native `<dialog>`
 wrapper: presence in the DOM *is* the open state, mirroring how `MobileNavigation` already works
-— no separate `open` input). Both wrap the shared `HeroForm` (`features/heroes/hero-form/`),
+— no separate `open` input). Close it with `modal.dismiss()`, which plays the closing animation
+before `closed` fires. Setting `heading` gives the wide form layout (title bar, full screen on
+phones). Keep `backdrop-filter` off its backdrop: it makes the popup lag. Both wrap the shared
+`HeroForm` (`features/heroes/hero-form/`),
 which emits a `HeroDraft` (`Hero` minus `id`/`slug`); the caller attaches the slug — generated
 from the name via `core/utils/slug.util.ts` for new heroes, checked for uniqueness against the
 live database inside the transaction (`addHero()` resolves to `false` if the slug is taken). Because `hero-detail` stays mounted underneath the edit modal

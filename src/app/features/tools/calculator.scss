@@ -2,6 +2,7 @@
 
 .calculator {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
 
   p {
@@ -131,6 +132,16 @@
       padding-inline: 0.4rem;
 
       font-size: 0.72rem;
+    }
+  }
+}
+
+@include respond-max(359px) {
+  .calculator__table {
+    font-size: 0.8rem;
+
+    td:last-child {
+      white-space: normal;
     }
   }
 }

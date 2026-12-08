@@ -1,14 +1,9 @@
-<app-modal label="Add hero" (closed)="cancelled.emit()">
-  <h2>Add hero</h2>
-
-  @if (errorMessage(); as message) {
-    <p class="form-error">{{ message }}</p>
-  }
-
+<app-modal #modal heading="Add hero" (closed)="cancelled.emit()">
   <app-hero-form
     submitLabel="Add hero"
     [saving]="saving()"
+    [error]="errorMessage()"
     (submitHero)="onSave($event)"
-    (cancelled)="cancelled.emit()"
+    (cancelled)="modal.dismiss()"
   />
 </app-modal>

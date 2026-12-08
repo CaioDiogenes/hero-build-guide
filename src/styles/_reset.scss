@@ -10,6 +10,11 @@ html {
   color-scheme: dark;
 }
 
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 body {
   min-height: 100%;
   margin: 0;

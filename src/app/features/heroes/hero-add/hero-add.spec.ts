@@ -8,6 +8,11 @@ import { HeroAdd } from './hero-add';
 describe('HeroAdd', () => {
   const draft = { name: "Cat's Eye" } as HeroDraft;
 
+  beforeEach(() => {
+    HTMLDialogElement.prototype.showModal = vi.fn();
+    HTMLDialogElement.prototype.close = vi.fn();
+  });
+
   const setup = (addHero: HeroService['addHero']) => {
     TestBed.configureTestingModule({ providers: [provideTestServices()] });
     TestBed.inject(HeroService).addHero = addHero;

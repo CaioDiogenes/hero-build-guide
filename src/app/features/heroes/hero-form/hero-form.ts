@@ -36,6 +36,7 @@ export class HeroForm {
   readonly hero = input<Hero>();
   readonly submitLabel = input('Save changes');
   readonly saving = input(false);
+  readonly error = input<string>();
   readonly submitHero = output<HeroDraft>();
   readonly cancelled = output<void>();
 

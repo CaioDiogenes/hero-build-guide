@@ -1,0 +1,86 @@
+# Patch notes
+
+Newest first. Add an entry here for every deploy, and keep "Next session" up to date.
+
+## Next session
+
+Waiting on the owner:
+
+- [ ] Save one hero and one match draft on the live site. The stricter Firestore rules were deployed
+      after the last confirmed save. If saving fails, restore the old rules:
+      `git show 93f376f:firestore.rules > firestore.rules`, then
+      `npx firebase-tools deploy --only firestore:rules --project hero-build-guide`.
+- [ ] Confirm that "Nadja" in the store notes is Wadjet (a guess).
+- [ ] Check the Evil weapon costs for levels 17–20 in game. The site uses 500 for 17–18 and 600 for
+      19–20, so that the total matches 15,900. The notes say 600 and 800.
+- [ ] Confirm the awakening rules: can every hero on the site reach Awakening Skill?
+- [ ] Optional: an icon for Prophet's Blessing.
+- [ ] Check on an iPhone: the Tools page, and whether the hero popup feels smooth.
+
+To decide:
+
+- [ ] Database limit: the free Firestore plan allows 50,000 reads a day and the hero list uses 90, so
+      about 550 visits a day. Idea: visitors load heroes from a static file, only editors read live.
+- [ ] Hosting: stay on GitHub Pages or move to Cloudflare Pages. Moving needs the new address in
+      Firebase's authorized domains and a redirect from the old one.
+- [ ] `.github/` is not in git. Its workflow publishes on every push to `master`, but GitHub Pages is
+      currently set to serve the `gh-pages` branch, so that setting must change first.
+
+## 2026-12-08: smoother hero popup and Tools fix on phones
+
+Add and edit hero
+
+- New popup layout: grouped fields, wider on desktop, full screen on phones. Cancel, Save and errors
+  stay visible at the bottom.
+- Opens and closes with a short animation, and the slow background blur is gone.
+- Releasing the mouse outside the popup after selecting text no longer closes it.
+
+Tools page
+
+- The Clear button no longer runs off the screen with long names on phones.
+- The awakening cost table fits on very small phones.
+
+## 2026-12-08: store prices and mobile (`b0260af`)
+
+Tools page
+
+- Missing hero copies show their cost in faction crystals: 120 per copy for God and Universe, 60 for
+  the other factions.
+- 68 heroes have a price. The other 22 show "Not in the store".
+
+Phones
+
+- Home filters are behind a "Filters" button.
+- Match draft cards have smaller badges, so faces are visible.
+- Match draft editing: swipe scrolls the hero list, press and hold drags a hero.
+- Tools fields are two per row, and search text is larger to avoid iPhone zoom.
+
+## 2026-12-07: tools page and full clean-up (`c384da3`)
+
+New
+
+- Tools page with one search bar for heroes and weapons: awakening copies missing, and Source of Evil
+  or Light of Divine missing. Levels are remembered in the browser, and Clear empties the page.
+
+Faster
+
+- Heroes are cached in the browser: about 0.04 s on repeat visits instead of 0.7 s on the first.
+- Smaller first load (873 to 804 kB), and 8 oversized icons converted to real WebP (4.7 MB saved).
+
+Better behaviour
+
+- Opening a hero starts at the top, and Back returns to the same place in the list.
+- Match draft warns before leaving with unsaved changes.
+- The hero form says what is missing, and failed loads show a message.
+- Home filter bar, skip link, mobile menu (Esc closes it) and dark scrollbars fixed.
+
+Security
+
+- Stricter Firestore rules (deployed after this version went live).
+- Each save and its history entry succeed or fail together. A new hero cannot overwrite another.
+- The migrate and export scripts refuse to wipe existing data.
+- Packages updated: known vulnerabilities down from 57 to 16, none in code that runs in the browser.
+
+Removed
+
+- Style guide page, unused components and files, and all code comments.

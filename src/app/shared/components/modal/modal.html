@@ -1,11 +1,24 @@
 <dialog
   #dialog
   class="modal"
-  [attr.aria-label]="label()"
-  (close)="onDialogClose()"
-  (click)="onBackdropClick($event)"
+  [class.modal--wide]="heading()"
+  [class.modal--closing]="closing()"
+  [attr.aria-label]="heading() ?? label()"
+  (cancel)="onCancel($event)"
+  (close)="onDialogClose($event)"
+  (pointerdown)="pressedBackdrop = isBackdrop($event)"
+  (click)="onClick($event)"
 >
-  <div class="modal__panel" (click)="$event.stopPropagation()">
-    <ng-content />
+  <div class="modal__panel">
+    @if (heading(); as title) {
+      <header class="modal__header">
+        <h2 tabindex="-1" autofocus>{{ title }}</h2>
+        <button type="button" class="modal__close" aria-label="Close" (click)="dismiss()">×</button>
+      </header>
+    }
+
+    <div class="modal__body">
+      <ng-content />
+    </div>
   </div>
 </dialog>
