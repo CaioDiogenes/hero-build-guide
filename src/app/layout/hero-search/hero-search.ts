@@ -14,6 +14,7 @@ import { catchError, filter, of } from 'rxjs';
 import { Hero } from '../../core/models/hero.model';
 import { HeroImageService } from '../../core/services/hero-image.service';
 import { HeroService } from '../../core/services/hero.service';
+import { createSuggestionList } from '../../core/utils/suggestion-list';
 import { FactionIcon } from '../../shared/components/faction-icon/faction-icon';
 import { TierBadge } from '../../shared/components/tier-badge/tier-badge';
 
@@ -42,8 +43,6 @@ export class HeroSearch {
   );
 
   readonly query = signal('');
-  readonly open = signal(false);
-  readonly activeIndex = signal(-1);
 
   readonly suggestions = computed(() => {
     const term = this.query().trim().toLowerCase();
@@ -66,7 +65,11 @@ export class HeroSearch {
       .slice(0, MAX_SUGGESTIONS);
   });
 
-  readonly showPanel = computed(() => this.open() && this.query().trim().length > 0);
+  readonly list = createSuggestionList(this.suggestions, (active) =>
+    active ? this.selectHero(active) : this.showAllResults(),
+  );
+
+  readonly showPanel = computed(() => this.list.open() && this.query().trim().length > 0);
 
   constructor() {
     this.router.events
@@ -79,7 +82,7 @@ export class HeroSearch {
         const onDirectory = (tree.root.children['primary']?.segments.length ?? 0) === 0;
 
         this.query.set(onDirectory ? (tree.queryParamMap.get('search') ?? '') : '');
-        this.close();
+        this.list.close();
       });
   }
 
@@ -93,52 +96,18 @@ export class HeroSearch {
 
   onInput(value: string): void {
     this.query.set(value);
-    this.activeIndex.set(-1);
-    this.open.set(true);
-  }
-
-  onKeydown(event: KeyboardEvent): void {
-    const count = this.suggestions().length;
-
-    switch (event.key) {
-      case 'ArrowDown':
-        event.preventDefault();
-        this.open.set(true);
-        this.activeIndex.set(count ? (this.activeIndex() + 1) % count : -1);
-        break;
-
-      case 'ArrowUp':
-        event.preventDefault();
-        this.activeIndex.set(count ? (this.activeIndex() - 1 + count) % count : -1);
-        break;
-
-      case 'Enter': {
-        event.preventDefault();
-        const active = this.suggestions()[this.activeIndex()];
-
-        if (active) {
-          this.selectHero(active);
-        } else {
-          this.showAllResults();
-        }
-        break;
-      }
-
-      case 'Escape':
-        this.close();
-        break;
-    }
+    this.list.show();
   }
 
   selectHero(hero: Hero): void {
-    this.close();
+    this.list.close();
     void this.router.navigate(['/heroes', hero.slug]);
   }
 
   showAllResults(): void {
     const search = this.query().trim();
 
-    this.close();
+    this.list.close();
     void this.router.navigate(['/'], {
       queryParams: { search: search || null },
       queryParamsHandling: 'merge',
@@ -147,12 +116,7 @@ export class HeroSearch {
 
   onFocusOut(event: FocusEvent): void {
     if (!this.elementRef.nativeElement.contains(event.relatedTarget as Node | null)) {
-      this.close();
+      this.list.close();
     }
-  }
-
-  private close(): void {
-    this.open.set(false);
-    this.activeIndex.set(-1);
   }
 }

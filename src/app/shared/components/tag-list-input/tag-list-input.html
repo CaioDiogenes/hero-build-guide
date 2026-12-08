@@ -24,7 +24,7 @@
     (input)="draft.set(draftInput.value); suggesting.set(true)"
     (click)="suggesting.set(true)"
     [disabled]="disabled()"
-    (keydown.enter)="$event.preventDefault(); addFromDraft()"
+    (keydown.enter)="$event.preventDefault(); add(draft())"
     (focus)="suggesting.set(true)"
     (blur)="onBlur()"
     placeholder="Add…"
@@ -38,7 +38,7 @@
       class="tag-list-input__add"
       [disabled]="disabled()"
       (mousedown)="$event.preventDefault()"
-      (click)="addFromDraft()"
+      (click)="add(draft())"
     >
       Add
     </button>
@@ -52,7 +52,7 @@
             type="button"
             tabindex="-1"
             (mousedown)="$event.preventDefault()"
-            (click)="selectOption(option)"
+            (click)="add(option)"
           >
             {{ option }}
           </button>

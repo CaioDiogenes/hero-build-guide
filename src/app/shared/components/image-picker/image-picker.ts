@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, effect, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
 import { toIconDataUrl } from '../../../core/utils/icon-file.util';
 import { createImageFallback } from '../../../core/utils/image-fallback';
@@ -16,14 +16,7 @@ export class ImagePicker {
   readonly picked = output<string>();
   readonly failed = output<void>();
 
-  readonly fallback = createImageFallback();
-
-  constructor() {
-    effect(() => {
-      this.image();
-      this.fallback.reset();
-    });
-  }
+  readonly fallback = createImageFallback(this.image);
 
   async choose(file: File | undefined): Promise<void> {
     if (!file) {

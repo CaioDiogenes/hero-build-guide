@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, effect, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { createImageFallback } from '../../../../core/utils/image-fallback';
 
@@ -13,12 +13,5 @@ export class ItemCard {
   readonly image = input<string>();
   readonly heroCount = input(0);
 
-  readonly fallback = createImageFallback();
-
-  constructor() {
-    effect(() => {
-      this.image();
-      this.fallback.reset();
-    });
-  }
+  readonly fallback = createImageFallback(this.image);
 }

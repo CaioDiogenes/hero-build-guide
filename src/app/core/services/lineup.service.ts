@@ -1,13 +1,5 @@
-import { Injectable, Injector, inject, runInInjectionContext } from '@angular/core';
-import {
-  Firestore,
-  collection,
-  collectionData,
-  doc,
-  runTransaction,
-  serverTimestamp,
-} from '@angular/fire/firestore';
-import { Auth } from '@angular/fire/auth';
+import { Injectable, inject } from '@angular/core';
+import { Firestore, collection, collectionData } from '@angular/fire/firestore';
 import { Observable, map, shareReplay } from 'rxjs';
 
 import {
@@ -17,17 +9,17 @@ import {
   Lineup,
   createEmptyLineup,
 } from '../models/lineup.model';
+import { AuditedWriteService } from './audited-write.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class LineupService {
-  private readonly firestore = inject(Firestore);
-  private readonly auth = inject(Auth);
-  private readonly injector = inject(Injector);
+  private readonly audited = inject(AuditedWriteService);
 
-  readonly lineups$: Observable<Lineup[]> = this.run(() =>
-    collectionData(collection(this.firestore, 'lineups'), { idField: 'id' }),
+  readonly lineups$: Observable<Lineup[]> = collectionData(
+    collection(inject(Firestore), 'lineups'),
+    { idField: 'id' },
   ).pipe(
     map((docs) => {
       const byId = new Map((docs as Lineup[]).map((lineup) => [lineup.id, lineup]));
@@ -37,32 +29,14 @@ export class LineupService {
     shareReplay({ bufferSize: 1, refCount: true }),
   );
 
-  saveLineup(lineup: Lineup): Promise<void> {
-    const { id, ...data } = normalize(lineup);
+  async saveLineup(lineup: Lineup): Promise<void> {
+    const { id, ...value } = normalize(lineup);
 
-    return this.run(() => {
-      const lineupRef = doc(this.firestore, 'lineups', id);
-      const editRef = doc(collection(this.firestore, 'lineupEdits'));
-      const editor = this.auth.currentUser;
-
-      return runTransaction(this.firestore, async (transaction) => {
-        const live = await transaction.get(lineupRef);
-
-        transaction.set(lineupRef, data);
-        transaction.set(editRef, {
-          lineupId: id,
-          editorUid: editor?.uid ?? null,
-          editorEmail: editor?.email ?? null,
-          previousValue: live.data() ?? null,
-          newValue: data,
-          timestamp: serverTimestamp(),
-        });
-      });
+    await this.audited.write({
+      path: ['lineups', id],
+      value,
+      audit: { collection: 'lineupEdits', target: { lineupId: id } },
     });
-  }
-
-  private run<T>(fn: () => T): T {
-    return runInInjectionContext(this.injector, fn);
   }
 }
 

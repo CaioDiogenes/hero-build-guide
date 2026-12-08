@@ -1,10 +1,12 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormControl } from '@angular/forms';
-import { map, catchError, of, combineLatest, startWith } from 'rxjs';
+import { combineLatest, map, startWith } from 'rxjs';
 import { AHeroUtility, AHeroPveEntry } from '../../../core/models/guide.model';
 import { AppPathService } from '../../../core/services/app-path.service';
 import { GuideService } from '../../../core/services/guide.service';
+import { toGuideResult } from '../../../core/utils/guide-result';
+import { includesText } from '../../../core/utils/text-search.util';
 import { Chip } from '../../../shared/components/chip/chip';
 import { Panel } from '../../../shared/components/panel/panel';
 import { StatusMessage } from '../../../shared/components/status-message/status-message';
@@ -44,43 +46,24 @@ export class AHeroPve {
     }),
   });
 
-  readonly filters$ = this.filterForm.valueChanges.pipe(
+  private readonly filters$ = this.filterForm.valueChanges.pipe(
     startWith(null),
     map(() => this.filterForm.getRawValue()),
   );
 
-  readonly guideResult$ = this.guideService.getAHeroPveGuide().pipe(
-    map((guide) => ({
-      guide,
-      error: false,
-    })),
-
-    catchError(() =>
-      of({
-        guide: undefined,
-        error: true,
-      }),
-    ),
-  );
+  private readonly guideResult$ = this.guideService.getAHeroPveGuide().pipe(toGuideResult);
 
   readonly viewModel$ = combineLatest([this.guideResult$, this.filters$]).pipe(
-    map(([result, filters]) => {
-      const normalizedSearch = filters.search.trim().toLowerCase();
-
-      const heroes =
-        result.guide?.heroes.filter(
-          (hero) =>
-            this.matchesSearch(hero, normalizedSearch) &&
-            this.matchesUtility(hero, filters.utility),
-        ) ?? [];
-
-      return {
-        guide: result.guide,
-        heroes,
-        totalHeroes: result.guide?.heroes.length ?? 0,
-        error: result.error,
-      };
-    }),
+    map(([{ guide, error }, { search, utility }]) => ({
+      guide,
+      error,
+      totalHeroes: guide?.heroes.length ?? 0,
+      heroes: (guide?.heroes ?? []).filter(
+        (hero) =>
+          (!utility || hero.utilities.includes(utility)) &&
+          includesText(search, [hero.name, hero.description, ...hero.utilities]),
+      ),
+    })),
   );
 
   imageUrl(hero: AHeroPveEntry): string | undefined {
@@ -98,21 +81,5 @@ export class AHeroPve {
       search: '',
       utility: '',
     });
-  }
-
-  private matchesSearch(hero: AHeroPveEntry, search: string): boolean {
-    if (!search) {
-      return true;
-    }
-
-    return (
-      hero.name.toLowerCase().includes(search) ||
-      hero.description.toLowerCase().includes(search) ||
-      hero.utilities.some((utility) => utility.toLowerCase().includes(search))
-    );
-  }
-
-  private matchesUtility(hero: AHeroPveEntry, utility: AHeroUtility | ''): boolean {
-    return !utility || hero.utilities.includes(utility);
   }
 }

@@ -1,8 +1,8 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { map, catchError, of } from 'rxjs';
 import { GuideService } from '../../../core/services/guide.service';
+import { toGuideResult } from '../../../core/utils/guide-result';
 import { Panel } from '../../../shared/components/panel/panel';
 import { StatusMessage } from '../../../shared/components/status-message/status-message';
 import { GUIDE_VERSION } from '../../../core/constants/guide-version';
@@ -18,17 +18,5 @@ export class Credits {
   readonly guideVersion = GUIDE_VERSION;
   private readonly guideService = inject(GuideService);
 
-  readonly viewModel$ = this.guideService.getCredits().pipe(
-    map((credits) => ({
-      credits,
-      error: false,
-    })),
-
-    catchError(() =>
-      of({
-        credits: undefined,
-        error: true,
-      }),
-    ),
-  );
+  readonly viewModel$ = this.guideService.getCredits().pipe(toGuideResult);
 }

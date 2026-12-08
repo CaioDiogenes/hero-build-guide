@@ -8,7 +8,7 @@ import { HeroTier } from '../../../core/models/hero.model';
 import { Formation } from '../../../core/models/lineup.model';
 import { FactionIcon } from '../../../shared/components/faction-icon/faction-icon';
 import { DraftHeroCard } from '../draft-hero-card/draft-hero-card';
-import { DragPayload, DropTarget, SlotRef } from '../match-draft.types';
+import { DragPayload, SlotRef } from '../match-draft.types';
 
 const TIER_ORDER: Record<HeroTier, number> = { 'S+': 0, S: 1, A: 2, B: 3 };
 const UNRANKED = 4;
@@ -30,7 +30,6 @@ export class DraftRoster {
   readonly returned = output<SlotRef>();
 
   readonly factions = FACTIONS;
-  readonly dropTarget: DropTarget = 'roster';
 
   readonly faction = signal<RosterFilter>('');
   readonly search = signal('');
@@ -57,7 +56,7 @@ export class DraftRoster {
     return this.placed().some((slot) => slot?.hero === slug);
   }
 
-  onDrop(event: CdkDragDrop<DropTarget, DropTarget, DragPayload>): void {
+  onDrop(event: CdkDragDrop<unknown, unknown, DragPayload>): void {
     const { from } = event.item.data;
 
     if (from) {

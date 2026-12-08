@@ -56,7 +56,6 @@
     cdkDropList
     cdkDropListSortingDisabled
     cdkDropListOrientation="horizontal"
-    [cdkDropListData]="dropTarget"
     (cdkDropListDropped)="onDrop($event)"
   >
     @for (hero of visibleHeroes(); track hero.slug) {

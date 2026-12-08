@@ -1,17 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CdkDragDrop } from '@angular/cdk/drag-drop';
+import { By } from '@angular/platform-browser';
 import { provideTestServices } from '../../testing/test-providers';
 
 import { DraftHero } from '../../core/models/draft-hero.model';
+import { DraftRoster } from './draft-roster/draft-roster';
 import { MatchDraft } from './match-draft';
-import { DragPayload, DropTarget } from './match-draft.types';
+import { DragPayload, SlotRef } from './match-draft.types';
 
 const hero = (slug: string): DraftHero => ({ slug, name: slug, kind: 'hero', artifacts: [] });
 
-const drop = (target: DropTarget, payload: DragPayload) =>
+const drop = (target: SlotRef, payload: DragPayload) =>
   ({ container: { data: target }, item: { data: payload } }) as unknown as CdkDragDrop<
-    DropTarget,
-    DropTarget,
+    SlotRef,
+    unknown,
     DragPayload
   >;
 
@@ -65,9 +67,12 @@ describe('MatchDraft', () => {
     expect(ally()[4]).toBe('zeus');
   });
 
-  it('removes a hero dropped back onto the roster', () => {
+  it('removes a hero given back by the roster', async () => {
     component.onDrop(drop({ side: 'enemy', index: 3 }, { slug: 'anna', from: null }));
-    component.onDrop(drop('roster', { slug: 'anna', from: { side: 'enemy', index: 3 } }));
+    await fixture.whenStable();
+    fixture.debugElement
+      .query(By.directive(DraftRoster))
+      .triggerEventHandler('returned', { side: 'enemy', index: 3 });
 
     expect(enemy()[3]).toBeNull();
   });

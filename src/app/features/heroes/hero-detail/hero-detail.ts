@@ -1,6 +1,5 @@
-import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, signal, DestroyRef } from '@angular/core';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { RouterLink, ActivatedRoute } from '@angular/router';
 import { map, switchMap, catchError, of, tap } from 'rxjs';
@@ -22,7 +21,6 @@ import { HeroEdit } from '../hero-edit/hero-edit';
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-hero-detail',
   imports: [
-    AsyncPipe,
     RouterLink,
     BuildSection,
     Chip,
@@ -39,13 +37,10 @@ export class HeroDetail {
   private readonly route = inject(ActivatedRoute);
   private readonly heroService = inject(HeroService);
   private readonly title = inject(Title);
-  private readonly destroyRef = inject(DestroyRef);
-  private readonly authService = inject(AuthService);
 
-  readonly isEditor = toSignal(this.authService.isEditor$, { initialValue: false });
+  readonly isEditor = toSignal(inject(AuthService).isEditor$, { initialValue: false });
   readonly showEditModal = signal(false);
-  readonly heroImageService = inject(HeroImageService);
-  readonly fallback = createImageFallback();
+  private readonly heroImages = inject(HeroImageService);
 
   private readonly itemImages = inject(ItemImageService);
   readonly gemIcon = this.iconResolver('gems');
@@ -53,37 +48,30 @@ export class HeroDetail {
   readonly stigmaIcon = this.iconResolver('stigmata');
   readonly collectionIcon = this.iconResolver('collections');
 
-  readonly viewModel$ = this.route.paramMap.pipe(
-    map((params) => params.get('slug') ?? ''),
-
-    switchMap((slug) =>
-      this.heroService.getHeroNavigationBySlug(slug).pipe(
-        map((navigation) => ({
-          navigation,
-          error: false,
-        })),
-
-        catchError(() =>
-          of({
-            navigation: undefined,
-            error: true,
-          }),
+  readonly viewModel = toSignal(
+    this.route.paramMap.pipe(
+      switchMap((params) =>
+        this.heroService.getHeroNavigationBySlug(params.get('slug') ?? '').pipe(
+          map((navigation) => ({ navigation, error: false })),
+          catchError(() => of({ navigation: undefined, error: true })),
+        ),
+      ),
+      tap(({ navigation }) =>
+        this.title.setTitle(
+          navigation
+            ? `${navigation.hero.name} Build | Hero Build Guide`
+            : 'Hero Not Found | Hero Build Guide',
         ),
       ),
     ),
-
-    tap((viewModel) => {
-      const hero = viewModel.navigation?.hero;
-
-      this.fallback.reset();
-
-      this.title.setTitle(
-        hero ? `${hero.name} Build | Hero Build Guide` : 'Hero Not Found | Hero Build Guide',
-      );
-    }),
-
-    takeUntilDestroyed(this.destroyRef),
   );
+
+  readonly image = computed(() => {
+    const hero = this.viewModel()?.navigation?.hero;
+
+    return hero && this.heroImages.getImageUrl(hero);
+  });
+  readonly fallback = createImageFallback(this.image);
 
   private iconResolver(type: ItemType) {
     return (name: string) => this.itemImages.getImageUrl(type, name);

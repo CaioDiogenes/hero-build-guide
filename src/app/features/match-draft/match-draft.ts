@@ -21,7 +21,7 @@ import { DraftHeroCard } from './draft-hero-card/draft-hero-card';
 import { ArtifactPicker } from './artifact-picker/artifact-picker';
 import { DraftRoster } from './draft-roster/draft-roster';
 import { DraftTeamTabs } from './draft-team-tabs/draft-team-tabs';
-import { DragPayload, DropTarget, SlotRef } from './match-draft.types';
+import { DragPayload, SlotRef } from './match-draft.types';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -222,21 +222,10 @@ export class MatchDraft {
     this.update((lineup) => (lineup.notes = notes));
   }
 
-  slotTarget(side: LineupSide, index: number): DropTarget {
-    return { side, index };
-  }
-
-  onDrop(event: CdkDragDrop<DropTarget, DropTarget, DragPayload>): void {
+  onDrop(event: CdkDragDrop<SlotRef, unknown, DragPayload>): void {
     const { slug, from } = event.item.data;
-    const target = event.container.data;
 
-    if (target === 'roster') {
-      if (from) {
-        this.removeAt(from);
-      }
-    } else {
-      this.place(slug, from, target);
-    }
+    this.place(slug, from, event.container.data);
   }
 
   onSlotClick(side: LineupSide, index: number): void {
@@ -246,7 +235,7 @@ export class MatchDraft {
 
     const selected = this.selectedSlot();
 
-    if (selected && !(selected.side === side && selected.index === index)) {
+    if (selected && !this.isSelected(side, index)) {
       const slug = this.slugAt(selected.side, selected.index);
 
       if (slug) {
@@ -280,7 +269,7 @@ export class MatchDraft {
         lineup[from.side][from.index] = targetFormation[target.index];
         targetFormation[target.index] = moving;
       } else {
-        targetFormation[target.index] = { hero: slug } satisfies DraftSlot;
+        targetFormation[target.index] = { hero: slug };
       }
     });
   }

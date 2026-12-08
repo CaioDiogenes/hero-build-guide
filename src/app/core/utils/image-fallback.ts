@@ -1,17 +1,12 @@
-import { Signal, signal } from '@angular/core';
+import { Signal, linkedSignal } from '@angular/core';
 
 export interface ImageFallback {
   readonly failed: Signal<boolean>;
   onError(): void;
-  reset(): void;
 }
 
-export function createImageFallback(): ImageFallback {
-  const failed = signal(false);
+export function createImageFallback(source: () => string | undefined): ImageFallback {
+  const failed = linkedSignal({ source, computation: () => false });
 
-  return {
-    failed,
-    onError: () => failed.set(true),
-    reset: () => failed.set(false),
-  };
+  return { failed, onError: () => failed.set(true) };
 }

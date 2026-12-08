@@ -5,8 +5,6 @@ export interface SlotRef {
   index: number;
 }
 
-export type DropTarget = SlotRef | 'roster';
-
 export interface DragPayload {
   slug: string;
   from: SlotRef | null;

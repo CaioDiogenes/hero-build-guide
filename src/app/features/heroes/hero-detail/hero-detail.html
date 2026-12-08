@@ -1,5 +1,5 @@
 <section class="hero-detail page-container">
-  @if (viewModel$ | async; as viewModel) {
+  @if (viewModel(); as viewModel) {
     @if (viewModel.error) {
       <app-status-message
         type="error"
@@ -20,7 +20,7 @@
         <div
           class="hero-detail__backdrop"
           aria-hidden="true"
-          [style.background-image]="'url(' + heroImageService.getImageUrl(hero) + ')'"
+          [style.background-image]="'url(' + image() + ')'"
         ></div>
 
         <div class="hero-detail__identity">
@@ -28,7 +28,7 @@
             @if (!fallback.failed()) {
               <img
                 class="hero-detail__image"
-                [src]="heroImageService.getImageUrl(hero)"
+                [src]="image()"
                 [alt]="hero.name"
                 width="80"
                 height="80"

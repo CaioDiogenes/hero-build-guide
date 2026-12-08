@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 
 import { DraftHero } from '../../../core/models/draft-hero.model';
 import { ItemImageService } from '../../../core/services/item-image.service';
@@ -30,12 +30,5 @@ export class DraftHeroCard {
     return artifact ? this.itemImages.getImageUrl('artifacts', artifact) : undefined;
   });
 
-  readonly fallback = createImageFallback();
-
-  constructor() {
-    effect(() => {
-      this.hero();
-      this.fallback.reset();
-    });
-  }
+  readonly fallback = createImageFallback(() => this.hero().imageUrl);
 }

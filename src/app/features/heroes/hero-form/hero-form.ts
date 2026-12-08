@@ -95,23 +95,11 @@ export class HeroForm {
 
       this.initializedSlug = hero.slug;
 
-      this.form.setValue({
-        name: hero.name,
+      this.form.patchValue({
+        ...hero,
         title: hero.title ?? '',
-        faction: hero.faction,
-        types: hero.types,
-        tier: hero.tier,
         minimumRelics: hero.minimumRelics ?? null,
-        minimumExclusiveEquipment: hero.minimumExclusiveEquipment,
         placement: hero.placement ?? '',
-        statFocus: hero.statFocus,
-        stigmataFourSet: hero.stigmataFourSet,
-        stigmataTwoSet: hero.stigmataTwoSet,
-        collections: hero.collections,
-        artifacts: hero.artifacts,
-        generalTalentsPvp: hero.generalTalentsPvp,
-        gems: hero.gems,
-        gemTalents: hero.gemTalents,
         notes: hero.notes ?? [],
       });
     });
@@ -142,27 +130,16 @@ export class HeroForm {
 
     const value = this.form.getRawValue();
 
-    const draft: HeroDraft = {
+    this.submitHero.emit({
+      ...value,
       name: value.name.trim(),
       title: value.title.trim() || undefined,
       portrait: this.uploadedImage() ?? this.hero()?.portrait,
       faction: value.faction as HeroFaction,
-      types: value.types,
       tier: value.tier as HeroTier,
       minimumRelics: value.minimumRelics ?? undefined,
-      minimumExclusiveEquipment: value.minimumExclusiveEquipment,
       placement: value.placement.trim() || undefined,
-      statFocus: value.statFocus,
-      stigmataFourSet: value.stigmataFourSet,
-      stigmataTwoSet: value.stigmataTwoSet,
-      collections: value.collections,
-      artifacts: value.artifacts,
-      generalTalentsPvp: value.generalTalentsPvp,
-      gems: value.gems,
-      gemTalents: value.gemTalents,
       notes: value.notes.length > 0 ? value.notes : undefined,
-    };
-
-    this.submitHero.emit(draft);
+    });
   }
 }

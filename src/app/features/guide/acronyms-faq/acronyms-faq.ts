@@ -1,14 +1,16 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
-import { map, catchError, of, startWith, combineLatest } from 'rxjs';
-import { GuideAcronym, GuideFaqEntry } from '../../../core/models/guide.model';
+import { combineLatest, map, startWith } from 'rxjs';
+import { GuideAcronym } from '../../../core/models/guide.model';
 import { GuideService } from '../../../core/services/guide.service';
+import { toGuideResult } from '../../../core/utils/guide-result';
+import { includesText } from '../../../core/utils/text-search.util';
 import { Chip } from '../../../shared/components/chip/chip';
 import { Panel } from '../../../shared/components/panel/panel';
 import { StatusMessage } from '../../../shared/components/status-message/status-message';
 
-type AcronymCategory = 'Role' | 'Combat' | 'Game mode' | 'Attack';
+type AcronymCategory = GuideAcronym['category'];
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -30,19 +32,7 @@ export class AcronymsFaq {
 
   readonly categoryOptions: AcronymCategory[] = ['Role', 'Combat', 'Game mode', 'Attack'];
 
-  private readonly guideResult$ = this.guideService.getAcronymFaqGuide().pipe(
-    map((guide) => ({
-      guide,
-      error: false,
-    })),
-
-    catchError(() =>
-      of({
-        guide: undefined,
-        error: true,
-      }),
-    ),
-  );
+  private readonly guideResult$ = this.guideService.getAcronymFaqGuide().pipe(toGuideResult);
 
   private readonly search$ = this.searchControl.valueChanges.pipe(
     startWith(this.searchControl.getRawValue()),
@@ -53,58 +43,22 @@ export class AcronymsFaq {
   );
 
   readonly viewModel$ = combineLatest([this.guideResult$, this.search$, this.category$]).pipe(
-    map(([result, search, category]) => {
-      const normalizedSearch = search.trim().toLowerCase();
-
-      const acronyms =
-        result.guide?.acronyms.filter((entry) =>
-          this.matchesAcronym(entry, normalizedSearch, category),
-        ) ?? [];
-
-      const faq =
-        result.guide?.faq.filter((entry) => this.matchesFaq(entry, normalizedSearch)) ?? [];
-
-      return {
-        guide: result.guide,
-        acronyms,
-        faq,
-        error: result.error,
-      };
-    }),
+    map(([{ guide, error }, search, category]) => ({
+      guide,
+      error,
+      acronyms: (guide?.acronyms ?? []).filter(
+        (entry) =>
+          (!category || entry.category === category) &&
+          includesText(search, [entry.term, entry.meaning, entry.description, entry.category]),
+      ),
+      faq: (guide?.faq ?? []).filter((entry) =>
+        includesText(search, [entry.question, ...entry.answer, ...(entry.relatedTerms ?? [])]),
+      ),
+    })),
   );
 
   clearFilters(): void {
     this.searchControl.setValue('');
     this.categoryControl.setValue('');
-  }
-
-  private matchesAcronym(
-    entry: GuideAcronym,
-    search: string,
-    category: AcronymCategory | '',
-  ): boolean {
-    const matchesCategory = !category || entry.category === category;
-
-    if (!search) {
-      return matchesCategory;
-    }
-
-    const searchableContent = [entry.term, entry.meaning, entry.description, entry.category]
-      .join(' ')
-      .toLowerCase();
-
-    return matchesCategory && searchableContent.includes(search);
-  }
-
-  private matchesFaq(entry: GuideFaqEntry, search: string): boolean {
-    if (!search) {
-      return true;
-    }
-
-    const searchableContent = [entry.question, ...entry.answer, ...(entry.relatedTerms ?? [])]
-      .join(' ')
-      .toLowerCase();
-
-    return searchableContent.includes(search);
   }
 }

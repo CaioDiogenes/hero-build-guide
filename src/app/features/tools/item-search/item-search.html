@@ -11,12 +11,12 @@
     aria-autocomplete="list"
     aria-controls="item-search-listbox"
     [attr.aria-expanded]="showPanel()"
-    [attr.aria-activedescendant]="activeIndex() >= 0 ? optionId(activeIndex()) : null"
+    [attr.aria-activedescendant]="list.activeIndex() >= 0 ? optionId(list.activeIndex()) : null"
     [value]="query()"
     (input)="onInput(searchInput.value)"
-    (focus)="open.set(true)"
-    (blur)="close()"
-    (keydown)="onKeydown($event)"
+    (focus)="list.open.set(true)"
+    (blur)="list.close()"
+    (keydown)="list.onKeydown($event)"
   />
 
   @if (showPanel()) {
@@ -28,10 +28,10 @@
               class="item-search__option"
               role="option"
               [id]="optionId(index)"
-              [class.item-search__option--active]="index === activeIndex()"
-              [attr.aria-selected]="index === activeIndex()"
+              [class.item-search__option--active]="index === list.activeIndex()"
+              [attr.aria-selected]="index === list.activeIndex()"
               (mousedown)="$event.preventDefault()"
-              (mouseenter)="activeIndex.set(index)"
+              (mouseenter)="list.activeIndex.set(index)"
               (click)="choose(item)"
             >
               @if (item.image) {

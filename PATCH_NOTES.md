@@ -24,6 +24,14 @@ To decide:
 - [ ] Optional: let editors rename and delete items.
 - [ ] Show a message when sign-in fails. Today the popup just closes.
 
+## 2026-12-08: code cleanup and tests
+
+- No visible changes, except: pressing arrow up first in the header search now goes to the last hero (it
+  skipped one), and a hero card shows a newly uploaded picture without a reload.
+- Shared code for saving to Firestore, broken pictures, both search boxes and the guide pages.
+- Tests went from 46 to 105. They cover the hero pages and popup, filters, search, factions, guide pages,
+  mobile menu, match draft roster and Firestore saves.
+
 ## 2026-12-08: hero pictures
 
 - Editors can choose a hero's picture in the add and edit hero popup. It is saved with the hero.

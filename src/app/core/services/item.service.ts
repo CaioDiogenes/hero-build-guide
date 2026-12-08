@@ -1,26 +1,18 @@
-import { Injectable, Injector, Signal, inject, runInInjectionContext } from '@angular/core';
+import { Injectable, Signal, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { Auth } from '@angular/fire/auth';
-import {
-  Firestore,
-  collection,
-  collectionData,
-  doc,
-  runTransaction,
-  serverTimestamp,
-} from '@angular/fire/firestore';
+import { Firestore, collection, collectionData } from '@angular/fire/firestore';
 import { Observable, catchError, of } from 'rxjs';
 
 import { ItemType, SavedItem } from '../models/item.model';
 import { toSlug } from '../utils/slug.util';
+import { AuditedWriteService } from './audited-write.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ItemService {
   private readonly firestore = inject(Firestore);
-  private readonly auth = inject(Auth);
-  private readonly injector = inject(Injector);
+  private readonly audited = inject(AuditedWriteService);
 
   readonly saved: Record<ItemType, Signal<SavedItem[]>> = {
     stigmata: this.load('stigmata'),
@@ -29,26 +21,13 @@ export class ItemService {
     gems: this.load('gems'),
   };
 
-  saveItem(type: ItemType, item: SavedItem): Promise<void> {
-    return runInInjectionContext(this.injector, () => {
-      const slug = toSlug(item.name);
-      const itemRef = doc(this.firestore, type, slug);
-      const editRef = doc(collection(this.firestore, 'itemEdits'));
-      const editor = this.auth.currentUser;
+  async saveItem(type: ItemType, item: SavedItem): Promise<void> {
+    const slug = toSlug(item.name);
 
-      return runTransaction(this.firestore, async (transaction) => {
-        const live = await transaction.get(itemRef);
-
-        transaction.set(itemRef, item);
-        transaction.set(editRef, {
-          itemPath: `${type}/${slug}`,
-          editorUid: editor?.uid ?? null,
-          editorEmail: editor?.email ?? null,
-          previousValue: live.data() ?? null,
-          newValue: item,
-          timestamp: serverTimestamp(),
-        });
-      });
+    await this.audited.write({
+      path: [type, slug],
+      value: item,
+      audit: { collection: 'itemEdits', target: { itemPath: `${type}/${slug}` } },
     });
   }
 

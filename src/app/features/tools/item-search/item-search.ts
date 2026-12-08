@@ -11,6 +11,7 @@ import {
 
 import { EquipmentType } from '../../../core/constants/upgrade-costs';
 import { toSlug } from '../../../core/utils/slug.util';
+import { createSuggestionList } from '../../../core/utils/suggestion-list';
 
 export interface ToolItem {
   id: string;
@@ -36,8 +37,6 @@ export class ItemSearch {
   private readonly searchInput = viewChild.required<ElementRef<HTMLInputElement>>('searchInput');
 
   readonly query = signal('');
-  readonly open = signal(false);
-  readonly activeIndex = signal(-1);
 
   readonly suggestions = computed(() => {
     const term = toSlug(this.query());
@@ -56,7 +55,15 @@ export class ItemSearch {
       .slice(0, MAX_SUGGESTIONS);
   });
 
-  readonly showPanel = computed(() => this.open() && this.query().trim().length > 0);
+  readonly list = createSuggestionList(this.suggestions, (active) => {
+    const item = active ?? this.suggestions()[0];
+
+    if (item) {
+      this.choose(item);
+    }
+  });
+
+  readonly showPanel = computed(() => this.list.open() && this.query().trim().length > 0);
 
   focus(): void {
     this.searchInput().nativeElement.focus();
@@ -68,49 +75,12 @@ export class ItemSearch {
 
   onInput(value: string): void {
     this.query.set(value);
-    this.activeIndex.set(-1);
-    this.open.set(true);
-  }
-
-  onKeydown(event: KeyboardEvent): void {
-    const count = this.suggestions().length;
-
-    switch (event.key) {
-      case 'ArrowDown':
-        event.preventDefault();
-        this.open.set(true);
-        this.activeIndex.set(count ? (this.activeIndex() + 1) % count : -1);
-        break;
-
-      case 'ArrowUp':
-        event.preventDefault();
-        this.activeIndex.set(count ? (Math.max(this.activeIndex(), 0) - 1 + count) % count : -1);
-        break;
-
-      case 'Enter': {
-        event.preventDefault();
-        const item = this.suggestions()[Math.max(this.activeIndex(), 0)];
-
-        if (item) {
-          this.choose(item);
-        }
-        break;
-      }
-
-      case 'Escape':
-        this.close();
-        break;
-    }
+    this.list.show();
   }
 
   choose(item: ToolItem): void {
     this.query.set('');
-    this.close();
+    this.list.close();
     this.chosen.emit(item);
-  }
-
-  close(): void {
-    this.open.set(false);
-    this.activeIndex.set(-1);
   }
 }

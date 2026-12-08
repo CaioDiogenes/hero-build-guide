@@ -36,16 +36,12 @@ export class TagListInput implements ControlValueAccessor {
     const available = this.options().filter((option) => !this.values().includes(option));
     const query = this.draft().trim().toLowerCase();
 
-    const matches = query
-      ? available.filter((option) => option.toLowerCase().includes(query))
-      : available;
-
-    return matches.slice(0, MAX_SUGGESTIONS);
+    return available
+      .filter((option) => option.toLowerCase().includes(query))
+      .slice(0, MAX_SUGGESTIONS);
   });
 
-  readonly showSuggestions = computed(
-    () => this.suggesting() && this.options().length > 0 && this.filteredOptions().length > 0,
-  );
+  readonly showSuggestions = computed(() => this.suggesting() && this.filteredOptions().length > 0);
 
   private onChange: (value: string[]) => void = () => {};
   private onTouched: () => void = () => {};
@@ -71,36 +67,24 @@ export class TagListInput implements ControlValueAccessor {
     this.onTouched();
   }
 
-  addFromDraft(): void {
-    this.addValue(this.draft());
-  }
-
-  selectOption(option: string): void {
-    this.addValue(option);
-  }
-
-  remove(index: number): void {
-    this.values.update((values) => values.filter((_, valueIndex) => valueIndex !== index));
-    this.emitChange();
-  }
-
-  private addValue(value: string): void {
+  add(value: string): void {
     const trimmed = value.trim();
 
     this.suggesting.set(false);
-
-    if (!trimmed || this.values().includes(trimmed)) {
-      this.draft.set('');
-      return;
-    }
-
-    this.values.update((values) => [...values, trimmed]);
     this.draft.set('');
-    this.emitChange();
+
+    if (trimmed && !this.values().includes(trimmed)) {
+      this.change([...this.values(), trimmed]);
+    }
   }
 
-  private emitChange(): void {
+  remove(index: number): void {
+    this.change(this.values().filter((_, valueIndex) => valueIndex !== index));
+  }
+
+  private change(values: string[]): void {
+    this.values.set(values);
     this.onTouched();
-    this.onChange(this.values());
+    this.onChange(values);
   }
 }

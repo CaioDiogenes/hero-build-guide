@@ -109,6 +109,17 @@ engine only for pipeline regex functions, which this app does not use. To use th
 **Navigation links** for the sidebar and mobile menu live in `core/constants/navigation.ts`
 (`MAIN_LINKS`, `GUIDE_LINKS`).
 
+**Shared helpers** (`core/utils/`): `createImageFallback(source)` hides a broken picture until its URL
+changes; `createSuggestionList()` holds the keyboard and open/close logic of both search boxes;
+`toGuideResult` and `includesText` load and filter the guide pages. Every Firestore write goes through
+`AuditedWriteService` (`core/services/`), which saves the document and its audit entry in one
+transaction.
+
+**Tests:** specs check behavior through the page, with `createTestHero()`, `stubDialog()` (jsdom has no
+`showModal`) and `provideTestServices()` from `src/app/testing/`. `vitest.config.ts` isolates spec files,
+because the Firestore mock in `firestore-writes.spec.ts` does not work when files share modules.
+`guide-pages.spec.ts` loads the real guide JSON.
+
 **Data loading pattern:** guide/faction content lives as static JSON under `public/data/` (not an
 API), fetched with `HttpClient` and cached via `shareReplay({ bufferSize: 1, refCount: true })`.
 URLs for that content are always resolved via `AppPathService.getUrl(path)`, which builds against
@@ -242,7 +253,7 @@ pointing at a Firebase service account key — never commit that key; `.gitignor
 **Styles** (`src/styles/`)
 - Single dark theme only — no light/dark toggle. All design tokens are CSS custom properties in
   `_variables.scss`: colors, tier colors (`--tier-s-plus/-s/-a/-b`), faction colors
-  (`--faction-<name>`), spacing (`--space-1`–`--space-8`), radii, shadows, transitions
+  (`--faction-<name>`), spacing (`--space-1`–`--space-7`), radii, shadows, transitions
 - `_mixins.scss` provides `page-hero`, `eyebrow-label`, `card-surface`, `respond-min`/
   `respond-max`, and `faction-variants($property)` (generates one
   `&[data-faction='<slug>'] { <property>: <color> }` block per faction from the `$faction-colors`
@@ -255,7 +266,7 @@ pointing at a Firebase service account key — never commit that key; `.gitignor
 **Factions:** `superman`, `technology`, `dark`, `nature`, `god`, `universe` — each has a
 `--faction-<name>` CSS variable, a `/factions/:slug` route, and its own hero JSON file. The
 faction list is centralized in `core/constants/factions.ts` — don't hardcode it elsewhere. Each
-faction's name/description lives in `FACTION_METADATA` there (look one up with
+faction's name/description is built from its slug there (look one up with
 `getFaction(id)`), and its icon is the in-game emblem at
 `public/data/assets/factions/<slug>.webp` (transparent, 96×96). Its color — sampled from that
 emblem — lives only in `_variables.scss`/`$faction-colors`, applied via

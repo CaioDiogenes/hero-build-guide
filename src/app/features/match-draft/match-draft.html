@@ -59,23 +59,19 @@
         @for (side of sides; track side) {
           @if (side === 'ally') {
             <div class="match-draft__versus" aria-hidden="true">
-              <div class="match-draft__faction-counts">
-                @for (entry of factionCounts().enemy; track entry.faction) {
-                  <span>
-                    <app-faction-icon [faction]="entry.faction" [size]="18" />
-                    {{ entry.count }}
-                  </span>
+              @for (team of sides; track team) {
+                @if (team === 'ally') {
+                  <strong class="match-draft__vs">VS</strong>
                 }
-              </div>
-              <strong class="match-draft__vs">VS</strong>
-              <div class="match-draft__faction-counts">
-                @for (entry of factionCounts().ally; track entry.faction) {
-                  <span>
-                    <app-faction-icon [faction]="entry.faction" [size]="18" />
-                    {{ entry.count }}
-                  </span>
-                }
-              </div>
+                <div class="match-draft__faction-counts">
+                  @for (entry of factionCounts()[team]; track entry.faction) {
+                    <span>
+                      <app-faction-icon [faction]="entry.faction" [size]="18" />
+                      {{ entry.count }}
+                    </span>
+                  }
+                </div>
+              }
             </div>
           }
 
@@ -103,7 +99,7 @@
                     [class.match-draft__slot--selected]="isSelected(side, index)"
                     cdkDropList
                     cdkDropListSortingDisabled
-                    [cdkDropListData]="slotTarget(side, index)"
+                    [cdkDropListData]="{ side, index }"
                     [cdkDropListDisabled]="!editing()"
                     (cdkDropListDropped)="onDrop($event)"
                   >

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { Hero } from '../../../core/models/hero.model';
 import { HeroImageService } from '../../../core/services/hero-image.service';
 import { createImageFallback } from '../../../core/utils/image-fallback';
@@ -16,6 +16,8 @@ import { RouterLink } from '@angular/router';
 })
 export class HeroCard {
   readonly hero = input.required<Hero>();
-  readonly heroImageService = inject(HeroImageService);
-  readonly fallback = createImageFallback();
+  private readonly heroImages = inject(HeroImageService);
+
+  readonly image = computed(() => this.heroImages.getImageUrl(this.hero()));
+  readonly fallback = createImageFallback(this.image);
 }

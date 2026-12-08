@@ -1,28 +1,19 @@
-import { Injectable, Injector, inject, runInInjectionContext } from '@angular/core';
-import { Auth } from '@angular/fire/auth';
-import {
-  Firestore,
-  collection,
-  collectionData,
-  doc,
-  runTransaction,
-  serverTimestamp,
-} from '@angular/fire/firestore';
+import { Injectable, inject } from '@angular/core';
+import { Firestore, collection, collectionData } from '@angular/fire/firestore';
 import { Observable, map, shareReplay } from 'rxjs';
 
 import { HeroFaction } from '../models/faction.model';
 import { HeroNavigation } from '../models/hero-navigation.model';
 import { Hero } from '../models/hero.model';
+import { AuditedWriteService } from './audited-write.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class HeroService {
-  private readonly firestore = inject(Firestore);
-  private readonly auth = inject(Auth);
-  private readonly injector = inject(Injector);
+  private readonly audited = inject(AuditedWriteService);
 
-  private readonly heroes$ = collectionData(collection(this.firestore, 'heroes')).pipe(
+  private readonly heroes$ = collectionData(collection(inject(Firestore), 'heroes')).pipe(
     map((heroes) =>
       (heroes as Hero[]).sort((first, second) => first.name.localeCompare(second.name)),
     ),
@@ -70,31 +61,11 @@ export class HeroService {
   }
 
   private write(hero: Hero, isNew: boolean): Promise<boolean> {
-    return runInInjectionContext(this.injector, () => {
-      const heroRef = doc(this.firestore, 'heroes', hero.slug);
-      const editRef = doc(collection(this.firestore, 'heroEdits'));
-      const editor = this.auth.currentUser;
-      const newValue = stripUndefined(hero);
-
-      return runTransaction(this.firestore, async (transaction) => {
-        const live = await transaction.get(heroRef);
-
-        if (live.exists() === isNew) {
-          return false;
-        }
-
-        transaction.set(heroRef, newValue);
-        transaction.set(editRef, {
-          heroSlug: hero.slug,
-          editorUid: editor?.uid ?? null,
-          editorEmail: editor?.email ?? null,
-          previousValue: live.data() ?? null,
-          newValue,
-          timestamp: serverTimestamp(),
-        });
-
-        return true;
-      });
+    return this.audited.write({
+      path: ['heroes', hero.slug],
+      value: stripUndefined(hero),
+      audit: { collection: 'heroEdits', target: { heroSlug: hero.slug } },
+      allowed: (exists) => exists !== isNew,
     });
   }
 }

@@ -19,7 +19,7 @@ export interface Lineup {
   notes?: string;
 }
 
-export function createEmptyFormation(): Formation {
+function createEmptyFormation(): Formation {
   return Array.from({ length: LINEUP_SLOT_COUNT }, () => null);
 }
 
