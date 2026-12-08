@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
 
 import { DraftHero } from '../../../core/models/draft-hero.model';
-import { ArtifactImageService } from '../../../core/services/artifact-image.service';
+import { ItemImageService } from '../../../core/services/item-image.service';
 import { createImageFallback } from '../../../core/utils/image-fallback';
 import { FactionIcon } from '../../../shared/components/faction-icon/faction-icon';
 import { TierBadge } from '../../../shared/components/tier-badge/tier-badge';
@@ -18,7 +18,7 @@ import { TierBadge } from '../../../shared/components/tier-badge/tier-badge';
   },
 })
 export class DraftHeroCard {
-  private readonly artifactImages = inject(ArtifactImageService);
+  private readonly itemImages = inject(ItemImageService);
 
   readonly hero = input.required<DraftHero>();
   readonly compact = input(false);
@@ -27,7 +27,7 @@ export class DraftHeroCard {
   readonly artifactIcon = computed(() => {
     const artifact = this.artifact();
 
-    return artifact ? this.artifactImages.getImageUrl(artifact) : undefined;
+    return artifact ? this.itemImages.getImageUrl('artifacts', artifact) : undefined;
   });
 
   readonly fallback = createImageFallback();

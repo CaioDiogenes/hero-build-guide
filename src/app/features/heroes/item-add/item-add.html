@@ -1,0 +1,16 @@
+@if (open()) {
+  <app-item-editor
+    [type]="type()"
+    [knownNames]="knownNames()"
+    (saved)="onSaved($event)"
+    (cancelled)="open.set(false)"
+  />
+} @else {
+  <button type="button" class="item-add__toggle" (click)="start()">
+    + New {{ singular() }} or image
+  </button>
+}
+
+@if (savedName(); as name) {
+  <p class="item-add__message" role="status">{{ name }} saved. You can now pick it above.</p>
+}

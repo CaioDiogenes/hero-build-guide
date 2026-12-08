@@ -1,0 +1,77 @@
+<section class="items page-container">
+  <header>
+    <h1>Tools</h1>
+    <p>Every stigma, artifact, collection and gem in the guide.</p>
+  </header>
+
+  <app-tools-tabs />
+
+  <div class="items__types" role="group" aria-label="Item type">
+    @for (option of types; track option.id) {
+      <button
+        type="button"
+        class="items__type"
+        [class.items__type--active]="option.id === type()"
+        [attr.aria-pressed]="option.id === type()"
+        (click)="type.set(option.id)"
+      >
+        {{ option.label }}
+      </button>
+    }
+  </div>
+
+  <div class="items__bar">
+    <input
+      #searchInput
+      type="search"
+      [placeholder]="'Search ' + info().label.toLowerCase()"
+      [attr.aria-label]="'Search ' + info().label.toLowerCase()"
+      autocomplete="off"
+      [value]="query()"
+      (input)="query.set(searchInput.value)"
+    />
+
+    @if (isEditor()) {
+      <button type="button" class="button button--primary" (click)="editing.set({})">
+        New {{ info().singular }}
+      </button>
+    }
+  </div>
+
+  <ul class="items__grid">
+    @for (item of items(); track item.name) {
+      <li>
+        @if (isEditor()) {
+          <button
+            type="button"
+            class="items__card items__card--editable"
+            [attr.aria-label]="'Change picture of ' + item.name"
+            (click)="editing.set(item)"
+          >
+            <app-item-card [name]="item.name" [image]="item.image" [heroCount]="item.heroCount" />
+          </button>
+        } @else {
+          <div class="items__card">
+            <app-item-card [name]="item.name" [image]="item.image" [heroCount]="item.heroCount" />
+          </div>
+        }
+      </li>
+    } @empty {
+      <li class="items__empty">Nothing found.</li>
+    }
+  </ul>
+
+  @if (editing(); as item) {
+    <app-modal #modal [label]="item.name ?? 'New ' + info().singular" (closed)="editing.set(null)">
+      <h2 class="items__modal-title">{{ item.name ?? 'New ' + info().singular }}</h2>
+      <app-item-editor
+        [type]="type()"
+        [knownNames]="names()"
+        [fixedName]="item.name"
+        [currentImage]="item.image"
+        (saved)="modal.dismiss()"
+        (cancelled)="modal.dismiss()"
+      />
+    </app-modal>
+  }
+</section>

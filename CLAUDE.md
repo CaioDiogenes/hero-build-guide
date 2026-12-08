@@ -65,10 +65,9 @@ lazy-loaded via `loadComponent` in `src/app/app.routes.ts`.
   `/heroes/:slug`. Links to the home page use `HOME_LINK_ACTIVE_OPTIONS`
   (`core/constants/navigation.ts`) so `?search=`/filter params don't drop the active highlight
 - `core/`
-  - `services/` — `HeroService`, `GuideService`, and one `*ImageService` per icon-bearing item
-    type: `HeroImageService`, `GemImageService`, `ArtifactImageService`, `StigmaImageService`,
-    `CollectionImageService`. All URL building goes through `AppPathService.getUrl(path)` — no
-    service builds a `new URL(...)` itself.
+  - `services/` — `HeroService`, `GuideService`, `ItemService`, `HeroImageService` (portraits) and
+    `ItemImageService` (icons of all four item types). All URL building goes through
+    `AppPathService.getUrl(path)` — no service builds a `new URL(...)` itself.
   - `models/` — `Hero`, `HeroFaction`, `HeroNavigation`, guide page shapes, etc. (all suffixed
     `*.model.ts`)
   - `constants/` — `factions.ts` (`FACTIONS`, `FACTION_NAVIGATION`, `getFactionBySlug`),
@@ -129,21 +128,18 @@ a generated backup/offline snapshot — regenerate it with `npm run export:heroe
 `npm run sync:heroes` to also validate it) rather than hand-editing it; hand edits there don't
 affect the live app.
 
-**Icon-mapping pattern (portraits/gems/artifacts/stigmata/collections):** each icon-bearing item
-type has a matching folder under `public/data/assets/<type>/` and a `*ImageService` with a
-`getImageUrl(name): string | undefined` method. Most services (gems, stigmata, collections,
-heroes) assume a uniform `.webp` extension and slugify the item name directly
-(`lowercase, strip apostrophes, non-alphanumeric → dash`). `ArtifactImageService` is the
-exception — the artifact art mixes extensions, so it looks the slug up in
-`core/constants/artifact-icons.json` (a generated `{slug: filename}` manifest) instead of
-assuming an extension. When adding a new icon set, check the actual asset folder's extensions
-before deciding which of the two approaches to copy.
+**Icon-mapping pattern (portraits/gems/artifacts/stigmata/collections):** each type has a folder under
+`public/data/assets/` (stigmata use `stigmas/`). `ItemImageService.getImageUrl(type, name)` returns the
+picture uploaded by an editor if there is one, else the built-in file: `<slug>.webp`, where the slug is
+the name lowercased, without apostrophes, other characters as dashes. Artifact art mixes extensions, so
+artifacts are looked up in `core/constants/artifact-icons.json` (a generated `{slug: filename}`
+manifest) instead.
 
 Icons are wired into `hero-detail` via `Chip`'s optional `icon`/`iconSize` inputs and
 `BuildSection`'s matching `iconFor`/`iconSize` inputs (`iconFor: (item: string) => string |
 undefined`, resolved per chip). Current sizes: gems 32px (default), stigmata/collections 50px,
 artifacts 60px — each `<app-build-section [iconSize]="N">` call sets its own. An item with no
-matching icon renders as a plain text chip with no request/error — `*ImageService.getImageUrl`
+matching icon renders as a plain text chip with no request/error — `ItemImageService.getImageUrl`
 returns `undefined` for unmapped names (artifacts) or `Chip`'s `(error)` handler hides a 404'd
 `<img>` (everything else). `scripts/validate-heroes.mjs` has a matching warn-only check for each
 icon type, so a missing/misnamed asset shows up in `npm run validate:data` output instead of
@@ -186,11 +182,15 @@ Firestore via `HeroService.getDistinctValues()`, and passes them to `TagListInpu
 is still accepted as freeform on Enter/Add — the dropdown is a convenience, not a restriction, so
 new game content is never blocked.
 
-**Uploaded stigmata:** `StigmaAdd` (inside `HeroForm`) lets editors save a stigma's name and image.
-`toIconDataUrl()` crops the image to a 128px square data URL, stored in Firestore `stigmata/{slug}` via
-`StigmaService` (public read, editor-only write, audit in `stigmaEdits`), because Firebase Storage needs
-a paid plan. `StigmaImageService` prefers an uploaded image over the file in `assets/stigmas/`, and
-saved names join the form's suggestions. `validate:data` still warns about stigmata without a file.
+**Items (stigmata, artifacts, collections, gems):** `ITEM_TYPES` (`core/constants/item-types.ts`)
+describes the four types. Editors save a name and picture with `ItemEditor` (`shared/components/`), used
+in `HeroForm` (through `item-add`) and on the Items page (`/tools/items`, `features/tools/items/`, public
+list, editor-only changes). `toIconDataUrl()` crops the picture to a 128px square data URL, stored in
+Firestore `<type>/{slug}` by `ItemService` (public read, editor-only write, audit in `itemEdits`; the
+first stigma saves are in `stigmaEdits`), because Firebase Storage needs a paid plan.
+`injectItemNames(type)` lists names used by heroes plus saved ones (and the calculator weapons for
+artifacts). Items cannot be renamed or deleted in the app. `validate:data` still warns about items
+without a file.
 
 **Match draft** (`/match-draft`, `features/match-draft/`): per team tab 1–5, an enemy formation and
 the counter formation, each 2 rows × 3 slots (`core/models/lineup.model.ts`: indexes 0–2 front row,

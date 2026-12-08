@@ -116,11 +116,12 @@ service cloud.firestore {
       allow read, update, delete: if false;
     }
 
-    match /stigmata/{stigmaId} {
-      allow read: if true;
-      allow create, update: if isEditor()
-        && stigmaId.size() <= 100
-        && stigmaId.matches('^[a-z0-9]+(-[a-z0-9]+)*$')
+    match /{itemType}/{itemId} {
+      allow read: if itemType in ['stigmata', 'artifacts', 'collections', 'gems'];
+      allow create, update: if itemType in ['stigmata', 'artifacts', 'collections', 'gems']
+        && isEditor()
+        && itemId.size() <= 100
+        && itemId.matches('^[a-z0-9]+(-[a-z0-9]+)*$')
         && request.resource.data.keys().hasOnly(['name', 'image'])
         && isText(request.resource.data.name, 100)
         && isText(request.resource.data.image, 200000)
@@ -128,8 +129,8 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    match /stigmaEdits/{editId} {
-      allow create: if isEditor() && isOwnEdit(request.resource.data, 'stigmaSlug');
+    match /itemEdits/{editId} {
+      allow create: if isEditor() && isOwnEdit(request.resource.data, 'itemPath');
       allow read, update, delete: if false;
     }
 

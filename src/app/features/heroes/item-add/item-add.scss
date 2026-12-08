@@ -1,0 +1,31 @@
+:host {
+  display: block;
+
+  margin-top: var(--space-2);
+}
+
+.item-add {
+  &__toggle {
+    min-height: 2.25rem;
+    padding: 0;
+
+    color: var(--color-primary-hover);
+    background: none;
+    border: 0;
+
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__message {
+    margin: var(--space-1) 0 0;
+
+    color: var(--color-success);
+    font-size: 0.85rem;
+  }
+}

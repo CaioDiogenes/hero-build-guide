@@ -1,0 +1,26 @@
+.tools-tabs {
+  display: flex;
+  gap: var(--space-5);
+
+  border-bottom: 1px solid var(--color-border);
+
+  a {
+    margin-bottom: -1px;
+    padding: var(--space-3) 0;
+
+    color: var(--color-text-muted);
+
+    border-bottom: 2px solid transparent;
+
+    font-weight: 700;
+
+    &:hover {
+      color: var(--color-text);
+    }
+
+    &.tools-tabs__link--active {
+      color: var(--color-text);
+      border-color: var(--color-primary);
+    }
+  }
+}

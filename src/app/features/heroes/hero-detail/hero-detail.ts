@@ -4,13 +4,11 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { RouterLink, ActivatedRoute } from '@angular/router';
 import { map, switchMap, catchError, of, tap } from 'rxjs';
-import { ArtifactImageService } from '../../../core/services/artifact-image.service';
 import { AuthService } from '../../../core/services/auth.service';
-import { CollectionImageService } from '../../../core/services/collection-image.service';
-import { GemImageService } from '../../../core/services/gem-image.service';
 import { HeroImageService } from '../../../core/services/hero-image.service';
 import { HeroService } from '../../../core/services/hero.service';
-import { StigmaImageService } from '../../../core/services/stigma-image.service';
+import { ItemType } from '../../../core/models/item.model';
+import { ItemImageService } from '../../../core/services/item-image.service';
 import { createImageFallback } from '../../../core/utils/image-fallback';
 import { BuildSection } from '../../../shared/components/build-section/build-section';
 import { Chip } from '../../../shared/components/chip/chip';
@@ -49,10 +47,11 @@ export class HeroDetail {
   readonly heroImageService = inject(HeroImageService);
   readonly fallback = createImageFallback();
 
-  readonly gemIcon = this.iconResolver(inject(GemImageService));
-  readonly artifactIcon = this.iconResolver(inject(ArtifactImageService));
-  readonly stigmaIcon = this.iconResolver(inject(StigmaImageService));
-  readonly collectionIcon = this.iconResolver(inject(CollectionImageService));
+  private readonly itemImages = inject(ItemImageService);
+  readonly gemIcon = this.iconResolver('gems');
+  readonly artifactIcon = this.iconResolver('artifacts');
+  readonly stigmaIcon = this.iconResolver('stigmata');
+  readonly collectionIcon = this.iconResolver('collections');
 
   readonly viewModel$ = this.route.paramMap.pipe(
     map((params) => params.get('slug') ?? ''),
@@ -86,7 +85,7 @@ export class HeroDetail {
     takeUntilDestroyed(this.destroyRef),
   );
 
-  private iconResolver<T extends { getImageUrl(name: string): string | undefined }>(service: T) {
-    return (name: string) => service.getImageUrl(name);
+  private iconResolver(type: ItemType) {
+    return (name: string) => this.itemImages.getImageUrl(type, name);
   }
 }

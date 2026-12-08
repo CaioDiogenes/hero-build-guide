@@ -1,0 +1,44 @@
+:host {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: var(--space-1);
+
+  text-align: center;
+}
+
+img,
+.item-card__missing {
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: var(--space-1);
+}
+
+img {
+  object-fit: contain;
+}
+
+.item-card__missing {
+  display: grid;
+  place-items: center;
+
+  color: var(--color-warning);
+
+  border: 1px dashed var(--color-warning-border);
+  border-radius: var(--radius-md);
+
+  font-size: 0.75rem;
+}
+
+strong {
+  max-width: 100%;
+
+  color: var(--color-text);
+  font-size: 0.85rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+small {
+  color: var(--color-text-muted);
+}

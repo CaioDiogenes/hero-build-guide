@@ -1,16 +1,13 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  computed,
   effect,
   inject,
   input,
   output,
   signal,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { catchError, of } from 'rxjs';
 import {
   HERO_FACTION_OPTIONS,
   HERO_TIER_OPTIONS,
@@ -18,24 +15,21 @@ import {
 } from '../../../core/constants/hero-options';
 import { HeroFaction } from '../../../core/models/faction.model';
 import { Hero, HeroTier, HeroType } from '../../../core/models/hero.model';
-import { HeroService } from '../../../core/services/hero.service';
-import { StigmaService } from '../../../core/services/stigma.service';
+import { injectItemNames } from '../../../core/utils/item-names';
 import { TagListInput } from '../../../shared/components/tag-list-input/tag-list-input';
-import { StigmaAdd } from '../stigma-add/stigma-add';
+import { ItemAdd } from '../item-add/item-add';
 
 export type HeroDraft = Omit<Hero, 'id' | 'slug'>;
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-hero-form',
-  imports: [ReactiveFormsModule, StigmaAdd, TagListInput],
+  imports: [ItemAdd, ReactiveFormsModule, TagListInput],
   templateUrl: './hero-form.html',
   styleUrl: './hero-form.scss',
 })
 export class HeroForm {
   private readonly fb = inject(NonNullableFormBuilder);
-  private readonly heroService = inject(HeroService);
-  private readonly savedStigmata = inject(StigmaService).stigmata;
 
   readonly hero = input<Hero>();
   readonly submitLabel = input('Save changes');
@@ -50,18 +44,10 @@ export class HeroForm {
   readonly tierOptions = HERO_TIER_OPTIONS;
   readonly typeOptions = HERO_TYPE_OPTIONS;
 
-  private readonly stigmataInUse = this.valuesInUse((hero) => [
-    ...hero.stigmataFourSet,
-    ...hero.stigmataTwoSet,
-  ]);
-  readonly stigmaOptions = computed(() =>
-    [
-      ...new Set([...this.stigmataInUse(), ...this.savedStigmata().map((stigma) => stigma.name)]),
-    ].sort((first, second) => first.localeCompare(second)),
-  );
-  readonly collectionOptions = this.valuesInUse((hero) => hero.collections);
-  readonly artifactOptions = this.valuesInUse((hero) => hero.artifacts);
-  readonly gemOptions = this.valuesInUse((hero) => hero.gems);
+  readonly stigmaOptions = injectItemNames('stigmata');
+  readonly collectionOptions = injectItemNames('collections');
+  readonly artifactOptions = injectItemNames('artifacts');
+  readonly gemOptions = injectItemNames('gems');
 
   readonly form = this.fb.group({
     name: this.fb.control('', { validators: [Validators.required, Validators.pattern(/\S/)] }),
@@ -165,12 +151,5 @@ export class HeroForm {
     };
 
     this.submitHero.emit(draft);
-  }
-
-  private valuesInUse(selector: (hero: Hero) => string[]) {
-    return toSignal(
-      this.heroService.getDistinctValues(selector).pipe(catchError(() => of([] as string[]))),
-      { initialValue: [] },
-    );
   }
 }

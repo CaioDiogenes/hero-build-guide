@@ -1,0 +1,49 @@
+<div class="item-editor" role="group" [attr.aria-label]="'Save ' + singular()">
+  <label class="item-editor__image">
+    @if (image() ?? currentImage(); as preview) {
+      <img [src]="preview" alt="" width="64" height="64" />
+    } @else {
+      <span>Choose image</span>
+    }
+    <input
+      #fileInput
+      type="file"
+      accept="image/*"
+      aria-label="Image"
+      (change)="chooseImage(fileInput.files?.[0]); fileInput.value = ''"
+    />
+  </label>
+
+  @if (fixedName()) {
+    <p class="item-editor__hint">Click the picture to choose a new one.</p>
+  } @else {
+    <input
+      #nameInput
+      class="item-editor__name"
+      type="text"
+      [placeholder]="'New ' + singular() + ' name'"
+      [attr.aria-label]="'New ' + singular() + ' name'"
+      maxlength="100"
+      autocomplete="off"
+      [value]="typedName()"
+      (input)="typedName.set(nameInput.value)"
+      (keydown.enter)="$event.preventDefault(); save()"
+    />
+  }
+
+  <div class="item-editor__actions">
+    <button type="button" class="button button--ghost" (click)="cancelled.emit()">Close</button>
+    <button
+      type="button"
+      class="button button--primary"
+      [disabled]="saving() || !image() || !slug()"
+      (click)="save()"
+    >
+      {{ saving() ? 'Saving…' : 'Save ' + singular() }}
+    </button>
+  </div>
+
+  @if (error(); as message) {
+    <p class="item-editor__error" role="alert">{{ message }}</p>
+  }
+</div>

@@ -7,7 +7,7 @@ import { of } from 'rxjs';
 import { AuthService } from '../core/services/auth.service';
 import { HeroService } from '../core/services/hero.service';
 import { LineupService } from '../core/services/lineup.service';
-import { StigmaService } from '../core/services/stigma.service';
+import { ItemService } from '../core/services/item.service';
 import { LINEUP_TEAM_IDS, createEmptyLineup } from '../core/models/lineup.model';
 
 const fakeAuthService: Partial<AuthService> = {
@@ -31,9 +31,9 @@ const fakeLineupService: Partial<LineupService> = {
   saveLineup: async () => undefined,
 };
 
-const fakeStigmaService = {
-  stigmata: () => [],
-  saveStigma: async () => undefined,
+const fakeItemService = {
+  saved: { stigmata: () => [], artifacts: () => [], collections: () => [], gems: () => [] },
+  saveItem: async () => undefined,
 };
 
 export function provideTestServices(): (Provider | EnvironmentProviders)[] {
@@ -44,6 +44,6 @@ export function provideTestServices(): (Provider | EnvironmentProviders)[] {
     { provide: AuthService, useValue: fakeAuthService },
     { provide: HeroService, useValue: fakeHeroService },
     { provide: LineupService, useValue: fakeLineupService },
-    { provide: StigmaService, useValue: fakeStigmaService },
+    { provide: ItemService, useValue: fakeItemService },
   ];
 }

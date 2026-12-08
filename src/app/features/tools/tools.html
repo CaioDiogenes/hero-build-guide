@@ -4,6 +4,8 @@
     <p>Search for a hero or weapon to see what you still need to upgrade it.</p>
   </header>
 
+  <app-tools-tabs />
+
   <app-item-search #search [items]="items()" (chosen)="select($event)" />
 
   @if (heroes() === undefined && !selected()) {

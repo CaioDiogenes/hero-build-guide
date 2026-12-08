@@ -109,7 +109,7 @@
       />
     </div>
 
-    <app-stigma-add class="hero-form__field--full" [knownNames]="stigmaOptions()" />
+    <app-item-add class="hero-form__field--full" type="stigmata" [knownNames]="stigmaOptions()" />
   </fieldset>
 
   <fieldset class="hero-form__section">
@@ -122,6 +122,7 @@
         formControlName="artifacts"
         [options]="artifactOptions()"
       />
+      <app-item-add type="artifacts" [knownNames]="artifactOptions()" />
     </div>
 
     <div class="hero-form__field">
@@ -131,6 +132,7 @@
         formControlName="collections"
         [options]="collectionOptions()"
       />
+      <app-item-add type="collections" [knownNames]="collectionOptions()" />
     </div>
   </fieldset>
 
@@ -140,6 +142,7 @@
     <div class="hero-form__field hero-form__field--full">
       <span class="hero-form__label">Gems</span>
       <app-tag-list-input label="Gems" formControlName="gems" [options]="gemOptions()" />
+      <app-item-add type="gems" [knownNames]="gemOptions()" />
     </div>
 
     <div class="hero-form__field">

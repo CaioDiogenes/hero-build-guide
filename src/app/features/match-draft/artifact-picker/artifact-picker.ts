@@ -1,11 +1,9 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { catchError, of } from 'rxjs';
 
 import { DraftHero } from '../../../core/models/draft-hero.model';
-import { ArtifactImageService } from '../../../core/services/artifact-image.service';
-import { HeroService } from '../../../core/services/hero.service';
+import { ItemImageService } from '../../../core/services/item-image.service';
+import { injectItemNames } from '../../../core/utils/item-names';
 import { Modal } from '../../../shared/components/modal/modal';
 
 @Component({
@@ -16,7 +14,7 @@ import { Modal } from '../../../shared/components/modal/modal';
   styleUrl: './artifact-picker.scss',
 })
 export class ArtifactPicker {
-  private readonly artifactImages = inject(ArtifactImageService);
+  private readonly itemImages = inject(ItemImageService);
 
   readonly hero = input.required<DraftHero>();
   readonly current = input<string | undefined>();
@@ -24,12 +22,7 @@ export class ArtifactPicker {
   readonly chosen = output<string | null>();
   readonly closed = output<void>();
 
-  private readonly allArtifacts = toSignal(
-    inject(HeroService)
-      .getDistinctValues((hero) => hero.artifacts)
-      .pipe(catchError(() => of([] as string[]))),
-    { initialValue: [] as string[] },
-  );
+  private readonly allArtifacts = injectItemNames('artifacts');
 
   readonly recommended = computed(() => this.hero().artifacts);
 
@@ -40,6 +33,6 @@ export class ArtifactPicker {
   });
 
   iconFor(name: string): string | undefined {
-    return this.artifactImages.getImageUrl(name);
+    return this.itemImages.getImageUrl('artifacts', name);
   }
 }

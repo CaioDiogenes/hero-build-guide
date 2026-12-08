@@ -100,7 +100,7 @@ describe('Tools', () => {
   });
 
   it('has an icon for every weapon except the ones without artwork yet', () => {
-    const { weapons } = fixture.componentInstance;
+    const weapons = fixture.componentInstance.weapons();
 
     expect(weapons.length).toBe(27);
     expect(weapons.filter((weapon) => !weapon.image).map((weapon) => weapon.name)).toEqual([

@@ -1,0 +1,7 @@
+@if (image() && !fallback.failed()) {
+  <img [src]="image()" alt="" width="64" height="64" loading="lazy" (error)="fallback.onError()" />
+} @else {
+  <span class="item-card__missing">No picture</span>
+}
+<strong>{{ name() }}</strong>
+<small>{{ heroCount() === 1 ? '1 hero' : heroCount() + ' heroes' }}</small>
