@@ -1,3 +1,5 @@
+import { HeroFaction } from '../models/faction.model';
+
 export type AwakeningMaterial = 'same' | 'other';
 
 export interface AwakeningStep {
@@ -26,6 +28,107 @@ export const AWAKENING_LEVELS: readonly string[] = [
   'Rare',
   ...AWAKENING_STEPS.map((step) => step.level),
 ];
+
+export const SUMMON_STORE: Record<HeroFaction, { crystals: number; heroes: readonly string[] }> = {
+  dark: {
+    crystals: 60,
+    heroes: [
+      'alcazar',
+      'anna',
+      'baron',
+      'camilla',
+      'cara',
+      'focalor',
+      'lucas',
+      'marduk',
+      'ophelia',
+      'satan',
+      'vulcano',
+    ],
+  },
+  superman: {
+    crystals: 60,
+    heroes: [
+      'ariel',
+      'gilles',
+      'jane',
+      'julianne',
+      'kloris',
+      'knox',
+      'mikaela',
+      'nydia',
+      'pierre',
+      'toko',
+      'wadjet',
+    ],
+  },
+  technology: {
+    crystals: 60,
+    heroes: [
+      'alfa',
+      'bonnie',
+      'cyborg',
+      'dane',
+      'irena',
+      'ivy-belle',
+      'kinley',
+      'kisa',
+      'laura',
+      'magner',
+      'musashi',
+      'rex',
+    ],
+  },
+  nature: {
+    crystals: 60,
+    heroes: [
+      'ayana',
+      'daluna',
+      'elodie',
+      'guton',
+      'indira',
+      'julia',
+      'logan',
+      'lora',
+      'loufontiel',
+      'marilina',
+      'michelangelo',
+      'noah',
+      'sharmaka',
+    ],
+  },
+  universe: {
+    crystals: 120,
+    heroes: [
+      'balance',
+      'collapse',
+      'darkness',
+      'incinerus',
+      'light',
+      'oblivion',
+      'shadow',
+      'sovereign',
+      'time',
+    ],
+  },
+  god: {
+    crystals: 120,
+    heroes: [
+      'anubis',
+      'astraea',
+      'asura',
+      'hera',
+      'life',
+      'lucadia',
+      'orochi',
+      'poseidon',
+      'sun-wukong',
+      'vesperia',
+      'yi',
+      'zeus',
+    ],
+  },
+};
 
 export type EquipmentType = 'evil' | 'divine';
 

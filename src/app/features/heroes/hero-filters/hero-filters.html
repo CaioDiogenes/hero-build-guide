@@ -1,4 +1,4 @@
-<section class="hero-filters" aria-label="Hero filters">
+<section class="hero-filters" [class.hero-filters--open]="open()" aria-label="Hero filters">
   <div class="hero-filters__search">
     <label for="hero-search"> Search heroes </label>
 
@@ -10,6 +10,18 @@
       [formControl]="form.controls.search"
     />
   </div>
+
+  <button
+    type="button"
+    class="button button--ghost hero-filters__toggle"
+    [attr.aria-expanded]="open()"
+    (click)="open.set(!open())"
+  >
+    {{ open() ? 'Hide filters' : 'Filters' }}
+    @if (activeCount(); as count) {
+      ({{ count }})
+    }
+  </button>
 
   <div class="hero-filters__field">
     <label for="faction-filter"> Faction </label>

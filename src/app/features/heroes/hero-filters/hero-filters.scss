@@ -70,7 +70,33 @@
   }
 }
 
+@include respond-max(699px) {
+  .hero-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+
+    padding: var(--space-4);
+  }
+
+  .hero-filters__search,
+  .hero-filters__toggle,
+  .hero-filters__clear {
+    grid-column: 1 / -1;
+  }
+
+  .hero-filters:not(.hero-filters--open) {
+    .hero-filters__field,
+    .hero-filters__clear {
+      display: none;
+    }
+  }
+}
+
 @include respond-min(700px) {
+  .hero-filters__toggle {
+    display: none;
+  }
+
   .hero-filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

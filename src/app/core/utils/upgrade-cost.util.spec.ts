@@ -1,5 +1,11 @@
 import { AWAKENING_LEVELS } from '../constants/upgrade-costs';
-import { planAwakening, planEquipment, sumSteps, toAmount } from './upgrade-cost.util';
+import {
+  crystalsPerCopy,
+  planAwakening,
+  planEquipment,
+  sumSteps,
+  toAmount,
+} from './upgrade-cost.util';
 
 describe('upgrade costs', () => {
   const needed = (type: 'evil' | 'divine', from: number, to: number) =>
@@ -20,6 +26,14 @@ describe('upgrade costs', () => {
 
   it('spends owned materials on the earliest levels first', () => {
     expect(planEquipment('evil', 1, 4, 150).map((step) => step.missing)).toEqual([0, 50, 100]);
+  });
+
+  it('prices copies by faction, only for heroes in the summon store', () => {
+    expect(crystalsPerCopy({ slug: 'zeus', faction: 'god' })).toBe(120);
+    expect(crystalsPerCopy({ slug: 'shadow', faction: 'universe' })).toBe(120);
+    expect(crystalsPerCopy({ slug: 'kinley', faction: 'technology' })).toBe(60);
+    expect(crystalsPerCopy({ slug: 'maple', faction: 'superman' })).toBeUndefined();
+    expect(crystalsPerCopy({ slug: 'ignis', faction: 'universe' })).toBeUndefined();
   });
 
   it('counts the copies for a full awakening', () => {

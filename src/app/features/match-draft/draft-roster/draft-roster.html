@@ -48,7 +48,7 @@
 
   <p class="draft-roster__hint">
     Drag heroes onto the board, between slots to swap, or back here to remove — or click a slot,
-    then a hero.
+    then a hero. On a touch screen, press and hold before dragging.
   </p>
 
   <div
@@ -65,6 +65,7 @@
         class="draft-roster__item"
         [class.draft-roster__item--placed]="isPlaced(hero.slug)"
         cdkDrag
+        [cdkDragStartDelay]="{ touch: 250, mouse: 0 }"
         [cdkDragData]="{ slug: hero.slug, from: null }"
         [attr.aria-label]="'Place ' + hero.name"
         (click)="picked.emit(hero)"

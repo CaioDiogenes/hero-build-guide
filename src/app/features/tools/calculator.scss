@@ -37,6 +37,29 @@
     }
   }
 
+  &__amount {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  &__crystals {
+    padding: 0.2rem 0.6rem;
+
+    color: var(--color-text-muted);
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: var(--radius-pill);
+
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  td &__crystals {
+    margin-right: var(--space-2);
+  }
+
   &__details summary {
     margin-bottom: var(--space-3);
 
@@ -66,10 +89,48 @@
     th:last-child,
     td:last-child {
       text-align: right;
+      white-space: nowrap;
     }
   }
 
   &__row--ready td:last-child {
     color: var(--color-success);
+  }
+}
+
+@include respond-max(699px) {
+  .calculator {
+    gap: var(--space-4);
+
+    &__fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+
+      padding: var(--space-4);
+
+      select {
+        padding-inline: 0.4rem 0;
+
+        font-size: 1rem;
+        letter-spacing: -0.02em;
+      }
+    }
+
+    &__totals p {
+      padding: var(--space-4);
+    }
+  }
+
+  .calculator__table {
+    th,
+    td {
+      padding-inline: var(--space-1);
+    }
+
+    .calculator__crystals {
+      padding-inline: 0.4rem;
+
+      font-size: 0.72rem;
+    }
   }
 }

@@ -52,8 +52,24 @@
   <div class="calculator__totals" aria-live="polite">
     <p>
       <span>{{ hero().name }} copies missing</span>
-      <strong>{{ same().missing }}</strong>
-      <small>of {{ same().needed }} needed</small>
+      <span class="calculator__amount">
+        <strong>{{ same().missing }}</strong>
+        @if (same().missing > 0) {
+          @if (crystals()) {
+            <span class="calculator__crystals">
+              {{ same().missing * crystals() | number }} faction crystals
+            </span>
+          } @else {
+            <span class="calculator__crystals">Not in the store</span>
+          }
+        }
+      </span>
+      <small>
+        of {{ same().needed }} needed
+        @if (crystals()) {
+          · {{ crystals() }} faction crystals per copy
+        }
+      </small>
     </p>
     <p>
       <span>Other hero copies missing</span>
@@ -75,7 +91,14 @@
         <tr [class.calculator__row--ready]="step.missing === 0">
           <th scope="row">{{ step.level }}</th>
           <td>{{ step.needed }} × {{ step.material === 'same' ? hero().name : 'other hero' }}</td>
-          <td>{{ step.missing || 'Ready' }}</td>
+          <td>
+            @if (crystals() && step.material === 'same' && step.missing) {
+              <span class="calculator__crystals">
+                {{ step.missing * crystals() | number }} crystals
+              </span>
+            }
+            {{ step.missing || 'Ready' }}
+          </td>
         </tr>
       }
     </tbody>

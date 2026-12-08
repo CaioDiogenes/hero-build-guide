@@ -4,7 +4,9 @@ import {
   AwakeningStep,
   EQUIPMENT_COSTS,
   EquipmentType,
+  SUMMON_STORE,
 } from '../constants/upgrade-costs';
+import { Hero } from '../models/hero.model';
 
 export interface UpgradeStep {
   needed: number;
@@ -27,6 +29,15 @@ export function planAwakening(
 
     return { ...step, missing: step.needed - used };
   });
+}
+
+export function crystalsPerCopy({
+  slug,
+  faction,
+}: Pick<Hero, 'slug' | 'faction'>): number | undefined {
+  const store = SUMMON_STORE[faction];
+
+  return store?.heroes.includes(slug) ? store.crystals : undefined;
 }
 
 export function planEquipment(

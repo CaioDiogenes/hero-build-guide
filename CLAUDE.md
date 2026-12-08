@@ -192,7 +192,8 @@ finds heroes and weapons (artifacts); the chosen item decides which calculator s
 copies for a hero, upgrade material for a weapon. Cost tables and the evil/divine weapon lists live
 in `core/constants/upgrade-costs.ts` (normal artifacts are left out because their costs are
 unknown; the evil costs for levels 17–20 are inferred from the confirmed 15,900 total, not read in
-game), the math in `core/utils/upgrade-cost.util.ts`. Progress is remembered per hero/weapon in
+game), the math in `core/utils/upgrade-cost.util.ts`. Hero copies also show their price in faction crystals from `SUMMON_STORE` (per faction: price and
+the slugs sold in game); heroes not listed there show "Not in the store". Progress is remembered per hero/weapon in
 localStorage via `storedSignal()`.
 
 Firestore security is defined in `firestore.rules` (public read on `heroes`; write requires

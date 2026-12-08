@@ -18,6 +18,7 @@ export interface ToolItem {
   type: 'hero' | EquipmentType;
   label: string;
   image?: string;
+  crystals?: number;
 }
 
 const MAX_SUGGESTIONS = 8;

@@ -1,8 +1,10 @@
+import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
 import { AWAKENING_LEVELS, AwakeningMaterial } from '../../../core/constants/upgrade-costs';
 import { storedSignal } from '../../../core/utils/stored-signal';
 import { planAwakening, sumSteps, toAmount } from '../../../core/utils/upgrade-cost.util';
+import { ToolItem } from '../item-search/item-search';
 
 const MAX_LEVEL = AWAKENING_LEVELS.length - 1;
 
@@ -17,11 +19,12 @@ const NEW_HERO: HeroProgress = { from: 0, to: MAX_LEVEL, same: 0 };
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-awakening-calculator',
+  imports: [DecimalPipe],
   templateUrl: './awakening-calculator.html',
   styleUrl: '../calculator.scss',
 })
 export class AwakeningCalculator {
-  readonly hero = input.required<{ id: string; name: string }>();
+  readonly hero = input.required<Pick<ToolItem, 'id' | 'name' | 'crystals'>>();
 
   private readonly levels = AWAKENING_LEVELS.map((name, index) => ({ name, index }));
   readonly currentLevels = this.levels.slice(0, MAX_LEVEL);
@@ -43,6 +46,8 @@ export class AwakeningCalculator {
 
   readonly same = computed(() => this.totalOf('same'));
   readonly other = computed(() => this.totalOf('other'));
+
+  readonly crystals = computed(() => this.hero().crystals ?? 0);
 
   setFrom(value: string): void {
     const from = Number(value);

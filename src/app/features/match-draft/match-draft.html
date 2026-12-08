@@ -111,6 +111,7 @@
                       <div
                         class="match-draft__slot-hero"
                         cdkDrag
+                        [cdkDragStartDelay]="{ touch: 250, mouse: 0 }"
                         [cdkDragData]="{ slug: hero.slug, from: { side, index } }"
                         [cdkDragDisabled]="!editing()"
                       >

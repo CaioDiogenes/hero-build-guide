@@ -7,6 +7,7 @@ import { ArtifactImageService } from '../../core/services/artifact-image.service
 import { HeroImageService } from '../../core/services/hero-image.service';
 import { HeroService } from '../../core/services/hero.service';
 import { storedSignal } from '../../core/utils/stored-signal';
+import { crystalsPerCopy } from '../../core/utils/upgrade-cost.util';
 import { StatusMessage } from '../../shared/components/status-message/status-message';
 import { AwakeningCalculator } from './awakening-calculator/awakening-calculator';
 import { EquipmentCalculator } from './equipment-calculator/equipment-calculator';
@@ -38,12 +39,13 @@ export class Tools {
       .getHeroes()
       .pipe(
         map((heroes): ToolItem[] | null =>
-          heroes.map(({ slug, name }) => ({
-            id: slug,
-            name,
+          heroes.map((hero) => ({
+            id: hero.slug,
+            name: hero.name,
             type: 'hero',
             label: 'Hero',
-            image: this.heroImages.getImageUrl(slug),
+            image: this.heroImages.getImageUrl(hero.slug),
+            crystals: crystalsPerCopy(hero),
           })),
         ),
         catchError(() => of(null)),

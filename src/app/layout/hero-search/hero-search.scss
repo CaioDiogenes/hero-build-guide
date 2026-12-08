@@ -159,3 +159,9 @@
     font-size: 0.85rem;
   }
 }
+
+@media (pointer: coarse) {
+  .hero-search__input {
+    font-size: 1rem;
+  }
+}
