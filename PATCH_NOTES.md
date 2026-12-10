@@ -24,6 +24,10 @@ To decide:
 - [ ] Optional: let editors rename and delete items.
 - [ ] Show a message when sign-in fails. Today the popup just closes.
 
+## 2026-12-10: Ignis in the summon store
+
+- Tools: Ignis now shows a price of 120 universe crystals per copy.
+
 ## 2026-12-08: code cleanup and tests
 
 - No visible changes, except: pressing arrow up first in the header search now goes to the last hero (it

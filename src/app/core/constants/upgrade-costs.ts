@@ -103,6 +103,7 @@ export const SUMMON_STORE: Record<HeroFaction, { crystals: number; heroes: reado
       'balance',
       'collapse',
       'darkness',
+      'ignis',
       'incinerus',
       'light',
       'oblivion',

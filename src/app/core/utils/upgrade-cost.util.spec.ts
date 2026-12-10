@@ -33,7 +33,7 @@ describe('upgrade costs', () => {
     expect(crystalsPerCopy({ slug: 'shadow', faction: 'universe' })).toBe(120);
     expect(crystalsPerCopy({ slug: 'kinley', faction: 'technology' })).toBe(60);
     expect(crystalsPerCopy({ slug: 'maple', faction: 'superman' })).toBeUndefined();
-    expect(crystalsPerCopy({ slug: 'ignis', faction: 'universe' })).toBeUndefined();
+    expect(crystalsPerCopy({ slug: 'ignis', faction: 'universe' })).toBe(120);
   });
 
   it('counts the copies for a full awakening', () => {
