@@ -8,6 +8,8 @@ npm start               # http://localhost:4200
 npm test
 npm run build
 npm run validate:data   # check data/heroes/*.json
+npm run test:worker     # tests for the Cloudflare worker
+npm run backup          # save the live data into data/
 npm run format:check
 ```
 

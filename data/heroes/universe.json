@@ -2,7 +2,6 @@
   {
     "id": "balance",
     "slug": "balance",
-    "image": "data/assets/heroes/balance.webp",
     "name": "Balance",
     "faction": "universe",
     "types": ["CC"],
@@ -17,7 +16,29 @@
     "artifacts": ["Bell of Chaos", "Turbid Orb", "Time Cycle", "Eternal Oath"],
     "generalTalentsPvp": ["3413"],
     "gems": ["Topaz", "Kallaite", "Alexandrite"],
-    "gemTalents": ["123"]
+    "gemTalents": ["123"],
+    "image": "data/assets/heroes/balance.webp"
+  },
+  {
+    "id": "cataclysm",
+    "slug": "cataclysm",
+    "name": "Cataclysm",
+    "title": "Cataclysm",
+    "portrait": "data:image/webp;base64,UklGRgAiAABXRUJQVlA4WAoAAAAgAAAAfwAAfwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggEiAAABBcAJ0BKoAAgAA+LRKGQqGhDT6TigwBYlsAJ0yl32PsP5SfkB8h1SfvP9u/uP+//tfuE5RuqfJA6L+bf5o/6z1I/pn2Bv1u9Rf/G9VH7jeon9qf3J94f/ifuB7qP736g/9i/4PWR+gB+4Xp2fuh8J39n/6n7lfAV+2n/27N7SBdnH2j8gPMP8W+V/vf9q/bT/A+zJ/UdyLmv/f+gP8e+2H5/+4/uB+a/xN/yvA/3zf3/qC/jv8v/zX9z/c322vl+yZ1r/H+gR7T/YP+N/jfyZ9M3/M9Cvr7/xPcB/nv9Z/2Prl/zfBv8p9gD+n/3j/qf4j8o/pn/rv/V/sP9T+5/tr+m//R/oPgH/m39o/5v+G/KH5zf//7oP3H/+vuvftow6mzmUleoxXGv5SEEmSbdHe5nySY8TQeD/yV9kxQ1/4WLpp4EL4v0FVz9oJCPyWxBfhrGrNV+HfV/YY1OkQ/L1cMIhMWP7WpM9929Qmn0SQJ1GNVo8HY3Ic4XTMUY64jAlsyiSRWCuEGG6uH01Gwrg/+MMZe7d+7bMcAQZSBZCB0QJEOtGDad216DKN0ysgyn/E/qydm7+n4gZtGuy1VzO1XnwTkh5baaAYAkWaHif9kAOqJx849kMMaEEU85XMyZ8odiIB1Qu28j358o+KxKTOC5Rjv9DYARzd7YM3vRrCkwXqZ4R5rdeQA9lQCYWg2wjyvdIb/hi3zxuVbyFNT8T85qQQDI3KKeFYbLvUquQfex6NC13KUXExnUoIKGMmPpEEzecFq4sQF3Z6RaVVOZAhTnhfQzGI/LCPte+Php3fa6DsfrqzIn+84tzTPfs/CaIrsGZQV8oe8mSDqxTVI+TmzctWPsuq9MqETBH/Wecl1QqmBa4NqsO8WEWMQSaGvmz0We/+UCX/9Da//OlSjxFQ/4MdGEeq+AHhd06Vp0jrtbLUX90jz81jCEwL3HTMP17Mckw+3aN+e0gp7LyT8466/X1giC4hnMAAA/v6kklcXYq5auco+Eh1Z4U1hzsIcBDbFsPW9pvELHIRM1L9dz7AOG4DojNIDUDYMHkrgTRpOR4h9SaIKFGTYqKFyK/6e++mBScOt//fUpviJ9sxzzNLi37ssddnDbb7f3PO1IBV5v/Y7wsqfUtt4zILYx//CFZ1J5OitdJeMKT5KIWrKAXTagxgM4biOvFuPhOqS9wZL8RlmQ36RBnLkiyt0p8kp75jYfpMPvxfSM9d2AoxkyKkeM9uNBzAf/fKSx4nYP/5ia1r6p6noMbvPDJ+OZh8uRPSLju75PH+0fCccW0qBird8qQgSryRx2Llx44lTaTTRlNQCt+eIOzjZwpo4w57TMMt0QovYQ7Ch5fSkEm7lp187roRFLYOThC5sw0LBdfEzPxRBq0+ImxUjH0UKc6nC3NrEpk1J3T4dLmK++m/TUmJjuTqztO10uDs7AtNdx+Lwems4jC/T0JMY39riQGNj0yMe8O/n1qPOFbEjC3ty8yvV1ozjCeDWMGouFUNyBECLGmt75HGNhAALp+6S7Pn/0q+Kno41kdZJy//jhQeVpnr4TpzzMyoYTb1gIUfyHL1i06FufcqC10o5yGLKQY+3sCF3O3IEULW+UPTpwIdT+CwFgX46AUTA7g9+FnA/o4Ilk7Z0CSbCfIyl1BdicBwzqNle0zpGoI4WxcEr8nFTHpDYDrTJJgjIAMqWej3gQ8Heglbyic1Xk7yH969H19fbVELs+oLV3t4LqE6XQl3fZghtGHZ1Qh97NvNvSOvHcXMFFStSAIITS36pKQn1uRDeAgqgwtUkwpP01HvttdS1KjIlNZerJVBxtrNea/5tFNm7JDaVOY2puoPx1ucCq/q9JjZZGp834MdFBRYlIWGNKzKMzKi8TXF/cUGYF+Nkmrpz1QRpyNpfdz/Rh3f8mqNyv2D/Q8Nwg1cJWU6lxqeJPkmqh6kQ5ZUTBPRahnb5Mvzwvgriv5lUegPRoRCUuie5AgN9X2mwv17jW3U9Y7deg4mmKpMQgz9W4+ODp+j+3nlJB3BwRlVkP+CRkAsjEAjS9DS88bf21CzC+UVa06CgE1DYKEwAPSxDN+NGG2aLEa8RRxFFBLdoneO17tBnvGt/YPF4ELN0NJ4bt6sVmyIaInYRquXe0cb4g1k1tcGFkoW4mNG1HJfy6oZjl8NH/ruAa1df8Wv4IIKES5l4vq6uL4HBY+YEV2e+GZOUQAlzXC2PJ5+lESR+2SzNtk+UkGsy0oensXFSYzAI/MYET/29ySAvf2wJeRZ//iTuhW4Kj/plNIFDavCZFq+CiLVhEpDScscVF4sUnhf1U566OJtdSSWlBmYW4sUBYyEGJQPRWc+EMLhBOEbTxFYL0csshltV3k6NDQ1diHk0PyKheYOZMgOeVnoCEFMT4/ya1paamy1ICtgrbFALW70oaYWUiiAGNx0WwX2U48pIP/mqUwR7mFZTu7VNmgywRsuLo4ITouCJDJE5uxjIjmh1zhL8hnvuyBkCHGFC47BxXoX8E1jrFAMDN6rfPqkbLX050nk5VA4U0K/ywpR8tCfHlre3us3cOmNjlEF4pkvfHwarkiwdwv58Un1gqzP4Oqxlv9VXiN0g7nEJCqjgLZKp1rSxwtBKtMZr8nMQm0S28pGUp/ikmh3inVsm+/kJKwVIyDydnHJsf9HUevP/b2seBQvHEJe2bJKDGvpV0Q/aTohWDSg4OTo5ckyVg6ClTpdBVWm1SY9B127v24UybcoEqu0FqkdmeoMfqHEtRDYtbt23SQpdEle56MNcJpNQ0W7y/wxtCAnqTqsD8fJ7TA+JExW2kNYQ44wA48JGa8RwiWjQYNWnqFH5WldhCEeowdko9l5uhJrhk6eyH1v53A8EoPbsz3aVRqAUYijAtzJ6tdduqLFIUePTwzkRUwK1N/va04FexI7FOW7RkgRLqLjaq3n3Q1+kaWxV2CfyBZf0aouHei9kOgmOl//KPE+TdzNcCfkOjANobMxl9lq/QGoVFR5AcyFlIZmxTk7aBaUjkKdYsr1UNnecb7jVt4N3eP4+GspM/HUmvZVqNyh2IupEN5zUyJqrVcoHn56fRP/5WmFU6z1np1Qz3OCCx96rNJRMwD+8itd/CZPMnA6q81/dBKqILcZzvQ8qknsR8JR0WuQdwDInz5qaXKu//Y6gCOk9ES/5Q8f1W+d6rSIl1evj/IKn/pWeZOecr0T3q6WZLOoCfLz8ZLLRu21bEloG+v31wZZrqpU6HUUniAY0qXXAfCeRu/boLHbtOQ3RtGUYssRpv3NXLyoyzek7vvu18Br2Y2YfSGH88EPWcP26nZR/vgulIM3zO0RsnphgC8chu1nUaRJOMKrbV5jcGmiEn8Yv5NGek+rvr8HRpMtv9jVNv990UyvBUsRG1UWB6ReSGzNsKca68hd6tR7cMt13c7RAeKIGIATbvlHJ4u3et5aOUPCIXkA/O/aUVF8kfaXm1IUeS1yVZhER09J+JZkw8OnDmsLpxJwKjCRdqPl1DCrx+NsPABn9pq7+Cp5Y4qYo95JVMxdwUCaPJXXVs3c3UtTSVOggMyoQqkNOEiCjCKwhI4Zt/zy1YQH9b21su6xGMrO3xPltCTp/lX71GP7FG0ywwcH9LjX/O5W0R1SncU86pp63LKXfctxTI2EnFCn90XKhg1eZG1QAXUUXlP2/CEKVeVA8NCyV5acdFOe+oP3xZ3buVTNJnVsJC3BToLWyz3l2T79NwV5AbbRijEE1xwJc1/I9V/vL4VfVKFu7y5SU84+KRwqkTAZ3q9By4dStxqS2r1zUxj+5isZJ+52/TFHBZt5crE4tUL3pCC7pzFagD0dI6wctcgg9wMpOBU0NhbOgeKcVjP+1Mz2fzFFg8sfMW5jE+zEgJuweYtdMAu1PL29xOvitq23uWpVz8elkAugMfhUkzg2BXE+CHhbMb0+u3tyo7BAbRlnWVsGyD7ZMrBdn9pXMMDHUZQo+K19q/nmR2TjaMioQFwE+sGPuQTIVsLLCPIxAFyiZuwQxw1LtcOc2A8iWgAJ4UGVfdymqc/quUmdVObk/Hiu6WiEO5Od4skvTVZ3HM2wAWflXdp9o3HsuhvL1gMHKTNZapyaIOrxTscpWLyjEfQgHhQWC3oVJxHoCywVcjKrNdpeGGIP4Fi62a193Iri4momAyxwGSpRgPJQQY1Av1oGH8v1lHWbTtpxRx8jp4hmL1nHaTeaHTpof5o80OFYNNm2BaL6zghlpnXBTXq4kKbX5KwE27qDTGx4peB1WC4H5oSeOMtab2/hEOveu0fID7pEuRG6xL32swVEmU6o1zSO9CCGVhyu4EtiERD6RRTQCWb0Sy+EnF2p6GTqPT2xg1bR8szZfPkD9vONn59m0fM6++h8dw05nc7tZ2qEU1g0nO8CDbQOaADOM+IEVCEEfjdmJZ29rkBo7qcfL8sXQ0k3MUteaxbXA3B/lHjR8XSSnW3czkMtLSOjMWPxNA63JTiR1v5aU2xfuRakM/c6ZZDICta8/0reUsnag/QklSkIgZp06fCas9c4/i+aW+GdyzmbwmQItl4Uya26Jvvmh+mhUHFu5rEcNkAs+x47yW99vken8fErU5Gxa6NdTM0ZuVy5XRrQt2Q5RMbZnokP/IDpSd9MixfZtlInN5D8ARY7xGUxvrucQ0kViBKyMpUZ2Af0ss9OGqytp4MAzlAbkYjNlanY9IS/T2k4JBM/1prGZZe0XOAmbXMQSNcp9D20jhzdFnD052LAQo8zjE+iKZhmIBUYJFVZtLSF4ebWXBrlxmUseKm1cG4BiJ165BxDQerNfGNhMJtSemP8QQGAZETqufk+xEsL9Lq4hMUA12HiuLXMw43ZXIl3oOgTUbyhWyj5Swe4QMaz5QqukrykeWKfyifhUq4gAWFy/fpnvEaYwACTs4D8640Ui9l15+zTPX0CTBGrReQH4LbHGjsz6Qbks3q7jGdy9XwrwUA5WvYEjd0dEAzG5uHW1QvXF5xJvkXHQC7AwvS2f1r+AJOKjDOVRsITHyHWDtPm1DKt9Qrf9Yd1O7vK+ri2TnS0P6cLQkuQS6aCa9gdwP+fY8w0Muts3dd/n4or9/ViKVqbLbpFv6BR0D59qWXg2S+fTozk//leXnJYGwe+av9FkVo41fkw3AoR0n3vKIcT9IhyVrAyqYTBMm/1v4QZ3jZwUSyNRS6ZWO6TdUP9iE7eZav0M8kX5BSA86mKEZXhB9EFvSvHUC/f/XMamuKXG2mZbqAhwmsluSVoQPDIEHnnhJjLmydk6jvJt7gJ6io0pnWLlhmZnhBiEdd1/hgsZxP5bEk6NGob+aBVncGsGpMA+amn1yJh0XZiCjxMl3f3zuaP5I/LycWNdeHS+o8s1mYCcCj53N5rZA7C9UV1w/IQPHXkQvzNNEEwuTUcq4eEfBbwHXa0MXDkvfq9QVtq0DtaE/ynRo0tM9bp74W447v0Pm2IT/lc6w3XxEw0r0XEdYKGRyQ3IoXBkuTkoMdbV7flICxhBMBWwI+zc3D2gmxpA0p6OsoaJzXAJoHI2Jsr2BNbSaK+PKDqV4ng/ojNq8sjCH6Bdp+diH7GwTX+SWoD3yj6tB/CdvDo9U+E4KFGqOt0tHB1k0BdYmx99VL/fDQPeatGVFaO6i73T2lWqHiqlrljtld+C3oCnw+CMCspNhi+pbp/aHf43p6jXNdkhwJdHK4uborgDyhRKmshw8po7onpCBcci5xa+4SVX4PmI5bRFdC9Trat67xauoyaKiFI26+PW2QCTJJ/0XskB6cl/Yt7p9POAMg7H/TvuJ8E+1Dr9OTWS3D09DM2WcAowht8YB0VJMs3EeN1bJuquPWkUeYB3TVZplnHhr3jcppbYsXHQLv6ciAHCc6GJSlqEcybV/Gx24ztIz6FGis80HIlYJkWECArOmXqmiSY966JC1ZZprnLF+eHc5qlVknwSeGiySRpBHxz9JwuWSzGyWd2uwpYl5rXAJiYqRPwnhFNIx1M+3JZlTlrycVhtim7r9O7ocveiLyf2UbUz6M0wo4hmvuFAP843QMak2JOIXm9rMQ+Kc2eJFHIR16Rj446PVWpXJMYzEhlg4AJOj2HhiVejDsbu5IlTkEit/T/rl/Yb+AORnP5KOXUWKykQyrR9ZsvXZH/vVEXEtYQhasEU/+zyue09Fp0rfePPYPXHt+uBbQg2NjwvUCr9zfRBmWHO7AaIJwSrPuda9GS4CZeE1c2KifhpfIaUo9N75hsFuhk9bcTib6DKydROmCEOkyGcAPZw2SyvXzaZBPD4MI3zQGCdN+zyW3Z1jvo9Wlp7MUQnALeDdJagmA3uXhuchGVKcITIW5Bvw0ChNtkOuMY5LlUOVj92gvCwRw/mSFheNNF8d9P7UIRDu6236ebKV03fS9B6fz49IiPe0xmyfOlaxp1qynbBwhL+KSeqHn5lb93ncvHe3NvdNmgHB1z4xQrAF/oez7k7v0aktltQbFWfTGV1zeT5oTs/YzbWGmQwjNSN26NTjJGxgcC6sjXTLF5ROzaHuflWSqzqTr5Aks3Mo6tOeoGlCrL8SZ/LR5o2++4/uesPx89Rjm5016p4MQwmO/xjindtMGmJWzBQnovZC/4zfInk3bRZyrPRqlb11OYyfTUau3OWnKv+QmUwFaB12uZDvHnOtVq6eETWPo/liukc1Z/V8+fZfM2Nq0PP22wy800ndFgXICN80uXvnwV5/BNFm4lfxYJ0Ws0nGEJpD5wFINXDroGZHVH0JanZg/bShRMvlYahAq51IeeryHZVjLnACVxHS9KtZiZDBhYtaRdcDcWRm3/hZBrf5xfmejXlWbTIq4cWwbkjP1DSst1uAy+gqmUQVHu9+0saScYEpYcK5SC5GTJcVJuJavF/kLYfd3PDoid1U8ydRTpyb28rLMaBg6y/0m/fpQlAHCdDXF9G5/98DJsi4AMKfXtRphfemq3TdNp0bHpNFdCBAxDESMEpf4UN8EdDDvva+6Puqy9E5nsh5UarnHvyfTsa0Xx8l/B7eoSAwnxBSJQbU+JVNie/A0Wbu6WAV+7DjUfcQJoU9XWmorT5FMj1ZFZhn6zPgBUjjICcP+9v4Li0ow9yeOKHqPiFWsk7YVs6u4BRTCrZZ0F0Dz0voGYWqU8NvC5I/e49iKVTVAtOpg8mII3T7LXXa1lbcFfKVjdP7AnFxhtZ0aIZvJM/Fkeamg3wDNoHZqTD23axIvyCWC29T2rYoqw2gh0/GyiVsO2g+jWeCu4Y5/qedPJNCTfVqmIzOARilmot5z5WpHKFbhhn1m3AcscCrjoNmIzBO3DvFMJozZe3foIjRZ2lid+rLwYWT/VPoztZezSPbKbe4N5M3mkvdlp+Xy7StsHv8T8/5bX/fWgAD4ceK6NICNCCa6TyNP8icFa0ih+hK5je9thz1yjNod5K+xhfCrKDOLBR1nzDp8k5CoRGaDhDH+ZyIntpKpSj9tu+r/3j9W4NqfbbqdbGGosVrim/qbHXJwzV8YKfltTSqxVNiNSVVwg20DP3VOWe6EwqoVt+9BHlGKkeQ7gtVjUCSJljDaFNJ9hTw6frqQ9X5X+m659O3F9QpKipuvMmhX3gaOY8Z0/f4KSBVtv6UhQzLU7iuM2tK7FfZniGsXthZ0h4OGhzmnieqNBD2ZIiCSQq99MOetqMKEJ6VQb8dOTDqTup4fr0l9RQTUfHXJxqroJqylYPIXBmiowJfkAr++T5PrH7QoPCBDyNqWfk+rZicOtJsCfvt9+fSjf1ICT4EIsrQN03xst7VJJQxzTd1/Gd9Kwrp/YRj+3VDGGMcCSSRrIjwpJtUXoqiipzoI1th7Nyb3GvvNLYgH85CDYFGFiCkgRd/k47Iuf9eZtU/LtH//aGAgpjn1rp00tKMuA512yuyGEGIKabbVxiLzDC6Lu/ZVWnRKp2DIBgLslH2t6K8lwz6Al8St2m2vuKEPA4AyKED/4a8xP3b5niocJ5JcSwiCPYUdmYLN6pXkwuzu9Bq+91p5/3N9qlRTSAuKJUpFSb8X65r+3i+6mWbXPxMoEgdu1X+pv6UEjtFldO8TUyYq2aeZkIhNgwt7W3gwR+KX7lb+ehI1gRjztGnzH/NPwZXVPKpsxprpjimC4zIdelZfkLl9Z9C6Huop4aizlPFBhsHHO0K0TL6NEK+Xtf80FU8vBi2H9cYbP7EJCPp97qSAFO1KOB9vx/7wsjBhhMQeyDdm62Rdqki6XDG8E4jW6kULPp8sXKWnY9WSVFj1Mv+dqblpuxMCckWIU7Vo/Y8ddl0v69I2ADTyVSI0Ma4GbB0K45BQqjDO7Xmg850GRsurstEhGrqVUu8hiZ2+mHroDKOdbaWxQb/x1ZLvVEnZbYban1UWg0AtK1g7KHCjBEraeab1/rGsyXTOMKocOck/4riWfx1ExaFxqCtD3UWWbUYpKhlFk5tUNIPwVtWmEzJJT5xQ7rK6oYusww1d3TInA6jdSkkiO20EGV4Ft6nUvr2Ltktahv4g0cop9GC4C1GT6MI2vxUXbHdp/GqfKuz92rQoTf1roTCdQvaIZepAhGJbSLdkKo2wUAGxFl6LfCabCLBoLyH/LGTsIQBeVTbVy1Okh7BMAxtXLNh9itf0UaopXbt06ndvC0pNPYWKKh58ZNJLB9HCv2cdY2dKsAtV0ARFmnyoq8JYDJtXb3ci7UjBtEqPmDUi1xla+IZfj8SkXI1JroNihHG/hKRbQ5K4jfLDwB+HXtiYSO+ifbSf75F+0Gw+w8EsC4ZKlfK7e0iDUzEqy9tafkRF0+yese/8xQaWJFqSIagv3uQ5jhPr+FxHUilZwdJSaSoLb3hRXvWi+QfKutZ9xd0gUY/Q6gGLRUaFaFu91MSqYc82bTJ5jkcuKvQeE3qecp9GAx0VcUd4FBK6AeYOXRbhesQ/cctd25dLPV+l4YiIG0IREjsaucip8+eZox8G44XC237ugJzT+Eg0Dt8yJD/ldeIxP5ANidU632+AJC6V/edgRERt2KIfC66kz9LflMhjBBq5pWfBQKj6T91PfsOgFE1ZiTBJcU580wa6WVMOmk/4i4g4xas9F3GdKjm2oE0YrAwfmvmd2aiy0CNsoVENH7p6PaNb+ph8R1+2LKlDSStuT33ejv2sChGM+8lanYV7C1Vjhu2phDgxG1VZD/TsU70V987APDriMZRaIe+kd0gYbeixAeMlsHNAbj8URU8tVFkJ0C5Aws+eoybETn/G73kxCy0l+HSI7Fd5k5CYTTT74jaDtUG0MsTHH90LZTg8riv0jVAVzEryPc8Y5Aub6WUq+zK4RZ8OZFM61sNwlVHtO/XwF9iOhNqcMKxa+Pmq+9FWinyvWcvv9+6s+5QGEZUFomuN/Dvh5nwhtIgEOQZCHY3PybuiNCCo3XmKTPAZjB9OSjbOvL1S9KHWE76tQwVT4Oq22ZnNDZq7o0xkEf1jXC/jnmn4YYHcVWsH5wdcIN993BZ1+0uM7FkafaiKZiIEnfbzUMF3X0jYj13bntTOuN5pJnNKv0s0nr3afj0yvxy2vwUKrULAnYpO7tOB1/ONQBlrT5vlG3mKo8ur1RhdOHkEGzJjDqrEOF1rbAsrHoLsxJg7FO9uuD3DhzRdccer90oUx9vL8hp3pqs32Mp++2yF1xKrp4HTkRUpFMz4D+BEi/gmGp6XcG3/CAqPSo1Prbxx7b9SoqbMidDmHrptNvnCGFwVhyX5dFLAdn7WHAoN53lyS51VzcLbja10K1W8MN+WvvGTNnWj9ZyyFZVsANiSBA58FI6OxmRH1EjUNaATRh5STqk+NRWfLvoBQrIEtzXan34xmKToDgssop8iu/USKQ90j/wLCbcWyecJdZ6D8pzksLLs8PZhJWu6aQ/2mWSg6eTsfuOcmU7UeFpbE3Kf2NVAMu7XUMWh8QAKLE6b8Pw9iBvRcqJ5lnZkQhi/VvW2qg3CQkEo4pOpO0JNQLkQHE6cKDYe6xPDhOHO58tquLI9F9veK1vQpxvpdSj4DuspXHa1b+eqk+36qToThwGff3T24CjUZinExFtazaIHJC4B171/LsOSt6kIQO+MUnyoqKzhnfVGDndkw6uGbLn6wukvMjbbTi1Wy9iS1zAojP/TMBSDgUoOZH3x3ho19lpyQsM0N0yayHUONtfphAPLzwncqDHAhcNXBvj3haNk/nYAgUD75/+uU/X53nXqYt+5BbMDtt1v6aMo+6gmeHzEvmZZr0NEh5H6VP1/ENX2F8Oq4SKYmV6ykqNDCe6ZwNhYrnOR2Amyl7FEm3o/qgRZCOUiokmzmUCqDZ0UeFT9GHcCuosMh70KE9k1CfdnTHeeD0sMRAuuw7yMyZeTgk9W8BQ7ql1pSdCV7HXatGaZU6ygR4r0k9tjc5UbndgdeEpTqsCnVKnSBc2jmYL4bztmU9AOBVIHFxC8T+JUk4yUdY48hCIq2C/PRqKUGFg/vySX2K9CZQm/Bg5gTkiDfIOL9d5LZCnt9V0vlyb/O6ixPD61RrDXWvQeiGSeJvM5YGwp55/PKxsHps5WzlYrcEeZOR0TxvQIqvM45BazBpKq/h57e5Dz7GhE6kPlRzCJ4Oi6iebaszUzKB7Ed8si+o3ikjif0Qrs+WoBz4zjm3+qqnwQL1jkychMWSt3kPLH/yA63eMeO/HjeCzHrkhwCNRzqAqej6cLK9wXzZ2Qqo20skcesY4rAm6XP4P0pI/16JXuaCK83Zzox0H0K8/+oXHMyxSdZDfMGzjGSyya4fH+5wreVbO6YtoG0DrFfo6clrGUAeRNEuaFn9qqhVz8RhIKsI+QRaN8YKqzgmbRsyuIQNFMar+WbQHoG4BXF7s48TcZfXEn+htp5y5Yywm72tsxjJHMKjMQLW76jvzkaG0F18eaev4fKdHATrU9QZ7yoIbcn5iN/c3KGGRvA54ofQn9VW3B2lvPLMZjRgE3/6nW+PIAAA",
+    "faction": "universe",
+    "types": ["DPS", "True DMG"],
+    "tier": "S+",
+    "minimumRelics": 3,
+    "minimumExclusiveEquipment": 31,
+    "placement": "BACK",
+    "statFocus": ["armor pen", "crit", "crit dmg"],
+    "stigmataFourSet": ["Blood Pact"],
+    "stigmataTwoSet": ["Sin", "Zealot"],
+    "collections": ["Chaos Axe"],
+    "artifacts": ["Hunter's Scythe"],
+    "generalTalentsPvp": ["1323"],
+    "gems": ["Amethyst", "Bloodstone", "Malachite", "Kallaite"],
+    "gemTalents": ["23"]
   },
   {
     "id": "collapse",
@@ -66,7 +87,6 @@
   {
     "id": "ignis",
     "slug": "ignis",
-    "image": "data/assets/heroes/ignis.webp",
     "name": "Ignis",
     "faction": "universe",
     "types": ["Tank", "Debuffer"],
@@ -75,7 +95,7 @@
     "minimumExclusiveEquipment": 40,
     "placement": "Back",
     "statFocus": ["HP", "Damage Immune", "Crit Res"],
-    "stigmataFourSet": ["Bulwark", "Mirage", "Banshee", "Guardian", "Armor Shred"],
+    "stigmataFourSet": ["Guardian", "Armor Shred"],
     "stigmataTwoSet": ["Evolution", "Sanctity"],
     "collections": ["Undying Symbol", "Priest's Knot"],
     "artifacts": ["Turbid Orb", "Abyssal Boots", "Genesis"],
@@ -150,7 +170,6 @@
   {
     "id": "shadow",
     "slug": "shadow",
-    "image": "data/assets/heroes/shadow.webp",
     "name": "Shadow",
     "faction": "universe",
     "types": ["DPS", "DOT"],
@@ -172,12 +191,12 @@
     ],
     "generalTalentsPvp": ["1332"],
     "gems": ["Kallaite", "Alexandrite", "Malachite", "Amethyst", "Bloodstone"],
-    "gemTalents": ["313"]
+    "gemTalents": ["313"],
+    "image": "data/assets/heroes/shadow.webp"
   },
   {
     "id": "sovereign",
     "slug": "sovereign",
-    "image": "data/assets/heroes/sovereign.webp",
     "name": "Sovereign",
     "faction": "universe",
     "types": ["Buffer", "True DMG"],
@@ -196,7 +215,8 @@
     "notes": [
       "Sovereign deals True Damage, which does not require Armor PEN or Crit.",
       "The absence of Armor PEN and Crit recommendations is intentional."
-    ]
+    ],
+    "image": "data/assets/heroes/sovereign.webp"
   },
   {
     "id": "time",

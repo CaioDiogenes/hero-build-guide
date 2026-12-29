@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1",
+    "ally": [
+      { "artifact": "Tyrant's Hammer", "hero": "rex" },
+      { "artifact": "Turbid Orb", "hero": "kinley" },
+      { "artifact": "Templar Glory", "hero": "ayana" },
+      { "artifact": "Frozen Mirror", "hero": "houston" },
+      { "artifact": "Devouring Wand", "hero": "nydia" },
+      { "artifact": "Hunter's Scythe", "hero": "toko" }
+    ],
+    "enemy": [null, { "hero": "einstein" }, null, null, null, null]
+  },
+  {
+    "id": "2",
+    "ally": [
+      { "artifact": "Hunter's Scythe", "hero": "toko" },
+      { "artifact": "Turbid Orb", "hero": "focalor" },
+      { "artifact": "Templar Glory", "hero": "guton" },
+      { "artifact": "Frozen Mirror", "hero": "houston" },
+      { "artifact": "Devouring Wand", "hero": "nydia" },
+      { "artifact": "Tyrant's Hammer", "hero": "rex" }
+    ],
+    "enemy": [null, { "hero": "einstein" }, null, null, null, null]
+  }
+]

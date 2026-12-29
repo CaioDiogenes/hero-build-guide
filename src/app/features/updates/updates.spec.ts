@@ -9,13 +9,13 @@ import { createTestHero } from '../../testing/test-hero';
 import { Updates } from './updates';
 
 describe('Updates', () => {
-  const setup = () => {
+  const setup = (heroes = [createTestHero({ slug: 'evta', name: 'Evta' })]) => {
     TestBed.configureTestingModule({
       providers: [
         provideTestServices(),
         {
           provide: HeroService,
-          useValue: { getHeroes: () => of([createTestHero({ slug: 'evta', name: 'Evta' })]) },
+          useValue: { getHeroes: () => of(heroes) },
         },
       ],
     });
@@ -40,6 +40,19 @@ describe('Updates', () => {
     expect(element.querySelectorAll('article').length).toBe(updates.length);
     expect(element.querySelector('.updates__heroes a')?.getAttribute('href')).toBe('/heroes/evta');
     expect(element.querySelectorAll('.updates__heroes a').length).toBe(1);
+  });
+
+  it('adds newly created heroes without an edit to the file', async () => {
+    const { fixture, request } = setup([
+      createTestHero({ slug: 'nova', name: 'Nova', addedAt: '2099-01-02' }),
+      createTestHero({ slug: 'ghost', name: 'Ghost', addedAt: '2099-01-03', hidden: true }),
+    ]);
+    request.flush(updates);
+    await fixture.whenStable();
+    const newest = (fixture.nativeElement as HTMLElement).querySelector('article')!;
+
+    expect(newest.textContent).toContain('January 2, 2099');
+    expect(newest.textContent).toContain('Nova');
   });
 
   it('says when the updates cannot be loaded', async () => {

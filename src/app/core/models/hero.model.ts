@@ -42,4 +42,7 @@ export interface Hero {
   gemTalents: string[];
 
   notes?: string[];
+
+  addedAt?: string;
+  hidden?: boolean;
 }

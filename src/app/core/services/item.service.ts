@@ -1,17 +1,17 @@
 import { Injectable, Signal, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { Firestore, collection, collectionData } from '@angular/fire/firestore';
-import { Observable, catchError, of } from 'rxjs';
+import { catchError, map, of } from 'rxjs';
 
 import { ItemType, SavedItem } from '../models/item.model';
 import { toSlug } from '../utils/slug.util';
 import { AuditedWriteService } from './audited-write.service';
+import { ContentService } from './content.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ItemService {
-  private readonly firestore = inject(Firestore);
+  private readonly content = inject(ContentService);
   private readonly audited = inject(AuditedWriteService);
 
   readonly saved: Record<ItemType, Signal<SavedItem[]>> = {
@@ -32,10 +32,13 @@ export class ItemService {
   }
 
   private load(type: ItemType): Signal<SavedItem[]> {
-    const items$ = collectionData(collection(this.firestore, type)) as Observable<SavedItem[]>;
+    const items$ = this.content
+      .watch<SavedItem>(type, (snapshot) => snapshot.items[type])
+      .pipe(
+        map(({ docs }) => docs),
+        catchError(() => of([] as SavedItem[])),
+      );
 
-    return toSignal(items$.pipe(catchError(() => of([] as SavedItem[]))), {
-      initialValue: [] as SavedItem[],
-    });
+    return toSignal(items$, { initialValue: [] as SavedItem[] });
   }
 }

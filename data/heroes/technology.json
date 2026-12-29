@@ -2,7 +2,6 @@
   {
     "id": "alfa",
     "slug": "alfa",
-    "image": "data/assets/heroes/alfa.webp",
     "name": "Alfa",
     "title": "Machina",
     "faction": "technology",
@@ -18,12 +17,12 @@
     "artifacts": ["Bell of Chaos", "Genesis", "Time Cycle", "Eternal Oath"],
     "generalTalentsPvp": ["3413"],
     "gems": ["Topaz", "Kallaite", "Alexandrite"],
-    "gemTalents": ["121"]
+    "gemTalents": ["121"],
+    "image": "data/assets/heroes/alfa.webp"
   },
   {
     "id": "bonnie",
     "slug": "bonnie",
-    "image": "data/assets/heroes/bonnie.webp",
     "name": "Bonnie",
     "title": "Crimson Queen",
     "faction": "technology",
@@ -46,7 +45,8 @@
     ],
     "generalTalentsPvp": ["1332"],
     "gems": ["Amethyst", "Kallaite", "Cat's Eye", "Alexandrite"],
-    "gemTalents": ["121"]
+    "gemTalents": ["121"],
+    "image": "data/assets/heroes/bonnie.webp"
   },
   {
     "id": "camp",
@@ -154,6 +154,26 @@
     "gemTalents": ["132"]
   },
   {
+    "id": "evta",
+    "slug": "evta",
+    "name": "Evta",
+    "title": "Neon Barrier",
+    "portrait": "data:image/webp;base64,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",
+    "faction": "technology",
+    "types": ["Tank", "Buffer"],
+    "tier": "S+",
+    "minimumExclusiveEquipment": 0,
+    "placement": "Slot 1",
+    "statFocus": [],
+    "stigmataFourSet": ["Guardian", "Armor Shred"],
+    "stigmataTwoSet": ["Evolution", "Sanctity"],
+    "collections": ["Priest's Knot"],
+    "artifacts": [],
+    "generalTalentsPvp": ["3455"],
+    "gems": ["Kallaite", "Cat's Eye", "Alexandrite"],
+    "gemTalents": []
+  },
+  {
     "id": "hawkins",
     "slug": "hawkins",
     "name": "Hawkins",
@@ -214,7 +234,6 @@
   {
     "id": "ivy-belle",
     "slug": "ivy-belle",
-    "image": "data/assets/heroes/ivy-bell.webp",
     "name": "Ivy Belle",
     "title": "Radiant Neon",
     "faction": "technology",
@@ -239,7 +258,8 @@
     ],
     "generalTalentsPvp": ["1333"],
     "gems": ["Topaz", "Kallaite", "Alexandrite", "Malachite", "Amethyst"],
-    "gemTalents": ["333"]
+    "gemTalents": ["333"],
+    "image": "data/assets/heroes/ivy-bell.webp"
   },
   {
     "id": "kinley",
@@ -402,7 +422,6 @@
   {
     "id": "rockefeller",
     "slug": "rockefeller",
-    "image": "data/assets/heroes/rockefeller.webp",
     "name": "Rockefeller",
     "title": "Blaze Centaur",
     "faction": "technology",
@@ -417,6 +436,7 @@
     "artifacts": ["Glorious Crown", "Radiance Tribute", "Light of Faith"],
     "generalTalentsPvp": ["3413"],
     "gems": ["Topaz", "Kallaite", "Alexandrite"],
-    "gemTalents": ["121"]
+    "gemTalents": ["121"],
+    "image": "data/assets/heroes/rockefeller.webp"
   }
 ]

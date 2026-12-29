@@ -13,6 +13,8 @@ import { LINEUP_TEAM_IDS, createEmptyLineup } from '../core/models/lineup.model'
 const fakeAuthService: Partial<AuthService> = {
   currentUser$: of(null),
   isEditor$: of(false),
+  signedIn$: of(false),
+  prepare: () => undefined,
   signInWithGoogle: async () => undefined,
   signOut: async () => undefined,
 };
@@ -24,9 +26,13 @@ const fakeHeroService: Partial<HeroService> = {
   getDistinctValues: () => of([]),
   addHero: async () => true,
   updateHero: async () => true,
+  setHidden: async () => true,
+  restoreHero: async () => true,
+  getHistory: async () => [],
 };
 
 const fakeLineupService: Partial<LineupService> = {
+  live$: of(true),
   lineups$: of(LINEUP_TEAM_IDS.map((id) => createEmptyLineup(id))),
   saveLineup: async () => undefined,
 };

@@ -1,0 +1,50 @@
+<app-modal heading="History" (closed)="closed.emit()">
+  <div class="hero-history">
+    @if (errorMessage(); as message) {
+      <p class="hero-history__error" role="alert">{{ message }}</p>
+    }
+
+    @if (entries(); as list) {
+      <ul>
+        @for (entry of list; track entry.change.id) {
+          <li>
+            <p class="hero-history__when">{{ entry.when }}</p>
+            <p>{{ entry.change.editor ?? 'Unknown editor' }}</p>
+            <p class="hero-history__summary">{{ entry.summary }}</p>
+
+            @if (entry.change.previous) {
+              @if (confirming() === entry.change.id) {
+                <p>Restore the version from before this change? Later changes are replaced too.</p>
+                <div class="hero-history__actions">
+                  <button type="button" class="button button--ghost" (click)="confirming.set('')">
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    class="button button--primary"
+                    [disabled]="saving()"
+                    (click)="restore(entry.change)"
+                  >
+                    Restore
+                  </button>
+                </div>
+              } @else {
+                <button
+                  type="button"
+                  class="button button--ghost"
+                  (click)="confirming.set(entry.change.id)"
+                >
+                  Undo this change
+                </button>
+              }
+            }
+          </li>
+        } @empty {
+          <li>No changes recorded for this hero.</li>
+        }
+      </ul>
+    } @else if (!errorMessage()) {
+      <p>Loading history…</p>
+    }
+  </div>
+</app-modal>

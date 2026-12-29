@@ -21,6 +21,10 @@
     </header>
 
     <div class="hero-card__badges">
+      @if (hero().hidden) {
+        <app-chip>Hidden</app-chip>
+      }
+
       <app-faction-badge [faction]="hero().faction" />
 
       @for (type of hero().types; track type) {

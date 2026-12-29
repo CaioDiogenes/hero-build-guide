@@ -4,6 +4,7 @@ import { Title } from '@angular/platform-browser';
 import { RouterLink, ActivatedRoute } from '@angular/router';
 import { map, switchMap, catchError, of, tap } from 'rxjs';
 import { DirectoryStateService } from '../../../core/services/directory-state.service';
+import { Hero } from '../../../core/models/hero.model';
 import { HeroImageService } from '../../../core/services/hero-image.service';
 import { HeroService } from '../../../core/services/hero.service';
 import { ItemType } from '../../../core/models/item.model';
@@ -11,12 +12,14 @@ import { ItemImageService } from '../../../core/services/item-image.service';
 import { injectIsEditor } from '../../../core/utils/is-editor';
 import { BuildSection } from '../../../shared/components/build-section/build-section';
 import { Chip } from '../../../shared/components/chip/chip';
+import { Modal } from '../../../shared/components/modal/modal';
 import { FactionBadge } from '../../../shared/components/faction-badge/faction-badge';
 import { Panel } from '../../../shared/components/panel/panel';
 import { Portrait } from '../../../shared/components/portrait/portrait';
 import { StatusMessage } from '../../../shared/components/status-message/status-message';
 import { TierBadge } from '../../../shared/components/tier-badge/tier-badge';
 import { HeroEdit } from '../hero-edit/hero-edit';
+import { HeroHistory } from '../hero-history/hero-history';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -27,6 +30,8 @@ import { HeroEdit } from '../hero-edit/hero-edit';
     Chip,
     FactionBadge,
     HeroEdit,
+    HeroHistory,
+    Modal,
     Panel,
     Portrait,
     StatusMessage,
@@ -43,6 +48,9 @@ export class HeroDetail {
   readonly isEditor = injectIsEditor();
   readonly directoryParams = inject(DirectoryStateService).queryParams;
   readonly showEditModal = signal(false);
+  readonly showHistory = signal(false);
+  readonly confirmingVisibility = signal(false);
+  readonly visibilityError = signal<string | undefined>(undefined);
   private readonly heroImages = inject(HeroImageService);
 
   private readonly itemImages = inject(ItemImageService);
@@ -74,6 +82,21 @@ export class HeroDetail {
 
     return hero && this.heroImages.getImageUrl(hero);
   });
+
+  async toggleHidden(hero: Hero, dialog: Modal): Promise<void> {
+    this.visibilityError.set(undefined);
+
+    try {
+      if (await this.heroService.setHidden(hero, !hero.hidden)) {
+        await dialog.dismiss();
+      } else {
+        this.visibilityError.set('This hero was just changed. Close this popup and try again.');
+      }
+    } catch (error) {
+      console.error('Changing visibility failed:', error);
+      this.visibilityError.set('Failed to save. Please try again.');
+    }
+  }
 
   private iconResolver(type: ItemType) {
     return (name: string) => this.itemImages.getImageUrl(type, name);

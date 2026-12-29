@@ -2,7 +2,6 @@
   {
     "id": "anubis",
     "slug": "anubis",
-    "image": "data/assets/heroes/anubis.webp",
     "name": "Anubis",
     "title": "God of Egypt",
     "faction": "god",
@@ -24,12 +23,12 @@
     ],
     "generalTalentsPvp": ["3415"],
     "gems": ["Topaz", "Kallaite", "Alexandrite"],
-    "gemTalents": ["121"]
+    "gemTalents": ["121"],
+    "image": "data/assets/heroes/anubis.webp"
   },
   {
     "id": "astraea",
     "slug": "astraea",
-    "image": "data/assets/heroes/astraea.webp",
     "name": "Astraea",
     "title": "Mother of Stars",
     "faction": "god",
@@ -64,7 +63,6 @@
   {
     "id": "asura",
     "slug": "asura",
-    "image": "data/assets/heroes/ashura.webp",
     "name": "Asura",
     "title": "Anti-god",
     "faction": "god",
@@ -80,12 +78,12 @@
     "artifacts": ["Pit Spear", "Tyrant's Hammer", "Hunter's Scythe", "Miracle Dawn"],
     "generalTalentsPvp": ["1341"],
     "gems": ["White Onyx", "Kallaite", "Alexandrite", "Amethyst", "Bloodstone"],
-    "gemTalents": ["333"]
+    "gemTalents": ["333"],
+    "image": "data/assets/heroes/ashura.webp"
   },
   {
     "id": "hera",
     "slug": "hera",
-    "image": "data/assets/heroes/hera.webp",
     "name": "Hera",
     "title": "Queen of Heaven",
     "faction": "god",
@@ -109,12 +107,12 @@
     ],
     "generalTalentsPvp": ["3412"],
     "gems": ["Amethyst", "Kallaite", "Cat's Eye", "Alexandrite"],
-    "gemTalents": ["131"]
+    "gemTalents": ["131"],
+    "image": "data/assets/heroes/hera.webp"
   },
   {
     "id": "life",
     "slug": "life",
-    "image": "data/assets/heroes/life.webp",
     "name": "Life",
     "title": "Goddess of Life",
     "faction": "god",
@@ -146,12 +144,12 @@
     ],
     "generalTalentsPvp": ["3452"],
     "gems": ["Amethyst", "Kallaite", "Cat's Eye", "Alexandrite"],
-    "gemTalents": ["332"]
+    "gemTalents": ["332"],
+    "image": "data/assets/heroes/life.webp"
   },
   {
     "id": "lucadia",
     "slug": "lucadia",
-    "image": "data/assets/heroes/lucadia.webp",
     "name": "Lucadia",
     "title": "Goddess of War",
     "faction": "god",
@@ -173,12 +171,12 @@
     ],
     "generalTalentsPvp": ["3422"],
     "gems": ["Amethyst", "Kallaite", "Cat's Eye", "Alexandrite"],
-    "gemTalents": ["122"]
+    "gemTalents": ["122"],
+    "image": "data/assets/heroes/lucadia.webp"
   },
   {
     "id": "orochi",
     "slug": "orochi",
-    "image": "data/assets/heroes/orochi.webp",
     "name": "Orochi",
     "faction": "god",
     "types": ["DPS", "DOT"],
@@ -201,12 +199,12 @@
     ],
     "generalTalentsPvp": ["1322"],
     "gems": ["Kallaite", "Alexandrite", "Malachite", "Amethyst", "Bloodstone", "Emerald"],
-    "gemTalents": ["333"]
+    "gemTalents": ["333"],
+    "image": "data/assets/heroes/orochi.webp"
   },
   {
     "id": "poseidon",
     "slug": "poseidon",
-    "image": "data/assets/heroes/poseidon.webp",
     "name": "Poseidon",
     "title": "Goddess of Ocean",
     "faction": "god",
@@ -222,12 +220,12 @@
     "artifacts": ["Baleful Axe", "Hunter's Scythe", "Miracle Dawn", "Meteorite Dust"],
     "generalTalentsPvp": ["1122"],
     "gems": ["Kallaite", "Alexandrite", "Malachite", "Amethyst", "Bloodstone"],
-    "gemTalents": ["311"]
+    "gemTalents": ["311"],
+    "image": "data/assets/heroes/poseidon.webp"
   },
   {
     "id": "sun-wukong",
     "slug": "sun-wukong",
-    "image": "data/assets/heroes/sun-wukong.webp",
     "name": "Sun Wukong",
     "title": "Great Sage",
     "faction": "god",
@@ -243,12 +241,12 @@
     "artifacts": ["Pit Spear", "Tyrant's Hammer", "Hunter's Scythe"],
     "generalTalentsPvp": ["1332"],
     "gems": ["White Onyx", "Kallaite", "Alexandrite", "Amethyst", "Bloodstone"],
-    "gemTalents": ["333"]
+    "gemTalents": ["333"],
+    "image": "data/assets/heroes/sun-wukong.webp"
   },
   {
     "id": "vesperia",
     "slug": "vesperia",
-    "image": "data/assets/heroes/vesperia.webp",
     "name": "Vesperia",
     "title": "Goddess of Joy",
     "faction": "god",
@@ -264,12 +262,12 @@
     "artifacts": ["Baleful Axe", "Pit Spear", "Tyrant's Hammer", "Hunter's Scythe"],
     "generalTalentsPvp": ["2322"],
     "gems": ["White Onyx", "Kallaite", "Alexandrite", "Bloodstone"],
-    "gemTalents": ["131"]
+    "gemTalents": ["131"],
+    "image": "data/assets/heroes/vesperia.webp"
   },
   {
     "id": "yi",
     "slug": "yi",
-    "image": "data/assets/heroes/yi.webp",
     "name": "Yi",
     "title": "Dimension Emperor",
     "faction": "god",
@@ -285,12 +283,12 @@
     "artifacts": ["Immortal Shield", "Armor of Destruction", "Glorious Crown", "Light of Faith"],
     "generalTalentsPvp": ["3415"],
     "gems": ["Amethyst", "Kallaite", "Cat's Eye", "Alexandrite", "Labradorite"],
-    "gemTalents": ["111"]
+    "gemTalents": ["111"],
+    "image": "data/assets/heroes/yi.webp"
   },
   {
     "id": "zeus",
     "slug": "zeus",
-    "image": "data/assets/heroes/zeus.webp",
     "name": "Zeus",
     "title": "God of Sky",
     "faction": "god",
@@ -306,6 +304,7 @@
     "artifacts": ["Turbid Orb", "Genesis", "Bell of Chaos", "Time Cycle", "Eternal Oath"],
     "generalTalentsPvp": ["3333"],
     "gems": ["Topaz", "Kallaite", "Alexandrite"],
-    "gemTalents": ["123"]
+    "gemTalents": ["123"],
+    "image": "data/assets/heroes/zeus.webp"
   }
 ]

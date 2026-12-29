@@ -6,7 +6,7 @@
       <p>Enemy formations and the lineups to counter them, for each team.</p>
     </div>
 
-    @if (isEditor()) {
+    @if (canEdit()) {
       <div class="match-draft__actions">
         @if (editing()) {
           <button type="button" class="button button--ghost" (click)="cancelEditing()">
@@ -47,7 +47,7 @@
   @if (isEmpty() && !editing()) {
     <p class="match-draft__empty-note">
       No draft for team {{ activeTeam() }} yet.
-      @if (isEditor()) {
+      @if (canEdit()) {
         Use <strong>Edit team {{ activeTeam() }}</strong> to build one.
       }
     </p>

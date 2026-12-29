@@ -1,6 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { Firestore, collection, collectionData } from '@angular/fire/firestore';
-import { Observable, map, shareReplay } from 'rxjs';
+import { distinctUntilChanged, map, shareReplay } from 'rxjs';
 
 import {
   DraftSlot,
@@ -10,6 +9,7 @@ import {
   createEmptyLineup,
 } from '../models/lineup.model';
 import { AuditedWriteService } from './audited-write.service';
+import { ContentService } from './content.service';
 
 @Injectable({
   providedIn: 'root',
@@ -17,16 +17,21 @@ import { AuditedWriteService } from './audited-write.service';
 export class LineupService {
   private readonly audited = inject(AuditedWriteService);
 
-  readonly lineups$: Observable<Lineup[]> = collectionData(
-    collection(inject(Firestore), 'lineups'),
-    { idField: 'id' },
-  ).pipe(
-    map((docs) => {
-      const byId = new Map((docs as Lineup[]).map((lineup) => [lineup.id, lineup]));
+  private readonly content$ = inject(ContentService)
+    .watch<Lineup>('lineups', (snapshot) => snapshot.lineups, 'id')
+    .pipe(shareReplay({ bufferSize: 1, refCount: true }));
+
+  readonly lineups$ = this.content$.pipe(
+    map(({ docs }) => {
+      const byId = new Map(docs.map((lineup) => [lineup.id, lineup]));
 
       return LINEUP_TEAM_IDS.map((id) => normalize(byId.get(id) ?? createEmptyLineup(id)));
     }),
-    shareReplay({ bufferSize: 1, refCount: true }),
+  );
+
+  readonly live$ = this.content$.pipe(
+    map(({ live }) => live),
+    distinctUntilChanged(),
   );
 
   async saveLineup(lineup: Lineup): Promise<void> {

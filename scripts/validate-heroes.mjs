@@ -160,7 +160,7 @@ for (const faction of factions) {
       );
     }
 
-    if (hero.slug) {
+    if (hero.slug && !hero.portrait) {
       const portraitPath = resolve(`public/data/assets/heroes/${hero.slug}.webp`);
 
       try {
@@ -259,6 +259,25 @@ for (const collection of [...allCollectionNames].sort()) {
     addWarning(
       `"${collection}": missing collection icon at public/data/assets/collections/${toSlug(collection)}.webp.`,
     );
+  }
+}
+
+const savedItems = JSON.parse(await readFile(resolve('data/items.json'), 'utf8'));
+const uploaded = new Set(
+  Object.entries(savedItems).flatMap(([type, items]) => items.map(({ id }) => `${type}/${id}`)),
+);
+
+for (let index = warnings.length - 1; index >= 0; index -= 1) {
+  const [, name, kind] = warnings[index].match(/^"(.+)": (?:missing )?(\w+)/) ?? [];
+  const type = {
+    gem: 'gems',
+    artifact: 'artifacts',
+    stigma: 'stigmata',
+    collection: 'collections',
+  };
+
+  if (name && uploaded.has(`${type[kind]}/${toSlug(name)}`)) {
+    warnings.splice(index, 1);
   }
 }
 

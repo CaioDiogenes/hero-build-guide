@@ -1,13 +1,17 @@
 import { Injectable, inject } from '@angular/core';
-import { Firestore, collection, collectionData } from '@angular/fire/firestore';
-import { Observable, map, shareReplay } from 'rxjs';
+import { Observable, combineLatest, map, shareReplay } from 'rxjs';
 
+import { AuditedWrite } from '../models/firebase-client.model';
+import { HeroChange } from '../models/hero-change.model';
 import { HeroFaction } from '../models/faction.model';
 import { HeroNavigation } from '../models/hero-navigation.model';
 import { Hero } from '../models/hero.model';
-import { isSameData, withoutPlaceholders } from '../utils/hero.util';
+import { isSameData, restoredHero, today, withoutPlaceholders } from '../utils/hero.util';
 import { compareNames } from '../utils/text-search.util';
-import { AuditedWrite, AuditedWriteService } from './audited-write.service';
+import { AuditedWriteService } from './audited-write.service';
+import { AuthService } from './auth.service';
+import { ContentService } from './content.service';
+import { FirebaseService } from './firebase.service';
 
 @Injectable({
   providedIn: 'root',
@@ -15,8 +19,14 @@ import { AuditedWrite, AuditedWriteService } from './audited-write.service';
 export class HeroService {
   private readonly audited = inject(AuditedWriteService);
 
-  private readonly heroes$ = collectionData(collection(inject(Firestore), 'heroes')).pipe(
-    map((heroes) => (heroes as Hero[]).map(withoutPlaceholders).sort(compareNames)),
+  private readonly firebase = inject(FirebaseService);
+
+  private readonly stored$ = inject(ContentService)
+    .watch<Hero>('heroes', (snapshot) => snapshot.heroes)
+    .pipe(map(({ docs }) => docs.map(withoutPlaceholders).sort(compareNames)));
+
+  private readonly heroes$ = combineLatest([this.stored$, inject(AuthService).isEditor$]).pipe(
+    map(([heroes, isEditor]) => (isEditor ? heroes : heroes.filter((hero) => !hero.hidden))),
     shareReplay({ bufferSize: 1, refCount: true }),
   );
 
@@ -53,7 +63,7 @@ export class HeroService {
   }
 
   addHero(hero: Hero): Promise<boolean> {
-    return this.write(hero, (exists) => !exists);
+    return this.write({ ...hero, addedAt: today() }, (exists) => !exists);
   }
 
   updateHero(hero: Hero, opened: Hero): Promise<boolean> {
@@ -61,6 +71,20 @@ export class HeroService {
       hero,
       (exists, live) => exists && isSameData(withoutPlaceholders(live as Hero), opened),
     );
+  }
+
+  setHidden(hero: Hero, hidden: boolean): Promise<boolean> {
+    return this.updateHero({ ...hero, hidden: hidden || undefined }, hero);
+  }
+
+  restoreHero(current: Hero, previous: Record<string, unknown>): Promise<boolean> {
+    return this.updateHero(restoredHero(current, previous), current);
+  }
+
+  async getHistory(slug: string): Promise<HeroChange[]> {
+    const client = await this.firebase.load();
+
+    return client.heroHistory(slug);
   }
 
   private write(hero: Hero, allowed: AuditedWrite['allowed']): Promise<boolean> {

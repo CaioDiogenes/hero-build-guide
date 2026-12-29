@@ -60,7 +60,14 @@ export class MatchDraft {
     ],
   };
 
-  readonly isEditor = injectIsEditor();
+  private readonly isEditor = injectIsEditor();
+  private readonly isLive = toSignal(
+    inject(LineupService).live$.pipe(catchError(() => of(false))),
+    {
+      initialValue: false,
+    },
+  );
+  readonly canEdit = computed(() => this.isEditor() && this.isLive());
   readonly heroes = toSignal(inject(DraftHeroService).draftHeroes$, {
     initialValue: [] as DraftHero[],
   });

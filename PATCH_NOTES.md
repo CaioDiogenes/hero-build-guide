@@ -17,11 +17,21 @@ Waiting on the owner:
 
 To decide:
 
-- [ ] Database limit: the free Firestore plan allows 50,000 reads a day and the hero list uses 90, so
-      about 550 visits a day. Idea: visitors load heroes from a static file, only editors read live.
 - [ ] Optional: let editors rename and delete items.
-- [ ] Left from the review (`IMPROVEMENT_PLAN.md`): visitors reading a cached copy instead of
-      Firestore, and the Angular 22 / Firebase 13 upgrade.
+
+## 2026-12-28: data safety, speed and editor tools
+
+Visible
+
+- Visitors read a cached copy of the data and no longer download Firebase: first load 810 to 346 kB.
+- Editors: hide a hero, see its history and undo a change.
+- Newly added heroes appear on the Updates page by themselves.
+
+Behind the scenes
+
+- Full backup (heroes, items, match drafts) without a key, daily on GitHub; `npm run restore`.
+- GitHub runs format, tests, build and data checks on every push.
+- Angular 22, Firebase 13, `@angular/fire` removed, no known vulnerabilities in app packages.
 
 ## 2026-12-28: Updates page
 

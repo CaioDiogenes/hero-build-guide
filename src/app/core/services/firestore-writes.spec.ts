@@ -1,10 +1,10 @@
 import { TestBed } from '@angular/core/testing';
-import { Auth } from '@angular/fire/auth';
-import { Firestore } from '@angular/fire/firestore';
+import { provideHttpClient } from '@angular/common/http';
 import { firstValueFrom, of } from 'rxjs';
 
 import { Lineup } from '../models/lineup.model';
 import { createTestHero } from '../../testing/test-hero';
+import { AuthService } from './auth.service';
 import { HeroService } from './hero.service';
 import { ItemService } from './item.service';
 import { LineupService } from './lineup.service';
@@ -15,14 +15,33 @@ const database = vi.hoisted(() => ({
   writes: [] as [string, object][],
 }));
 
-vi.mock('@angular/fire/firestore', () => ({
-  Firestore: class {},
+vi.mock('firebase/app', () => ({ initializeApp: () => ({}) }));
+
+vi.mock('firebase/auth', () => ({
+  getAuth: () => ({ currentUser: { uid: 'uid', email: 'editor@example.com' } }),
+  onAuthStateChanged: () => () => undefined,
+  GoogleAuthProvider: class {},
+}));
+
+vi.mock('firebase/firestore', () => ({
+  initializeFirestore: () => ({}),
+  persistentLocalCache: () => ({}),
+  persistentMultipleTabManager: () => ({}),
   collection: (_: unknown, name: string) => name,
-  collectionData: (name: string) => of(database.documents[name] ?? []),
+  onSnapshot: (name: string, next: (snapshot: object) => void) => {
+    next({
+      docs: (database.documents[name] ?? []).map((data) => ({
+        id: (data as { id: string }).id,
+        data: () => data,
+      })),
+    });
+
+    return () => undefined;
+  },
   doc: (parent: unknown, ...path: string[]) =>
     typeof parent === 'string' ? `${parent}/new` : path.join('/'),
   serverTimestamp: () => 'now',
-  runTransaction: (_: unknown, run: (transaction: object) => unknown) =>
+  runTransaction: async (_: unknown, run: (transaction: object) => unknown) =>
     run({
       get: async () => ({ exists: () => !!database.live, data: () => database.live }),
       set: (path: string, value: object) => database.writes.push([path, value]),
@@ -30,6 +49,7 @@ vi.mock('@angular/fire/firestore', () => ({
 }));
 
 describe('Firestore writes', () => {
+  const stamp = ['meta/content', { updatedAt: 'now' }];
   const audit = {
     editorUid: 'uid',
     editorEmail: 'editor@example.com',
@@ -42,22 +62,22 @@ describe('Firestore writes', () => {
     database.writes = [];
     TestBed.configureTestingModule({
       providers: [
-        { provide: Firestore, useValue: {} },
-        {
-          provide: Auth,
-          useValue: { currentUser: { uid: 'uid', email: 'editor@example.com' } },
-        },
+        provideHttpClient(),
+        { provide: AuthService, useValue: { signedIn$: of(true), isEditor$: of(true) } },
       ],
     });
   });
 
   it('adds a hero with an audit entry and without undefined fields', async () => {
-    const hero = createTestHero();
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 28) });
+    const hero = createTestHero({ addedAt: '2026-12-28' });
 
     expect(await TestBed.inject(HeroService).addHero({ ...hero, title: undefined })).toBe(true);
+    vi.useRealTimers();
     expect(database.writes).toStrictEqual([
       ['heroes/anna', hero],
       ['heroEdits/new', { ...audit, heroSlug: 'anna', previousValue: null, newValue: hero }],
+      stamp,
     ]);
   });
 
@@ -92,6 +112,19 @@ describe('Firestore writes', () => {
     expect(database.writes).toEqual([]);
   });
 
+  it('hides a hero and can restore an earlier version of it', async () => {
+    const current = createTestHero({ addedAt: '2026-11-30' });
+    database.live = current;
+    const heroes = TestBed.inject(HeroService);
+
+    await heroes.setHidden(current, true);
+    expect(database.writes[0][1]).toMatchObject({ hidden: true });
+
+    database.writes = [];
+    await heroes.restoreHero(current, { ...current, name: 'Before', image: 'unused' });
+    expect(database.writes[0][1]).toStrictEqual({ ...current, name: 'Before' });
+  });
+
   it('saves an item under its slug with an audit entry', async () => {
     const item = { name: "Cat's Eye", image: 'data:,new' };
     database.live = { name: "Cat's Eye", image: 'data:,old' };
@@ -103,6 +136,7 @@ describe('Firestore writes', () => {
         'itemEdits/new',
         { ...audit, itemPath: 'gems/cats-eye', previousValue: database.live, newValue: item },
       ],
+      stamp,
     ]);
   });
 
@@ -115,6 +149,7 @@ describe('Firestore writes', () => {
     expect(database.writes).toStrictEqual([
       ['lineups/2', newValue],
       ['lineupEdits/new', { ...audit, lineupId: '2', previousValue: null, newValue }],
+      stamp,
     ]);
   });
 

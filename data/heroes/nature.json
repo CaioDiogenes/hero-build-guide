@@ -2,7 +2,6 @@
   {
     "id": "aphra",
     "slug": "aphra",
-    "image": "data/assets/heroes/aphra.webp",
     "name": "Aphra",
     "title": "Battlefield Angel",
     "faction": "nature",
@@ -11,7 +10,7 @@
     "minimumExclusiveEquipment": 20,
     "placement": "Front",
     "statFocus": ["HP", "Damage Immune"],
-    "stigmataFourSet": ["Redemption"],
+    "stigmataFourSet": ["Redemption", "Guardian"],
     "stigmataTwoSet": ["Evolution", "Zealot"],
     "collections": [],
     "artifacts": ["Radiance Tribute", "Luminous Beacon", "Braveheart", "Fictional Reality"],
@@ -22,7 +21,6 @@
   {
     "id": "ayana",
     "slug": "ayana",
-    "image": "data/assets/heroes/ayana.webp",
     "name": "Ayana",
     "title": "Flowerkeeper Spirit",
     "faction": "nature",
@@ -39,12 +37,12 @@
     "generalTalentsPvp": ["3455"],
     "gems": ["Amethyst", "Kallaite", "Cat's Eye", "Alexandrite"],
     "gemTalents": ["332"],
-    "notes": ["Ayana is ranked A for PVP and S+ for PVE."]
+    "notes": ["Ayana is ranked A for PVP and S+ for PVE."],
+    "image": "data/assets/heroes/ayana.webp"
   },
   {
     "id": "daluna",
     "slug": "daluna",
-    "image": "data/assets/heroes/daluna.webp",
     "name": "Daluna",
     "title": "Moon Princess",
     "faction": "nature",
@@ -64,12 +62,12 @@
     "notes": [
       "Daluna deals True Damage, which does not crit and does not require Armor PEN.",
       "Crit, Crit DMG, Skill DMG and Armor PEN may convert to ATK, but a direct ATK build is recommended."
-    ]
+    ],
+    "image": "data/assets/heroes/daluna.webp"
   },
   {
     "id": "elodie",
     "slug": "elodie",
-    "image": "data/assets/heroes/elodie.webp",
     "name": "Elodie",
     "title": "Winter Lord",
     "faction": "nature",
@@ -96,12 +94,12 @@
     ],
     "generalTalentsPvp": ["3433"],
     "gems": ["Topaz", "Kallaite", "Alexandrite", "White Onyx"],
-    "gemTalents": ["121"]
+    "gemTalents": ["121"],
+    "image": "data/assets/heroes/elodie.webp"
   },
   {
     "id": "feng",
     "slug": "feng",
-    "image": "data/assets/heroes/feng.webp",
     "name": "Feng",
     "title": "Panda Chef",
     "faction": "nature",
@@ -116,12 +114,12 @@
     "artifacts": ["Angel Wings"],
     "generalTalentsPvp": ["3412"],
     "gems": ["Amethyst", "Kallaite", "Cat's Eye", "Alexandrite"],
-    "gemTalents": ["121"]
+    "gemTalents": ["121"],
+    "image": "data/assets/heroes/feng.webp"
   },
   {
     "id": "forest-avatar",
     "slug": "forest-avatar",
-    "image": "data/assets/heroes/forest-avatar.webp",
     "name": "Forest Avatar",
     "title": "Epeius",
     "faction": "nature",
@@ -144,12 +142,12 @@
       "Bloodstone",
       "Emerald"
     ],
-    "gemTalents": ["313"]
+    "gemTalents": ["313"],
+    "image": "data/assets/heroes/forest-avatar.webp"
   },
   {
     "id": "guton",
     "slug": "guton",
-    "image": "data/assets/heroes/guton.webp",
     "name": "Guton",
     "title": "Treant Guardian",
     "faction": "nature",
@@ -165,12 +163,12 @@
     "artifacts": ["Immortal Shield", "Armor of Destruction", "Glorious Crown", "Light of Faith"],
     "generalTalentsPvp": ["3415"],
     "gems": ["Kallaite", "Cat's Eye", "Alexandrite", "Labradorite"],
-    "gemTalents": ["111"]
+    "gemTalents": ["111"],
+    "image": "data/assets/heroes/guton.webp"
   },
   {
     "id": "indira",
     "slug": "indira",
-    "image": "data/assets/heroes/indira.webp",
     "name": "Indira",
     "title": "Electric Arc",
     "faction": "nature",
@@ -192,12 +190,12 @@
     ],
     "generalTalentsPvp": ["1322"],
     "gems": ["White Onyx", "Kallaite", "Alexandrite", "Malachite", "Amethyst", "Bloodstone"],
-    "gemTalents": ["311"]
+    "gemTalents": ["311"],
+    "image": "data/assets/heroes/indira.webp"
   },
   {
     "id": "julia",
     "slug": "julia",
-    "image": "data/assets/heroes/julia.webp",
     "name": "Julia",
     "title": "Forest Dancer",
     "faction": "nature",
@@ -219,12 +217,12 @@
     ],
     "generalTalentsPvp": ["1332"],
     "gems": ["White Onyx", "Kallaite", "Alexandrite", "Amethyst", "Bloodstone"],
-    "gemTalents": ["313"]
+    "gemTalents": ["313"],
+    "image": "data/assets/heroes/julia.webp"
   },
   {
     "id": "logan",
     "slug": "logan",
-    "image": "data/assets/heroes/logan.webp",
     "name": "Logan",
     "title": "Wings of Wrath",
     "faction": "nature",
@@ -240,12 +238,12 @@
     "artifacts": ["Devil's Eye", "Angel Wings"],
     "generalTalentsPvp": ["3412"],
     "gems": ["Amethyst", "Kallaite", "Cat's Eye", "Alexandrite"],
-    "gemTalents": ["121"]
+    "gemTalents": ["121"],
+    "image": "data/assets/heroes/logan.webp"
   },
   {
     "id": "lora",
     "slug": "lora",
-    "image": "data/assets/heroes/lora.webp",
     "name": "Lora",
     "title": "Dragon Edict Priestess",
     "faction": "nature",
@@ -261,12 +259,12 @@
     "artifacts": ["Baleful Axe", "Pit Spear", "Hunter's Scythe", "Fatal Judgement"],
     "generalTalentsPvp": ["2342"],
     "gems": ["Malachite", "Amethyst", "Kallaite", "Alexandrite", "Labradorite", "Bloodstone"],
-    "gemTalents": ["311"]
+    "gemTalents": ["311"],
+    "image": "data/assets/heroes/lora.webp"
   },
   {
     "id": "loufontiel",
     "slug": "loufontiel",
-    "image": "data/assets/heroes/loufontiel.webp",
     "name": "Loufontiel",
     "title": "Immortal Spirit Deer",
     "faction": "nature",
@@ -293,12 +291,12 @@
     ],
     "generalTalentsPvp": ["3452", "3412"],
     "gems": ["Amethyst", "Kallaite", "Cat's Eye", "Alexandrite"],
-    "gemTalents": ["331"]
+    "gemTalents": ["331"],
+    "image": "data/assets/heroes/loufontiel.webp"
   },
   {
     "id": "lucy",
     "slug": "lucy",
-    "image": "data/assets/heroes/lucy.webp",
     "name": "Lucy",
     "title": "Storm Walker",
     "faction": "nature",
@@ -313,12 +311,12 @@
     "artifacts": ["Bow of Doom", "Radiance Tribute", "Frozen Mirror"],
     "generalTalentsPvp": ["3422"],
     "gems": ["Amethyst", "Kallaite", "Cat's Eye", "Alexandrite"],
-    "gemTalents": ["132"]
+    "gemTalents": ["132"],
+    "image": "data/assets/heroes/lucy.webp"
   },
   {
     "id": "marilina",
     "slug": "marilina",
-    "image": "data/assets/heroes/marilina.webp",
     "name": "Marilina",
     "title": "Marina Heartsea",
     "faction": "nature",
@@ -352,12 +350,12 @@
     ],
     "generalTalentsPvp": ["3455"],
     "gems": ["Amethyst", "Kallaite", "Cat's Eye", "Alexandrite"],
-    "gemTalents": ["332"]
+    "gemTalents": ["332"],
+    "image": "data/assets/heroes/marilina.webp"
   },
   {
     "id": "michelangelo",
     "slug": "michelangelo",
-    "image": "data/assets/heroes/michelangelo.webp",
     "name": "Michelangelo",
     "title": "Thinker",
     "faction": "nature",
@@ -388,12 +386,12 @@
     ],
     "generalTalentsPvp": ["3412"],
     "gems": ["Amethyst", "Kallaite", "Cat's Eye", "Alexandrite"],
-    "gemTalents": ["121"]
+    "gemTalents": ["121"],
+    "image": "data/assets/heroes/michelangelo.webp"
   },
   {
     "id": "noah",
     "slug": "noah",
-    "image": "data/assets/heroes/noah.webp",
     "name": "Noah",
     "title": "Dawnwarden",
     "faction": "nature",
@@ -426,12 +424,12 @@
     ],
     "generalTalentsPvp": ["3415"],
     "gems": ["Amethyst", "Kallaite", "Cat's Eye", "Alexandrite"],
-    "gemTalents": ["121"]
+    "gemTalents": ["121"],
+    "image": "data/assets/heroes/noah.webp"
   },
   {
     "id": "sally",
     "slug": "sally",
-    "image": "data/assets/heroes/sally.webp",
     "name": "Sally",
     "title": "Mother of Swarms",
     "faction": "nature",
@@ -446,12 +444,12 @@
     "artifacts": ["Miracle Dawn", "Fatal Judgement", "Meteorite Dust", "Primal Power"],
     "generalTalentsPvp": ["1332"],
     "gems": ["White Onyx", "Kallaite", "Alexandrite", "Malachite", "Amethyst", "Bloodstone"],
-    "gemTalents": ["313"]
+    "gemTalents": ["313"],
+    "image": "data/assets/heroes/sally.webp"
   },
   {
     "id": "sharmaka",
     "slug": "sharmaka",
-    "image": "data/assets/heroes/sharmaka.webp",
     "name": "Sharmaka",
     "title": "Forest Watcher",
     "faction": "nature",
@@ -473,12 +471,12 @@
     ],
     "generalTalentsPvp": ["3415"],
     "gems": ["Kallaite", "Cat's Eye", "Alexandrite"],
-    "gemTalents": ["231"]
+    "gemTalents": ["231"],
+    "image": "data/assets/heroes/sharmaka.webp"
   },
   {
     "id": "silas",
     "slug": "silas",
-    "image": "data/assets/heroes/silas.webp",
     "name": "Silas",
     "title": "Evolver",
     "faction": "nature",
@@ -493,6 +491,7 @@
     "artifacts": ["Radiance Tribute", "Braveheart"],
     "generalTalentsPvp": ["3423"],
     "gems": ["Topaz", "Kallaite", "Alexandrite"],
-    "gemTalents": ["121"]
+    "gemTalents": ["121"],
+    "image": "data/assets/heroes/silas.webp"
   }
 ]

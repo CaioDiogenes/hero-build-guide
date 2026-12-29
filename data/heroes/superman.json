@@ -2,7 +2,6 @@
   {
     "id": "ariel",
     "slug": "ariel",
-    "image": "data/assets/heroes/ariel.webp",
     "name": "Ariel",
     "title": "Celestial Songstress",
     "faction": "superman",
@@ -17,17 +16,18 @@
     "artifacts": ["Radiance Tribute", "Heart of Calamity", "Bow of Doom", "Angel Wings"],
     "generalTalentsPvp": ["3435"],
     "gems": ["Kallaite", "Cat's Eye", "Alexandrite", "Labradorite"],
-    "gemTalents": ["111"]
+    "gemTalents": ["111"],
+    "image": "data/assets/heroes/ariel.webp"
   },
   {
     "id": "einstein",
     "slug": "einstein",
-    "image": "data/assets/heroes/einstein.webp",
     "name": "Einstein",
     "title": "Universe Sage",
     "faction": "superman",
     "types": ["Support"],
     "tier": "A",
+    "minimumRelics": 0,
     "minimumExclusiveEquipment": 20,
     "placement": "Front",
     "statFocus": ["HP", "Damage Immune", "Crit Res"],
@@ -42,7 +42,6 @@
   {
     "id": "eve",
     "slug": "eve",
-    "image": "data/assets/heroes/eve.webp",
     "name": "Eve",
     "title": "Lady Ivy",
     "faction": "superman",
@@ -57,12 +56,12 @@
     "artifacts": ["Bell of Chaos", "Genesis", "Time Cycle", "Eternal Oath"],
     "generalTalentsPvp": ["1323"],
     "gems": ["Topaz", "Accuracy", "Alexandrite"],
-    "gemTalents": ["122"]
+    "gemTalents": ["122"],
+    "image": "data/assets/heroes/eve.webp"
   },
   {
     "id": "gilles",
     "slug": "gilles",
-    "image": "data/assets/heroes/gilles.webp",
     "name": "Gilles",
     "title": "Fearless Aegis",
     "faction": "superman",
@@ -84,12 +83,12 @@
     ],
     "generalTalentsPvp": ["3413", "3415"],
     "gems": ["Kallaite", "Cat's Eye", "Topaz"],
-    "gemTalents": ["121"]
+    "gemTalents": ["121"],
+    "image": "data/assets/heroes/gilles.webp"
   },
   {
     "id": "houston",
     "slug": "houston",
-    "image": "data/assets/heroes/houston.webp",
     "name": "Houston",
     "title": "Dimension Runner",
     "faction": "superman",
@@ -104,12 +103,12 @@
     "artifacts": ["Bow of Doom", "Templar Glory", "Angel Wings", "Frozen Mirror"],
     "generalTalentsPvp": ["3422"],
     "gems": ["Kallaite", "Alexandrite", "Labradorite"],
-    "gemTalents": ["333"]
+    "gemTalents": ["333"],
+    "image": "data/assets/heroes/houston.webp"
   },
   {
     "id": "jane",
     "slug": "jane",
-    "image": "data/assets/heroes/jane.webp",
     "name": "Jane",
     "title": "The Fairy of Music",
     "faction": "superman",
@@ -125,12 +124,12 @@
     "artifacts": ["Templar Glory", "Devouring Wand", "Radiance Tribute", "Luminous Beacon"],
     "generalTalentsPvp": ["3412"],
     "gems": ["Amethyst", "Kallaite", "Cat's Eye", "Alexandrite"],
-    "gemTalents": ["331"]
+    "gemTalents": ["331"],
+    "image": "data/assets/heroes/jane.webp"
   },
   {
     "id": "julianne",
     "slug": "julianne",
-    "image": "data/assets/heroes/julianne.webp",
     "name": "Julianne",
     "title": "Moonlight Paladin",
     "faction": "superman",
@@ -152,12 +151,12 @@
     ],
     "generalTalentsPvp": ["3413"],
     "gems": ["Topaz", "Kallaite", "Cat's Eye"],
-    "gemTalents": ["121"]
+    "gemTalents": ["121"],
+    "image": "data/assets/heroes/julianne.webp"
   },
   {
     "id": "karen",
     "slug": "karen",
-    "image": "data/assets/heroes/karen.webp",
     "name": "Karen",
     "title": "Frontline Striker",
     "faction": "superman",
@@ -171,12 +170,12 @@
     "artifacts": ["Templar Glory", "Frozen Mirror"],
     "generalTalentsPvp": ["1222"],
     "gems": ["Kallaite", "Alexandrite", "Labradorite"],
-    "gemTalents": ["332"]
+    "gemTalents": ["332"],
+    "image": "data/assets/heroes/karen.webp"
   },
   {
     "id": "kloris",
     "slug": "kloris",
-    "image": "data/assets/heroes/kloris.webp",
     "name": "Kloris",
     "title": "Queen of Desert",
     "faction": "superman",
@@ -203,12 +202,12 @@
     "notes": [
       "Kloris deals True Damage. This damage does not crit and does not require Armor PEN.",
       "Prioritize HP, Damage Immune and ATK."
-    ]
+    ],
+    "image": "data/assets/heroes/kloris.webp"
   },
   {
     "id": "knox",
     "slug": "knox",
-    "image": "data/assets/heroes/knox.webp",
     "name": "Knox",
     "title": "Sacred Fistmaster",
     "faction": "superman",
@@ -224,25 +223,25 @@
     "artifacts": ["Hunter's Scythe", "Miracle Dawn", "Eden Space", "Oracle's Ring"],
     "generalTalentsPvp": ["1332"],
     "gems": ["White Onyx", "Kallaite", "Alexandrite", "Amethyst", "Bloodstone"],
-    "gemTalents": ["333"]
+    "gemTalents": ["333"],
+    "image": "data/assets/heroes/knox.webp"
   },
   {
     "id": "maple",
     "slug": "maple",
-    "image": "data/assets/heroes/maple.webp",
     "name": "Maple",
     "title": "Vermilion Maplewitz",
     "faction": "superman",
     "types": ["DPS"],
     "tier": "S+",
-    "minimumRelics": 18,
+    "minimumRelics": 9,
     "minimumExclusiveEquipment": 40,
     "placement": "Back",
     "statFocus": ["Armor PEN", "Crit DMG", "Crit"],
-    "stigmataFourSet": ["Berserk", "Vital", "Apocalypse", "Striker", "Broken Blade", "Thorn"],
+    "stigmataFourSet": ["Blood Pact"],
     "stigmataTwoSet": ["Zealot", "Sin"],
     "collections": ["Chaos Axe", "Genesis Dagger"],
-    "artifacts": ["Pit Spear", "Baleful Axe", "Miracle Dawn", "Fatal Judgement"],
+    "artifacts": ["Pit Spear", "Baleful Axe", "Miracle Dawn", "Abyssal Boots"],
     "generalTalentsPvp": ["1352"],
     "gems": ["Kallaite", "Alexandrite", "Malachite", "Amethyst", "Bloodstone"],
     "gemTalents": ["333"]
@@ -250,7 +249,6 @@
   {
     "id": "mikaela",
     "slug": "mikaela",
-    "image": "data/assets/heroes/mikaela.webp",
     "name": "Mikaela",
     "title": "Jade Enchantress",
     "faction": "superman",
@@ -282,12 +280,12 @@
       "Bloodstone",
       "Emerald"
     ],
-    "gemTalents": ["313"]
+    "gemTalents": ["313"],
+    "image": "data/assets/heroes/mikaela.webp"
   },
   {
     "id": "nydia",
     "slug": "nydia",
-    "image": "data/assets/heroes/nydia.webp",
     "name": "Nydia",
     "title": "Secretive Witch",
     "faction": "superman",
@@ -311,12 +309,12 @@
     ],
     "generalTalentsPvp": ["3412"],
     "gems": ["Labradorite", "Kallaite", "Cat's Eye", "Alexandrite"],
-    "gemTalents": ["332"]
+    "gemTalents": ["332"],
+    "image": "data/assets/heroes/nydia.webp"
   },
   {
     "id": "pierre",
     "slug": "pierre",
-    "image": "data/assets/heroes/pierre.webp",
     "name": "Pierre",
     "title": "Fury Wave",
     "faction": "superman",
@@ -332,12 +330,12 @@
     "artifacts": ["Tyrant's Hammer", "Baleful Axe", "Misanthropy", "Oracle's Ring"],
     "generalTalentsPvp": ["3321"],
     "gems": ["Kallaite", "Alexandrite", "Malachite", "Emerald"],
-    "gemTalents": ["311"]
+    "gemTalents": ["311"],
+    "image": "data/assets/heroes/pierre.webp"
   },
   {
     "id": "solari",
     "slug": "solari",
-    "image": "data/assets/heroes/solari.webp",
     "name": "Solari",
     "title": "Solar Vanguard",
     "faction": "superman",
@@ -347,7 +345,7 @@
     "minimumExclusiveEquipment": 31,
     "placement": "Back",
     "statFocus": ["Damage Immune", "HP"],
-    "stigmataFourSet": ["Armor Shred", "Redemption"],
+    "stigmataFourSet": ["Armor Shred", "Redemption", "Blood Pact"],
     "stigmataTwoSet": ["Evolution", "Sanctity"],
     "collections": ["Undying Symbol", "Priest's Knot"],
     "artifacts": ["Tyrant's Hammer", "Devil's Eye", "Angel Wings", "Bow of Doom", "Devouring Wand"],
@@ -359,7 +357,6 @@
   {
     "id": "toko",
     "slug": "toko",
-    "image": "data/assets/heroes/toko.webp",
     "name": "Toko",
     "title": "Samurai Girl",
     "faction": "superman",
@@ -382,12 +379,12 @@
     ],
     "generalTalentsPvp": ["1332"],
     "gems": ["White Onyx", "Kallaite", "Alexandrite", "Malachite", "Amethyst", "Bloodstone"],
-    "gemTalents": ["313"]
+    "gemTalents": ["313"],
+    "image": "data/assets/heroes/toko.webp"
   },
   {
     "id": "wadjet",
     "slug": "wadjet",
-    "image": "data/assets/heroes/wadjet.webp",
     "name": "Wadjet",
     "title": "Heart of the Nile",
     "faction": "superman",
@@ -411,6 +408,7 @@
     ],
     "generalTalentsPvp": ["4452"],
     "gems": ["Kallaite", "Cat's Eye", "Alexandrite"],
-    "gemTalents": ["111"]
+    "gemTalents": ["111"],
+    "image": "data/assets/heroes/wadjet.webp"
   }
 ]

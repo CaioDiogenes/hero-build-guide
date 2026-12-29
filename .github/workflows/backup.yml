@@ -1,0 +1,41 @@
+name: Back up live data
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backup
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run backup
+      - name: Commit changes to the backup branch
+        run: |
+          parent=$(git rev-parse --verify -q origin/backup || git rev-parse HEAD)
+          git add data
+          tree=$(git write-tree)
+
+          if [ "$(git rev-parse "$parent:data")" = "$(git rev-parse "$tree:data")" ]; then
+            echo "Nothing changed."
+            exit 0
+          fi
+
+          git config user.name "backup"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(git commit-tree "$tree" -p "$parent" -m "chore: back up live data")
+          git push origin "$commit:refs/heads/backup"

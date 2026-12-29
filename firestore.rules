@@ -36,7 +36,7 @@ service cloud.firestore {
           'id', 'slug', 'name', 'title', 'portrait', 'faction', 'types', 'tier', 'minimumRelics',
           'minimumExclusiveEquipment', 'placement', 'statFocus', 'stigmataFourSet',
           'stigmataTwoSet', 'collections', 'artifacts', 'generalTalentsPvp', 'gems',
-          'gemTalents', 'notes'
+          'gemTalents', 'notes', 'addedAt', 'hidden'
         ])
         && hero.slug == heroId
         && hero.id == heroId
@@ -64,7 +64,10 @@ service cloud.firestore {
         && isShortList(hero.generalTalentsPvp)
         && isShortList(hero.gems)
         && isShortList(hero.gemTalents)
-        && (!('notes' in hero) || isShortList(hero.notes));
+        && (!('notes' in hero) || isShortList(hero.notes))
+        && (!('hidden' in hero) || hero.hidden is bool)
+        && (!('addedAt' in hero)
+            || (hero.addedAt is string && hero.addedAt.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')));
     }
 
     function isValidSlot(slot) {
@@ -97,13 +100,17 @@ service cloud.firestore {
 
     match /heroes/{heroId} {
       allow read: if true;
-      allow create, update: if isEditor() && isValidHero(request.resource.data, heroId);
+      allow create: if isEditor() && isValidHero(request.resource.data, heroId);
+      allow update: if isEditor()
+        && isValidHero(request.resource.data, heroId)
+        && request.resource.data.get('addedAt', '') == resource.data.get('addedAt', '');
       allow delete: if false;
     }
 
     match /heroEdits/{editId} {
       allow create: if isEditor() && isOwnEdit(request.resource.data, 'heroSlug');
-      allow read, update, delete: if false;
+      allow read: if isEditor();
+      allow update, delete: if false;
     }
 
     match /lineups/{lineupId} {
@@ -137,6 +144,14 @@ service cloud.firestore {
     match /itemEdits/{editId} {
       allow create: if isEditor() && isOwnEdit(request.resource.data, 'itemPath');
       allow read, update, delete: if false;
+    }
+
+    match /meta/content {
+      allow read: if true;
+      allow create, update: if isEditor()
+        && request.resource.data.keys().hasOnly(['updatedAt'])
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
     }
 
     match /editors/{uid} {

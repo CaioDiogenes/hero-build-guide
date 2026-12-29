@@ -2,7 +2,6 @@
   {
     "id": "alcazar",
     "slug": "alcazar",
-    "image": "data/assets/heroes/alcazar.webp",
     "name": "Alcazar",
     "title": "Spectral Witch",
     "faction": "dark",
@@ -26,12 +25,12 @@
     ],
     "generalTalentsPvp": ["2322"],
     "gems": ["White Onyx", "Kallaite", "Alexandrite", "Amethyst", "Bloodstone"],
-    "gemTalents": ["313"]
+    "gemTalents": ["313"],
+    "image": "data/assets/heroes/alcazar.webp"
   },
   {
     "id": "anna",
     "slug": "anna",
-    "image": "data/assets/heroes/anna.webp",
     "name": "Anna",
     "title": "Succuba",
     "faction": "dark",
@@ -47,12 +46,12 @@
     "artifacts": ["Bell of Chaos", "Time Cycle", "Eternal Oath"],
     "generalTalentsPvp": ["3423"],
     "gems": ["Topaz", "Kallaite", "Alexandrite"],
-    "gemTalents": ["122"]
+    "gemTalents": ["122"],
+    "image": "data/assets/heroes/anna.webp"
   },
   {
     "id": "baron",
     "slug": "baron",
-    "image": "data/assets/heroes/baron.webp",
     "name": "Baron",
     "title": "Hell's Emissary",
     "faction": "dark",
@@ -75,12 +74,12 @@
     ],
     "generalTalentsPvp": ["2332"],
     "gems": ["White Onyx", "Kallaite", "Alexandrite", "Amethyst", "Bloodstone"],
-    "gemTalents": ["313", "333"]
+    "gemTalents": ["313", "333"],
+    "image": "data/assets/heroes/baron.webp"
   },
   {
     "id": "behemoth",
     "slug": "behemoth",
-    "image": "data/assets/heroes/behemoth.webp",
     "name": "Behemoth",
     "title": "Catastrophe",
     "faction": "dark",
@@ -95,12 +94,12 @@
     "artifacts": ["Glorious Crown", "Radiance Tribute", "Light of Faith"],
     "generalTalentsPvp": ["3413"],
     "gems": ["Topaz", "Kallaite", "Alexandrite"],
-    "gemTalents": ["121"]
+    "gemTalents": ["121"],
+    "image": "data/assets/heroes/behemoth.webp"
   },
   {
     "id": "camilla",
     "slug": "camilla",
-    "image": "data/assets/heroes/camilla.webp",
     "name": "Camilla",
     "title": "Bloodnight Baroness",
     "faction": "dark",
@@ -124,12 +123,12 @@
     ],
     "generalTalentsPvp": ["3415"],
     "gems": ["Amethyst", "Kallaite", "Cat's Eye", "Alexandrite"],
-    "gemTalents": ["121"]
+    "gemTalents": ["121"],
+    "image": "data/assets/heroes/camilla.webp"
   },
   {
     "id": "cara",
     "slug": "cara",
-    "image": "data/assets/heroes/cara.webp",
     "name": "Cara",
     "title": "Requiem Blade",
     "faction": "dark",
@@ -145,12 +144,33 @@
     "artifacts": ["Pit Spear", "Hunter's Scythe", "Miracle Dawn", "Fatal Judgement", "Eden Space"],
     "generalTalentsPvp": ["1332"],
     "gems": ["White Onyx", "Kallaite", "Alexandrite", "Malachite", "Amethyst", "Bloodstone"],
-    "gemTalents": ["313"]
+    "gemTalents": ["313"],
+    "image": "data/assets/heroes/cara.webp"
+  },
+  {
+    "id": "demonic-solari",
+    "slug": "demonic-solari",
+    "name": "Demonic Solari",
+    "title": "Darkmoon Lord",
+    "portrait": "data:image/webp;base64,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",
+    "faction": "dark",
+    "types": ["Tank", "Support", "Buffer"],
+    "tier": "S+",
+    "minimumRelics": 0,
+    "minimumExclusiveEquipment": 0,
+    "placement": "2",
+    "statFocus": ["HP", "Damage Immune"],
+    "stigmataFourSet": ["Blood Pact", "Guardian", "Armor Shred"],
+    "stigmataTwoSet": ["Sanctity", "Evolution"],
+    "collections": ["Priest's Knot", "Undying Symbol"],
+    "artifacts": [],
+    "generalTalentsPvp": [],
+    "gems": ["Kallaite", "Malachite", "Cat's Eye", "Bloodstone", "Amethyst"],
+    "gemTalents": []
   },
   {
     "id": "eddie",
     "slug": "eddie",
-    "image": "data/assets/heroes/eddie.webp",
     "name": "Eddie",
     "title": "Nightmare Flame",
     "faction": "dark",
@@ -172,12 +192,12 @@
     ],
     "generalTalentsPvp": ["1322"],
     "gems": ["White Onyx", "Kallaite", "Alexandrite", "Malachite", "Amethyst", "Bloodstone"],
-    "gemTalents": ["333"]
+    "gemTalents": ["333"],
+    "image": "data/assets/heroes/eddie.webp"
   },
   {
     "id": "focalor",
     "slug": "focalor",
-    "image": "data/assets/heroes/focalor.webp",
     "name": "Focalor",
     "title": "The God Slayer",
     "faction": "dark",
@@ -193,12 +213,12 @@
     "artifacts": ["Tyrant's Hammer", "Hunter's Scythe", "Turbid Orb", "Miracle Dawn", "Eden Space"],
     "generalTalentsPvp": ["1332"],
     "gems": ["White Onyx", "Kallaite", "Alexandrite", "Amethyst", "Bloodstone"],
-    "gemTalents": ["333"]
+    "gemTalents": ["333"],
+    "image": "data/assets/heroes/focalor.webp"
   },
   {
     "id": "gonibal",
     "slug": "gonibal",
-    "image": "data/assets/heroes/gonibal.webp",
     "name": "Gonibal",
     "title": "Unlucky Aborigine",
     "faction": "dark",
@@ -213,12 +233,12 @@
     "artifacts": ["Glorious Crown", "Radiance Tribute", "Light of Faith"],
     "generalTalentsPvp": ["3413"],
     "gems": ["Topaz", "Kallaite", "Alexandrite"],
-    "gemTalents": ["121"]
+    "gemTalents": ["121"],
+    "image": "data/assets/heroes/gonibal.webp"
   },
   {
     "id": "lucas",
     "slug": "lucas",
-    "image": "data/assets/heroes/lucas.webp",
     "name": "Lucas",
     "title": "Demon of Souls",
     "faction": "dark",
@@ -242,12 +262,12 @@
     ],
     "generalTalentsPvp": ["3412"],
     "gems": ["Amethyst", "Kallaite", "Cat's Eye", "Alexandrite"],
-    "gemTalents": ["111"]
+    "gemTalents": ["111"],
+    "image": "data/assets/heroes/lucas.webp"
   },
   {
     "id": "marduk",
     "slug": "marduk",
-    "image": "data/assets/heroes/marduk.webp",
     "name": "Marduk",
     "title": "Saint of the Underworld",
     "faction": "dark",
@@ -279,12 +299,12 @@
     "generalTalentsPvp": ["3455"],
     "gems": ["Amethyst", "Kallaite", "Cat's Eye", "Alexandrite"],
     "gemTalents": ["231"],
-    "notes": ["Marduk increases damage-over-time effects and also provides healing."]
+    "notes": ["Marduk increases damage-over-time effects and also provides healing."],
+    "image": "data/assets/heroes/marduk.webp"
   },
   {
     "id": "medusa",
     "slug": "medusa",
-    "image": "data/assets/heroes/medusa.webp",
     "name": "Medusa",
     "title": "Medusa",
     "faction": "dark",
@@ -299,12 +319,12 @@
     "artifacts": ["Time Cycle", "Eternal Oath"],
     "generalTalentsPvp": ["3423"],
     "gems": ["Topaz", "Kallaite", "Alexandrite"],
-    "gemTalents": ["121"]
+    "gemTalents": ["121"],
+    "image": "data/assets/heroes/medusa.webp"
   },
   {
     "id": "ophelia",
     "slug": "ophelia",
-    "image": "data/assets/heroes/ophelia.webp",
     "name": "Ophelia",
     "title": "Heaven-Piercing Wing",
     "faction": "dark",
@@ -326,12 +346,12 @@
     ],
     "generalTalentsPvp": ["1312"],
     "gems": ["Kallaite", "Alexandrite", "Malachite", "Amethyst", "Bloodstone"],
-    "gemTalents": ["312"]
+    "gemTalents": ["312"],
+    "image": "data/assets/heroes/ophelia.webp"
   },
   {
     "id": "satan",
     "slug": "satan",
-    "image": "data/assets/heroes/satan.webp",
     "name": "Satan",
     "title": "King of Hell",
     "faction": "dark",
@@ -347,12 +367,12 @@
     "artifacts": ["Pit Spear", "Abyssal Boots", "Oracle's Ring", "Eternal Soul", "Eden Space"],
     "generalTalentsPvp": ["1332"],
     "gems": ["White Onyx", "Kallaite", "Alexandrite", "Malachite", "Amethyst", "Bloodstone"],
-    "gemTalents": ["313"]
+    "gemTalents": ["313"],
+    "image": "data/assets/heroes/satan.webp"
   },
   {
     "id": "van-helsing",
     "slug": "van-helsing",
-    "image": "data/assets/heroes/van-helsing.webp",
     "name": "Van Helsing",
     "title": "Devil Hunter",
     "faction": "dark",
@@ -368,12 +388,12 @@
     "artifacts": ["Oracle's Ring", "Eternal Soul", "Misanthropy"],
     "generalTalentsPvp": ["1334"],
     "gems": ["White Onyx", "Kallaite", "Alexandrite", "Malachite", "Amethyst", "Bloodstone"],
-    "gemTalents": ["313"]
+    "gemTalents": ["313"],
+    "image": "data/assets/heroes/van-helsing.webp"
   },
   {
     "id": "vulcano",
     "slug": "vulcano",
-    "image": "data/assets/heroes/vulcano.webp",
     "name": "Vulcano",
     "title": "Molten Wrath",
     "faction": "dark",
@@ -405,6 +425,7 @@
     ],
     "generalTalentsPvp": ["3412"],
     "gems": ["Amethyst", "Kallaite", "Cat's Eye", "Alexandrite", "Labradorite"],
-    "gemTalents": ["121"]
+    "gemTalents": ["121"],
+    "image": "data/assets/heroes/vulcano.webp"
   }
 ]

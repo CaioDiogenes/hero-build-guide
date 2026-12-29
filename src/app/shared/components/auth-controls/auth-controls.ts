@@ -17,6 +17,10 @@ export class AuthControls {
   readonly currentUser = toSignal(this.authService.currentUser$, { initialValue: null });
   readonly error = signal<string | undefined>(undefined);
 
+  prepare(): void {
+    this.authService.prepare();
+  }
+
   async signIn(): Promise<void> {
     this.error.set(undefined);
     const error = await this.authService.signInWithGoogle();

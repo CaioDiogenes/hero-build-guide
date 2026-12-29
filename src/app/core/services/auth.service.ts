@@ -1,7 +1,21 @@
-import { Injectable, Injector, inject, runInInjectionContext } from '@angular/core';
-import { Auth, GoogleAuthProvider, authState, signInWithPopup, signOut } from '@angular/fire/auth';
-import { doc, docData, Firestore } from '@angular/fire/firestore';
-import { catchError, map, of, shareReplay, switchMap } from 'rxjs';
+import { Injectable, inject } from '@angular/core';
+import {
+  BehaviorSubject,
+  catchError,
+  distinctUntilChanged,
+  filter,
+  map,
+  merge,
+  of,
+  shareReplay,
+  startWith,
+  switchMap,
+  tap,
+} from 'rxjs';
+
+import { SessionUser } from '../models/firebase-client.model';
+import { mayBeSignedIn, rememberSignIn } from '../utils/session-flag';
+import { FirebaseService } from './firebase.service';
 
 const CLOSED_BY_USER = ['auth/popup-closed-by-user', 'auth/cancelled-popup-request'];
 
@@ -9,35 +23,47 @@ const CLOSED_BY_USER = ['auth/popup-closed-by-user', 'auth/cancelled-popup-reque
   providedIn: 'root',
 })
 export class AuthService {
-  private readonly auth = inject(Auth);
-  private readonly firestore = inject(Firestore);
-  private readonly injector = inject(Injector);
+  private readonly firebase = inject(FirebaseService);
+  private readonly expected$ = new BehaviorSubject<boolean | undefined>(undefined);
 
-  readonly currentUser$ = authState(this.auth).pipe(
-    shareReplay({
-      bufferSize: 1,
-      refCount: true,
-    }),
+  private readonly restoredUser$ = this.firebase.client$.pipe(
+    switchMap((client) => client.user$),
+    tap((user) => rememberSignIn(user !== null)),
+    shareReplay({ bufferSize: 1, refCount: false }),
   );
+
+  readonly currentUser$ = this.restoredUser$.pipe(startWith(null as SessionUser | null));
+
+  readonly signedIn$ = merge(
+    this.expected$.pipe(filter((expected) => expected !== undefined)),
+    this.restoredUser$.pipe(map((user) => user !== null)),
+  ).pipe(distinctUntilChanged(), shareReplay({ bufferSize: 1, refCount: false }));
 
   readonly isEditor$ = this.currentUser$.pipe(
     switchMap((user) =>
       user
-        ? this.run(() => docData(doc(this.firestore, 'editors', user.uid))).pipe(
-            map((editorDoc) => editorDoc !== undefined),
+        ? this.firebase.client$.pipe(
+            switchMap((client) => client.exists$('editors', user.uid)),
             catchError(() => of(false)),
           )
         : of(false),
     ),
-    shareReplay({
-      bufferSize: 1,
-      refCount: true,
-    }),
+    distinctUntilChanged(),
+    shareReplay({ bufferSize: 1, refCount: true }),
   );
+
+  constructor() {
+    void this.restoreSession();
+  }
+
+  prepare(): void {
+    this.firebase.load().catch(() => undefined);
+  }
 
   async signInWithGoogle(): Promise<string | undefined> {
     try {
-      await this.run(() => signInWithPopup(this.auth, new GoogleAuthProvider()));
+      const client = await this.firebase.load();
+      await client.signIn();
     } catch (error) {
       const code = (error as { code?: string }).code ?? '';
 
@@ -53,10 +79,16 @@ export class AuthService {
   }
 
   async signOut(): Promise<void> {
-    await this.run(() => signOut(this.auth));
+    const client = await this.firebase.load();
+    await client.signOut();
   }
 
-  private run<T>(fn: () => T): T {
-    return runInInjectionContext(this.injector, fn);
+  private async restoreSession(): Promise<void> {
+    const expected = await mayBeSignedIn();
+    this.expected$.next(expected);
+
+    if (expected) {
+      await this.firebase.load().catch(() => this.expected$.next(false));
+    }
   }
 }

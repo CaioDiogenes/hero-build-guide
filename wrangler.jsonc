@@ -4,6 +4,7 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "main": "worker/index.js",
+  "kv_namespaces": [{ "binding": "DATA", "id": "a714b714b48a4205a9c100cbc0fd52e5" }],
   "assets": {
     "directory": "./dist/hero-build-guide/browser",
     "not_found_handling": "single-page-application",

@@ -9,6 +9,8 @@
         "heading": "Improvements",
         "items": [
           "New Updates page listing recent changes and heroes.",
+          "The first visit downloads less than half as much.",
+          "Editors can hide a hero, see its history and undo a change.",
           "Compact hero cards on phones, so the list is about a quarter as long.",
           "One search box, and going back to the list keeps your search and filters.",
           "Tap an item under Tools to see which heroes use it.",

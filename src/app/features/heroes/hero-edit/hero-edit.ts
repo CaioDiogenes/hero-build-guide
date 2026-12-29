@@ -38,13 +38,13 @@ export class HeroEdit implements OnInit {
   }
 
   async onSave(draft: HeroDraft): Promise<void> {
-    const { id, slug } = this.opened;
+    const { id, slug, addedAt, hidden } = this.opened;
 
     this.saving.set(true);
     this.errorMessage.set(undefined);
 
     try {
-      if (await this.heroService.updateHero({ ...draft, id, slug }, this.opened)) {
+      if (await this.heroService.updateHero({ ...draft, id, slug, addedAt, hidden }, this.opened)) {
         await this.modal()?.dismiss();
         this.saved.emit();
       } else {
