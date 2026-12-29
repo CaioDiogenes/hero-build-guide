@@ -38,7 +38,7 @@ describe('HeroEdit', () => {
     await fixture.componentInstance.onSave(createTestHero());
     await fixture.whenStable();
 
-    expect(fixture.nativeElement.textContent).toContain('This hero no longer exists.');
+    expect(fixture.nativeElement.textContent).toContain('This hero was changed or removed');
     expect(fixture.componentInstance.saving()).toBe(false);
     expect(saved).not.toHaveBeenCalled();
   });

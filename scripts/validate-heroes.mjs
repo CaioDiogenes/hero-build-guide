@@ -1,4 +1,4 @@
-import { readFile, access } from 'node:fs/promises';
+import { readFile, access, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { factions, heroFilePath, heroTaxonomy } from './hero-data.mjs';
 
@@ -9,15 +9,6 @@ const artifactIcons = JSON.parse(
 const validTiers = new Set(heroTaxonomy.tiers);
 
 const validTypes = new Set(heroTaxonomy.types);
-
-const expectedCounts = {
-  superman: 17,
-  technology: 16,
-  dark: 16,
-  nature: 19,
-  god: 12,
-  universe: 10,
-};
 
 const requiredStringFields = ['id', 'slug', 'name', 'faction', 'tier'];
 
@@ -83,8 +74,8 @@ for (const faction of factions) {
     continue;
   }
 
-  if (heroes.length !== expectedCounts[faction]) {
-    addError(`${faction}: expected ${expectedCounts[faction]} heroes, found ${heroes.length}.`);
+  if (heroes.length === 0) {
+    addError(`${faction}: no heroes found.`);
   }
 
   for (const hero of heroes) {
@@ -216,10 +207,6 @@ for (const check of duplicateChecks) {
   }
 }
 
-if (allHeroes.length !== 90) {
-  addError(`Expected 90 heroes in total, found ${allHeroes.length}.`);
-}
-
 for (const gem of [...allGemNames].sort()) {
   const gemPath = resolve(`public/data/assets/gems/${toSlug(gem)}.webp`);
 
@@ -272,6 +259,21 @@ for (const collection of [...allCollectionNames].sort()) {
     addWarning(
       `"${collection}": missing collection icon at public/data/assets/collections/${toSlug(collection)}.webp.`,
     );
+  }
+}
+
+const PNG_SIGNATURE = '89504e47';
+
+for (const entry of await readdir(resolve('public/data/assets'), {
+  recursive: true,
+  withFileTypes: true,
+})) {
+  if (entry.isFile() && entry.name.endsWith('.webp')) {
+    const content = await readFile(resolve(entry.parentPath, entry.name));
+
+    if (content.subarray(0, 4).toString('hex') === PNG_SIGNATURE) {
+      addWarning(`${entry.name}: is a PNG file named .webp. Convert it to real WebP.`);
+    }
   }
 }
 

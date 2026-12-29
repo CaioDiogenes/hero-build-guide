@@ -4,9 +4,9 @@
   @include card-surface;
 
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-3);
 
-  padding: var(--space-5);
+  padding: var(--space-4);
 
   background:
     linear-gradient(145deg, rgba(255, 255, 255, 0.025), transparent), var(--color-surface);
@@ -56,7 +56,6 @@
     background: var(--color-background-soft);
   }
 
-  &__search,
   &__field {
     display: grid;
     align-content: end;
@@ -78,7 +77,6 @@
     padding: var(--space-4);
   }
 
-  .hero-filters__search,
   .hero-filters__toggle,
   .hero-filters__clear {
     grid-column: 1 / -1;
@@ -100,24 +98,10 @@
   .hero-filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .hero-filters__search {
-    grid-column: 1 / -1;
-  }
 }
 
 @include respond-min(1000px) {
   .hero-filters {
     grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
-  }
-}
-
-@include respond-min(1400px) {
-  .hero-filters {
-    grid-template-columns: minmax(15rem, 2fr) repeat(4, minmax(8rem, 1fr)) auto;
-  }
-
-  .hero-filters__search {
-    grid-column: auto;
   }
 }

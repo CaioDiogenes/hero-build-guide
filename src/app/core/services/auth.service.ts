@@ -3,6 +3,8 @@ import { Auth, GoogleAuthProvider, authState, signInWithPopup, signOut } from '@
 import { doc, docData, Firestore } from '@angular/fire/firestore';
 import { catchError, map, of, shareReplay, switchMap } from 'rxjs';
 
+const CLOSED_BY_USER = ['auth/popup-closed-by-user', 'auth/cancelled-popup-request'];
+
 @Injectable({
   providedIn: 'root',
 })
@@ -33,12 +35,21 @@ export class AuthService {
     }),
   );
 
-  async signInWithGoogle(): Promise<void> {
+  async signInWithGoogle(): Promise<string | undefined> {
     try {
       await this.run(() => signInWithPopup(this.auth, new GoogleAuthProvider()));
     } catch (error) {
-      console.warn('Sign-in failed', error);
+      const code = (error as { code?: string }).code ?? '';
+
+      if (!CLOSED_BY_USER.includes(code)) {
+        console.warn('Sign-in failed', error);
+        return code === 'auth/popup-blocked'
+          ? 'Your browser blocked the sign-in window. Allow pop-ups and try again.'
+          : 'Sign-in failed. Please try again.';
+      }
     }
+
+    return undefined;
   }
 
   async signOut(): Promise<void> {

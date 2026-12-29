@@ -111,19 +111,31 @@
                         [cdkDragData]="{ slug: hero.slug, from: { side, index } }"
                         [cdkDragDisabled]="!editing()"
                       >
-                        <button
-                          type="button"
-                          class="match-draft__slot-button"
-                          [attr.aria-label]="slotLabel(side, index)"
-                          [attr.aria-pressed]="editing() ? isSelected(side, index) : null"
-                          [disabled]="!editing()"
-                          (click)="onSlotClick(side, index)"
-                        >
-                          <app-draft-hero-card
-                            [hero]="hero"
-                            [artifact]="slotAt(side, index)?.artifact"
-                          />
-                        </button>
+                        @if (editing()) {
+                          <button
+                            type="button"
+                            class="match-draft__slot-button"
+                            [attr.aria-label]="slotLabel(side, index)"
+                            [attr.aria-pressed]="isSelected(side, index)"
+                            (click)="onSlotClick(side, index)"
+                          >
+                            <app-draft-hero-card
+                              [hero]="hero"
+                              [artifact]="slotAt(side, index)?.artifact"
+                            />
+                          </button>
+                        } @else {
+                          <a
+                            class="match-draft__slot-button"
+                            [routerLink]="buildLink(hero)"
+                            [attr.aria-label]="slotLabel(side, index) + ', view build'"
+                          >
+                            <app-draft-hero-card
+                              [hero]="hero"
+                              [artifact]="slotAt(side, index)?.artifact"
+                            />
+                          </a>
+                        }
 
                         @if (editing()) {
                           <button
@@ -186,11 +198,22 @@
             (input)="updateNotes($any($event.target).value)"
           ></textarea>
         </label>
-      } @else if (current.notes) {
-        <section class="match-draft__notes">
-          <h2>Notes</h2>
-          <p>{{ current.notes }}</p>
-        </section>
+      } @else {
+        @if (equipment().length) {
+          <section class="match-draft__notes">
+            <h2>Equipment</h2>
+            @for (entry of equipment(); track entry.id) {
+              <p>{{ entry.owner }}: {{ entry.hero }} with {{ entry.artifact }}</p>
+            }
+          </section>
+        }
+
+        @if (current.notes) {
+          <section class="match-draft__notes">
+            <h2>Notes</h2>
+            <p>{{ current.notes }}</p>
+          </section>
+        }
       }
     </div>
 

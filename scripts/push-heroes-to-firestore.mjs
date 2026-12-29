@@ -16,7 +16,7 @@ const localHeroes = new Map((await readLocalHeroes()).map((hero) => [hero.slug, 
 const unknown = slugs.filter((slug) => !localHeroes.has(slug));
 
 if (unknown.length > 0) {
-  console.error(`Not found in public/data/heroes/*.json: ${unknown.join(', ')}`);
+  console.error(`Not found in data/heroes/*.json: ${unknown.join(', ')}`);
   process.exit(1);
 }
 

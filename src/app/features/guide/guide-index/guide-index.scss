@@ -31,13 +31,7 @@
       }
 
       p {
-        margin-bottom: var(--space-1);
-
-        color: var(--color-primary);
-        font-size: 0.72rem;
-        font-weight: 900;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
+        @include section-eyebrow;
       }
     }
   }

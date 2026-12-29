@@ -22,3 +22,5 @@ export const HERO_TYPE_OPTIONS: SelectOption<HeroType>[] = heroTaxonomy.types.ma
   value: type as HeroType,
   label: type,
 }));
+
+export const TIER_RANK = new Map(HERO_TIER_OPTIONS.map(({ value }, index) => [value, index]));

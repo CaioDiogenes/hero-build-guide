@@ -41,25 +41,47 @@
   <ul class="items__grid">
     @for (item of items(); track item.name) {
       <li>
-        @if (isEditor()) {
-          <button
-            type="button"
-            class="items__card items__card--editable"
-            [attr.aria-label]="'Change picture of ' + item.name"
-            (click)="editing.set(item)"
-          >
-            <app-item-card [name]="item.name" [image]="item.image" [heroCount]="item.heroCount" />
-          </button>
-        } @else {
-          <div class="items__card">
-            <app-item-card [name]="item.name" [image]="item.image" [heroCount]="item.heroCount" />
-          </div>
-        }
+        <button type="button" class="items__card" (click)="viewing.set(item.name)">
+          <app-item-card [name]="item.name" [image]="item.image" [heroCount]="item.heroes.length" />
+        </button>
       </li>
     } @empty {
       <li class="items__empty">Nothing found.</li>
     }
   </ul>
+
+  @if (viewed(); as item) {
+    <app-modal #details [label]="item.name" (closed)="viewing.set(null)">
+      <div class="items__details">
+        <h2 class="items__modal-title">{{ item.name }}</h2>
+
+        @if (item.heroes.length) {
+          <p>Recommended for</p>
+          <ul class="items__heroes">
+            @for (hero of item.heroes; track hero.slug) {
+              <li>
+                <a [routerLink]="['/heroes', hero.slug]">{{ hero.name }}</a>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p>No hero uses this yet.</p>
+        }
+
+        <div class="items__actions">
+          <button type="button" class="button button--ghost" (click)="details.dismiss()">
+            Close
+          </button>
+
+          @if (isEditor()) {
+            <button type="button" class="button button--primary" (click)="changePicture(item)">
+              Change picture
+            </button>
+          }
+        </div>
+      </div>
+    </app-modal>
+  }
 
   @if (editing(); as item) {
     <app-modal #modal [label]="item.name ?? 'New ' + info().singular" (closed)="editing.set(null)">

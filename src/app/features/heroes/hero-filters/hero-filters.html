@@ -1,16 +1,4 @@
 <section class="hero-filters" [class.hero-filters--open]="open()" aria-label="Hero filters">
-  <div class="hero-filters__search">
-    <label for="hero-search"> Search heroes </label>
-
-    <input
-      id="hero-search"
-      type="search"
-      placeholder="Search by name or title"
-      autocomplete="off"
-      [formControl]="form.controls.search"
-    />
-  </div>
-
   <button
     type="button"
     class="button button--ghost hero-filters__toggle"

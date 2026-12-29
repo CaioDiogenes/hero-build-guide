@@ -50,7 +50,7 @@ export const routes: Routes = [
   },
   {
     path: 'about',
-    title: 'About | Hero Build Guide',
+    title: 'Introduction | Hero Build Guide',
     loadComponent: () =>
       import('./features/about/about/about').then((component) => component.About),
   },

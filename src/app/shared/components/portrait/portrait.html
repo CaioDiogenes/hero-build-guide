@@ -1,0 +1,12 @@
+@if (src() && !fallback.failed()) {
+  <img
+    [src]="src()"
+    [alt]="alt() ?? name()"
+    [attr.loading]="loading()"
+    decoding="async"
+    draggable="false"
+    (error)="fallback.onError()"
+  />
+} @else {
+  <span aria-hidden="true">{{ name().charAt(0) }}</span>
+}

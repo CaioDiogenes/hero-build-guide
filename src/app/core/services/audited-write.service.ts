@@ -12,7 +12,7 @@ export interface AuditedWrite {
   path: [collection: string, id: string];
   value: object;
   audit: { collection: string; target: Record<string, string> };
-  allowed?: (exists: boolean) => boolean;
+  allowed?: (exists: boolean, live: unknown) => boolean;
 }
 
 @Injectable({
@@ -32,7 +32,7 @@ export class AuditedWriteService {
       return runTransaction(this.firestore, async (transaction) => {
         const live = await transaction.get(valueRef);
 
-        if (!allowed(live.exists())) {
+        if (!allowed(live.exists(), live.data())) {
           return false;
         }
 

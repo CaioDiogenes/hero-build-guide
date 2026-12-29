@@ -7,7 +7,7 @@ npm install
 npm start               # http://localhost:4200
 npm test
 npm run build
-npm run validate:data   # check public/data/heroes/*.json
+npm run validate:data   # check data/heroes/*.json
 npm run format:check
 ```
 

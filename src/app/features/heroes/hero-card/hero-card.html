@@ -6,24 +6,7 @@
   >
     <header class="hero-card__header">
       <div class="hero-card__identity">
-        <div class="hero-card__media">
-          @if (!fallback.failed()) {
-            <img
-              class="hero-card__image"
-              [src]="image()"
-              [alt]="hero().name"
-              width="64"
-              height="64"
-              loading="lazy"
-              decoding="async"
-              (error)="fallback.onError()"
-            />
-          } @else {
-            <div class="hero-card__avatar" aria-hidden="true">
-              {{ hero().name.charAt(0) }}
-            </div>
-          }
-        </div>
+        <app-portrait class="hero-card__portrait" [src]="image()" [name]="hero().name" />
 
         <div>
           <h2>{{ hero().name }}</h2>

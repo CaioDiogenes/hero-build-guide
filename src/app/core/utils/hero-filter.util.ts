@@ -5,9 +5,11 @@ import {
   HERO_TIER_OPTIONS,
   HERO_TYPE_OPTIONS,
   SelectOption,
+  TIER_RANK,
 } from '../constants/hero-options';
 import { HeroFilterState, HeroSortOption } from '../models/hero-filter.model';
 import { Hero } from '../models/hero.model';
+import { compareNames, includesText } from './text-search.util';
 
 export const DEFAULT_HERO_FILTERS: HeroFilterState = {
   search: '',
@@ -24,17 +26,14 @@ export const HERO_SORT_OPTIONS: SelectOption<HeroSortOption>[] = [
   { value: 'tier-low', label: 'Lowest tier' },
 ];
 
-const TIER_RANK = new Map(HERO_TIER_OPTIONS.map(({ value }, index) => [value, index]));
-
-const byName = (first: Hero, second: Hero) => first.name.localeCompare(second.name);
 const byTier = (first: Hero, second: Hero) =>
   (TIER_RANK.get(first.tier) ?? 0) - (TIER_RANK.get(second.tier) ?? 0);
 
 const COMPARATORS: Record<HeroSortOption, (first: Hero, second: Hero) => number> = {
-  'name-asc': byName,
-  'name-desc': (first, second) => byName(second, first),
-  'tier-high': (first, second) => byTier(first, second) || byName(first, second),
-  'tier-low': (first, second) => byTier(second, first) || byName(first, second),
+  'name-asc': compareNames,
+  'name-desc': (first, second) => compareNames(second, first),
+  'tier-high': (first, second) => byTier(first, second) || compareNames(first, second),
+  'tier-low': (first, second) => byTier(second, first) || compareNames(first, second),
 };
 
 export function parseHeroFilters(params: ParamMap): HeroFilterState {
@@ -48,14 +47,10 @@ export function parseHeroFilters(params: ParamMap): HeroFilterState {
 }
 
 export function filterHeroes(heroes: Hero[], filters: HeroFilterState): Hero[] {
-  const search = filters.search.trim().toLowerCase();
-
   return heroes
     .filter(
       (hero) =>
-        (!search ||
-          hero.name.toLowerCase().includes(search) ||
-          hero.title?.toLowerCase().includes(search)) &&
+        includesText(filters.search, [hero.name, hero.title]) &&
         (!filters.faction || hero.faction === filters.faction) &&
         (!filters.tier || hero.tier === filters.tier) &&
         (!filters.type || hero.types.includes(filters.type)),

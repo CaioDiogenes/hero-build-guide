@@ -15,7 +15,9 @@ import { Hero } from '../../core/models/hero.model';
 import { HeroImageService } from '../../core/services/hero-image.service';
 import { HeroService } from '../../core/services/hero.service';
 import { createSuggestionList } from '../../core/utils/suggestion-list';
+import { includesText, normalizeText, rankByName } from '../../core/utils/text-search.util';
 import { FactionIcon } from '../../shared/components/faction-icon/faction-icon';
+import { Portrait } from '../../shared/components/portrait/portrait';
 import { TierBadge } from '../../shared/components/tier-badge/tier-badge';
 
 const MAX_SUGGESTIONS = 6;
@@ -23,7 +25,7 @@ const MAX_SUGGESTIONS = 6;
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-hero-search',
-  imports: [FactionIcon, TierBadge],
+  imports: [FactionIcon, Portrait, TierBadge],
   templateUrl: './hero-search.html',
   styleUrl: './hero-search.scss',
   host: {
@@ -43,33 +45,27 @@ export class HeroSearch {
   );
 
   readonly query = signal('');
+  readonly onDirectory = signal(this.isOnDirectory());
 
   readonly suggestions = computed(() => {
-    const term = this.query().trim().toLowerCase();
+    const term = this.query();
 
-    if (!term) {
+    if (this.onDirectory() || !normalizeText(term)) {
       return [];
     }
 
-    return this.heroes()
-      .filter(
-        (hero) =>
-          hero.name.toLowerCase().includes(term) || hero.title?.toLowerCase().includes(term),
-      )
-      .sort(
-        (first, second) =>
-          Number(!first.name.toLowerCase().startsWith(term)) -
-            Number(!second.name.toLowerCase().startsWith(term)) ||
-          first.name.localeCompare(second.name),
-      )
-      .slice(0, MAX_SUGGESTIONS);
+    const matches = this.heroes().filter((hero) => includesText(term, [hero.name, hero.title]));
+
+    return rankByName(matches, term).slice(0, MAX_SUGGESTIONS);
   });
 
   readonly list = createSuggestionList(this.suggestions, (active) =>
     active ? this.selectHero(active) : this.showAllResults(),
   );
 
-  readonly showPanel = computed(() => this.list.open() && this.query().trim().length > 0);
+  readonly showPanel = computed(
+    () => !this.onDirectory() && this.list.open() && this.query().trim().length > 0,
+  );
 
   constructor() {
     this.router.events
@@ -78,10 +74,11 @@ export class HeroSearch {
         takeUntilDestroyed(inject(DestroyRef)),
       )
       .subscribe(() => {
-        const tree = this.router.parseUrl(this.router.url);
-        const onDirectory = (tree.root.children['primary']?.segments.length ?? 0) === 0;
+        const onDirectory = this.isOnDirectory();
+        const search = this.router.parseUrl(this.router.url).queryParamMap.get('search');
 
-        this.query.set(onDirectory ? (tree.queryParamMap.get('search') ?? '') : '');
+        this.onDirectory.set(onDirectory);
+        this.query.set(onDirectory ? (search ?? '') : '');
         this.list.close();
       });
   }
@@ -96,7 +93,12 @@ export class HeroSearch {
 
   onInput(value: string): void {
     this.query.set(value);
-    this.list.show();
+
+    if (this.onDirectory()) {
+      this.filterDirectory(value);
+    } else {
+      this.list.show();
+    }
   }
 
   selectHero(hero: Hero): void {
@@ -111,6 +113,21 @@ export class HeroSearch {
     void this.router.navigate(['/'], {
       queryParams: { search: search || null },
       queryParamsHandling: 'merge',
+    });
+  }
+
+  private isOnDirectory(): boolean {
+    const tree = this.router.parseUrl(this.router.url);
+
+    return (tree.root.children['primary']?.segments.length ?? 0) === 0;
+  }
+
+  private filterDirectory(value: string): void {
+    void this.router.navigate(['/'], {
+      queryParams: { search: value.trim() ? value : null },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+      scroll: 'manual',
     });
   }
 

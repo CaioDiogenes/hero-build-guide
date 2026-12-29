@@ -10,8 +10,9 @@ import {
 } from '@angular/core';
 
 import { EquipmentType } from '../../../core/constants/upgrade-costs';
-import { toSlug } from '../../../core/utils/slug.util';
+
 import { createSuggestionList } from '../../../core/utils/suggestion-list';
+import { includesText, normalizeText, rankByName } from '../../../core/utils/text-search.util';
 
 export interface ToolItem {
   id: string;
@@ -39,20 +40,15 @@ export class ItemSearch {
   readonly query = signal('');
 
   readonly suggestions = computed(() => {
-    const term = toSlug(this.query());
+    const term = this.query();
 
-    if (!term) {
+    if (!normalizeText(term)) {
       return [];
     }
 
-    return this.items()
-      .filter((item) => toSlug(item.name).includes(term))
-      .sort(
-        (first, second) =>
-          Number(!toSlug(first.name).startsWith(term)) -
-            Number(!toSlug(second.name).startsWith(term)) || first.name.localeCompare(second.name),
-      )
-      .slice(0, MAX_SUGGESTIONS);
+    const matches = this.items().filter((item) => includesText(term, [item.name]));
+
+    return rankByName(matches, term).slice(0, MAX_SUGGESTIONS);
   });
 
   readonly list = createSuggestionList(this.suggestions, (active) => {

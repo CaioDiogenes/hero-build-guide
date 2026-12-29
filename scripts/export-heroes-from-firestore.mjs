@@ -31,4 +31,4 @@ for (const faction of factions) {
   await writeFile(filePath, formatted, 'utf8');
 }
 
-console.log(`Exported ${heroes.length} heroes from Firestore to public/data/heroes/*.json.`);
+console.log(`Exported ${heroes.length} heroes from Firestore to data/heroes/*.json.`);

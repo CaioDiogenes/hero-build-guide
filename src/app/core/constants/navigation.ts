@@ -20,10 +20,12 @@ const section = (label: string, route: string): NavigationLink => ({
 });
 
 export const MAIN_LINKS: NavigationLink[] = [
-  { label: 'All heroes', route: '/', activeOptions: HOME_LINK_ACTIVE_OPTIONS },
+  { label: 'Heroes', route: '/', activeOptions: HOME_LINK_ACTIVE_OPTIONS },
   section('Match draft', '/match-draft'),
   section('Tools', '/tools'),
 ];
+
+export const HEADER_LINKS: NavigationLink[] = [...MAIN_LINKS, section('Guide', '/guide')];
 
 export const GUIDE_LINKS: NavigationLink[] = [
   { label: 'Guide library', route: '/guide', activeOptions: { exact: true } },

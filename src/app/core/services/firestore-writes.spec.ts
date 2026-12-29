@@ -63,7 +63,7 @@ describe('Firestore writes', () => {
 
   it('never overwrites a hero when adding, nor creates one when updating', async () => {
     const heroes = TestBed.inject(HeroService);
-    expect(await heroes.updateHero(createTestHero())).toBe(false);
+    expect(await heroes.updateHero(createTestHero(), createTestHero())).toBe(false);
 
     database.live = { name: 'Old' };
     expect(await heroes.addHero(createTestHero())).toBe(false);
@@ -71,10 +71,25 @@ describe('Firestore writes', () => {
   });
 
   it('keeps the previous value when updating a hero', async () => {
-    database.live = { name: 'Old' };
+    const opened = createTestHero();
+    database.live = { ...opened, placement: '-' };
 
-    expect(await TestBed.inject(HeroService).updateHero(createTestHero())).toBe(true);
-    expect(database.writes[1][1]).toMatchObject({ previousValue: { name: 'Old' } });
+    expect(
+      await TestBed.inject(HeroService).updateHero(
+        { ...opened, name: 'Annie' },
+        { ...opened, placement: undefined },
+      ),
+    ).toBe(true);
+    expect(database.writes[1][1]).toMatchObject({ previousValue: { placement: '-' } });
+  });
+
+  it('does not overwrite changes made since the hero was opened', async () => {
+    database.live = createTestHero({ name: 'Changed elsewhere' });
+
+    expect(await TestBed.inject(HeroService).updateHero(createTestHero(), createTestHero())).toBe(
+      false,
+    );
+    expect(database.writes).toEqual([]);
   });
 
   it('saves an item under its slug with an audit entry', async () => {

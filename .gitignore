@@ -51,3 +51,9 @@ serviceAccountKey.json
 
 # Cloudflare
 .wrangler/
+
+# Local notes and reference material
+/pdf/
+/hero-screenshots/
+/heroes-from-game.txt
+/good to know.txt

@@ -33,35 +33,24 @@
   transform: skewX(-7deg);
 }
 
-.draft-hero-card__portrait,
-.draft-hero-card__avatar {
+.draft-hero-card__portrait {
+  --portrait-position: center 25%;
+  --portrait-text: var(--color-text-muted);
+  --portrait-background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--card-accent) 30%, var(--color-surface)),
+    var(--color-surface)
+  );
+
   position: absolute;
   inset: 0;
 
   width: 100%;
   height: 100%;
 
-  transform: skewX(7deg) scale(1.12);
-}
-
-.draft-hero-card__portrait {
-  object-fit: cover;
-  object-position: center 25%;
-}
-
-.draft-hero-card__avatar {
-  display: grid;
-  place-items: center;
-
-  color: var(--color-text-muted);
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--card-accent) 30%, var(--color-surface)),
-    var(--color-surface)
-  );
-
   font-size: 2rem;
-  font-weight: 900;
+
+  transform: skewX(7deg) scale(1.12);
 }
 
 .draft-hero-card__faction {

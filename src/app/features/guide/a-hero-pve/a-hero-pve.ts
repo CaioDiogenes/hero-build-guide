@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormControl } from '@angular/forms';
 import { combineLatest, map, startWith } from 'rxjs';
 import { AHeroUtility, AHeroPveEntry } from '../../../core/models/guide.model';
@@ -9,20 +9,19 @@ import { toGuideResult } from '../../../core/utils/guide-result';
 import { includesText } from '../../../core/utils/text-search.util';
 import { Chip } from '../../../shared/components/chip/chip';
 import { Panel } from '../../../shared/components/panel/panel';
+import { Portrait } from '../../../shared/components/portrait/portrait';
 import { StatusMessage } from '../../../shared/components/status-message/status-message';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-a-hero-pve',
-  imports: [AsyncPipe, ReactiveFormsModule, Chip, Panel, StatusMessage],
+  imports: [AsyncPipe, ReactiveFormsModule, Chip, Panel, Portrait, StatusMessage],
   templateUrl: './a-hero-pve.html',
   styleUrl: './a-hero-pve.scss',
 })
 export class AHeroPve {
   private readonly guideService = inject(GuideService);
   private readonly appPath = inject(AppPathService);
-
-  readonly failedImages = signal<ReadonlySet<string>>(new Set());
 
   readonly utilityOptions: AHeroUtility[] = [
     'Healing',
@@ -67,13 +66,7 @@ export class AHeroPve {
   );
 
   imageUrl(hero: AHeroPveEntry): string | undefined {
-    return hero.image && !this.failedImages().has(hero.id)
-      ? this.appPath.getUrl(hero.image)
-      : undefined;
-  }
-
-  onImageError(hero: AHeroPveEntry): void {
-    this.failedImages.update((failed) => new Set(failed).add(hero.id));
+    return hero.image ? this.appPath.getUrl(hero.image) : undefined;
   }
 
   clearFilters(): void {

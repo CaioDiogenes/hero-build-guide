@@ -60,13 +60,13 @@ describe('HeroDetail', () => {
   it('replaces a missing portrait by the initial until one is uploaded', async () => {
     const navigation$ = new BehaviorSubject<HeroNavigation>({ hero: createTestHero() });
     await open(navigation$);
-    element.querySelector('.hero-detail__image')!.dispatchEvent(new Event('error'));
+    element.querySelector('.hero-detail__portrait img')!.dispatchEvent(new Event('error'));
     await fixture.whenStable();
-    expect(element.querySelector('.hero-detail__avatar')?.textContent?.trim()).toBe('A');
+    expect(element.querySelector('.hero-detail__portrait span')?.textContent?.trim()).toBe('A');
 
     navigation$.next({ hero: createTestHero({ portrait: 'data:,uploaded' }) });
     await fixture.whenStable();
-    expect(element.querySelector<HTMLImageElement>('.hero-detail__image')?.src).toBe(
+    expect(element.querySelector<HTMLImageElement>('.hero-detail__portrait img')?.src).toBe(
       'data:,uploaded',
     );
   });

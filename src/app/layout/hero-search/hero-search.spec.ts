@@ -28,6 +28,7 @@ describe('HeroSearch', () => {
     router = TestBed.inject(Router);
     fixture = TestBed.createComponent(HeroSearch);
     element = fixture.nativeElement;
+    await router.navigateByUrl('/tools');
     await fixture.whenStable();
   });
 
@@ -83,6 +84,16 @@ describe('HeroSearch', () => {
     await type('ann');
     await press('Enter');
     await vi.waitFor(() => expect(router.url).toBe('/?search=ann'));
+    await fixture.whenStable();
+
+    expect(field().value).toBe('ann');
+    expect(element.querySelector('[role=listbox]')).toBeNull();
+  });
+
+  it('filters the hero list while typing there, without suggestions', async () => {
+    await router.navigateByUrl('/?tier=S');
+    await type('ann');
+    await vi.waitFor(() => expect(router.url).toBe('/?tier=S&search=ann'));
     await fixture.whenStable();
 
     expect(field().value).toBe('ann');

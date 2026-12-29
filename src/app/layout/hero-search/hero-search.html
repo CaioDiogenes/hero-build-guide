@@ -37,13 +37,11 @@
               (mouseenter)="list.activeIndex.set(index)"
               (click)="selectHero(hero)"
             >
-              <img
+              <app-portrait
                 class="hero-search__portrait"
                 [src]="portraitFor(hero)"
+                [name]="hero.name"
                 alt=""
-                width="36"
-                height="36"
-                loading="lazy"
               />
 
               <span class="hero-search__text">

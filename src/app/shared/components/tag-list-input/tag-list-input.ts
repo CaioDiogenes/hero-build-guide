@@ -8,6 +8,8 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
+import { includesText } from '../../../core/utils/text-search.util';
+
 const MAX_SUGGESTIONS = 8;
 
 @Component({
@@ -34,10 +36,9 @@ export class TagListInput implements ControlValueAccessor {
 
   readonly filteredOptions = computed(() => {
     const available = this.options().filter((option) => !this.values().includes(option));
-    const query = this.draft().trim().toLowerCase();
 
     return available
-      .filter((option) => option.toLowerCase().includes(query))
+      .filter((option) => includesText(this.draft(), [option]))
       .slice(0, MAX_SUGGESTIONS);
   });
 

@@ -5,7 +5,9 @@ import { Observable, map, shareReplay } from 'rxjs';
 import { HeroFaction } from '../models/faction.model';
 import { HeroNavigation } from '../models/hero-navigation.model';
 import { Hero } from '../models/hero.model';
-import { AuditedWriteService } from './audited-write.service';
+import { isSameData, withoutPlaceholders } from '../utils/hero.util';
+import { compareNames } from '../utils/text-search.util';
+import { AuditedWrite, AuditedWriteService } from './audited-write.service';
 
 @Injectable({
   providedIn: 'root',
@@ -14,9 +16,7 @@ export class HeroService {
   private readonly audited = inject(AuditedWriteService);
 
   private readonly heroes$ = collectionData(collection(inject(Firestore), 'heroes')).pipe(
-    map((heroes) =>
-      (heroes as Hero[]).sort((first, second) => first.name.localeCompare(second.name)),
-    ),
+    map((heroes) => (heroes as Hero[]).map(withoutPlaceholders).sort(compareNames)),
     shareReplay({ bufferSize: 1, refCount: true }),
   );
 
@@ -53,19 +53,22 @@ export class HeroService {
   }
 
   addHero(hero: Hero): Promise<boolean> {
-    return this.write(hero, true);
+    return this.write(hero, (exists) => !exists);
   }
 
-  updateHero(hero: Hero): Promise<boolean> {
-    return this.write(hero, false);
+  updateHero(hero: Hero, opened: Hero): Promise<boolean> {
+    return this.write(
+      hero,
+      (exists, live) => exists && isSameData(withoutPlaceholders(live as Hero), opened),
+    );
   }
 
-  private write(hero: Hero, isNew: boolean): Promise<boolean> {
+  private write(hero: Hero, allowed: AuditedWrite['allowed']): Promise<boolean> {
     return this.audited.write({
       path: ['heroes', hero.slug],
       value: stripUndefined(hero),
       audit: { collection: 'heroEdits', target: { heroSlug: hero.slug } },
-      allowed: (exists) => exists !== isNew,
+      allowed,
     });
   }
 }

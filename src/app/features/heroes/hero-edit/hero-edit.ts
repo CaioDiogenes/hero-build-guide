@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
+  OnInit,
   input,
   output,
   signal,
@@ -18,7 +19,7 @@ import { HeroDraft, HeroForm } from '../hero-form/hero-form';
   imports: [Modal, HeroForm],
   templateUrl: './hero-edit.html',
 })
-export class HeroEdit {
+export class HeroEdit implements OnInit {
   private readonly heroService = inject(HeroService);
 
   readonly hero = input.required<Hero>();
@@ -30,18 +31,26 @@ export class HeroEdit {
   readonly saving = signal(false);
   readonly errorMessage = signal<string | undefined>(undefined);
 
+  private opened!: Hero;
+
+  ngOnInit(): void {
+    this.opened = this.hero();
+  }
+
   async onSave(draft: HeroDraft): Promise<void> {
-    const { id, slug } = this.hero();
+    const { id, slug } = this.opened;
 
     this.saving.set(true);
     this.errorMessage.set(undefined);
 
     try {
-      if (await this.heroService.updateHero({ ...draft, id, slug })) {
+      if (await this.heroService.updateHero({ ...draft, id, slug }, this.opened)) {
         await this.modal()?.dismiss();
         this.saved.emit();
       } else {
-        this.errorMessage.set('This hero no longer exists.');
+        this.errorMessage.set(
+          'This hero was changed or removed since you opened it. Close this popup and try again.',
+        );
       }
     } catch (error) {
       console.error('updateHero failed:', error);

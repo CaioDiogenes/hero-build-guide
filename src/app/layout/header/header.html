@@ -11,32 +11,20 @@
 
     <div class="header__center">
       <nav class="header__desktop-navigation" aria-label="Primary navigation">
-        <a
-          routerLink="/"
-          routerLinkActive="header__nav-link--active"
-          [routerLinkActiveOptions]="homeLinkActiveOptions"
-          >Heroes</a
-        >
-        <a routerLink="/match-draft" routerLinkActive="header__nav-link--active">Match draft</a>
-        <a routerLink="/tools" routerLinkActive="header__nav-link--active">Tools</a>
-        <a routerLink="/guide" routerLinkActive="header__nav-link--active">Guide</a>
-        <a routerLink="/about" routerLinkActive="header__nav-link--active">About</a>
+        @for (link of links; track link.route) {
+          <a
+            [routerLink]="link.route"
+            routerLinkActive="header__nav-link--active"
+            [routerLinkActiveOptions]="link.activeOptions"
+            >{{ link.label }}</a
+          >
+        }
       </nav>
 
       <app-hero-search class="header__search" />
     </div>
 
-    <div class="header__auth">
-      @if (currentUser(); as user) {
-        <span class="header__auth-user" [title]="user.email ?? ''">
-          {{ user.displayName ?? user.email }}
-        </span>
-
-        <button type="button" class="button button--ghost" (click)="onSignOut()">Sign out</button>
-      } @else {
-        <button type="button" class="button button--primary" (click)="onSignIn()">Sign in</button>
-      }
-    </div>
+    <app-auth-controls class="header__auth" />
 
     <button
       type="button"

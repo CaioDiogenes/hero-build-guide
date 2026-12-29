@@ -2,14 +2,14 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 
 import { DraftHero } from '../../../core/models/draft-hero.model';
 import { ItemImageService } from '../../../core/services/item-image.service';
-import { createImageFallback } from '../../../core/utils/image-fallback';
 import { FactionIcon } from '../../../shared/components/faction-icon/faction-icon';
+import { Portrait } from '../../../shared/components/portrait/portrait';
 import { TierBadge } from '../../../shared/components/tier-badge/tier-badge';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-draft-hero-card',
-  imports: [FactionIcon, TierBadge],
+  imports: [FactionIcon, Portrait, TierBadge],
   templateUrl: './draft-hero-card.html',
   styleUrl: './draft-hero-card.scss',
   host: {
@@ -29,6 +29,4 @@ export class DraftHeroCard {
 
     return artifact ? this.itemImages.getImageUrl('artifacts', artifact) : undefined;
   });
-
-  readonly fallback = createImageFallback(() => this.hero().imageUrl);
 }

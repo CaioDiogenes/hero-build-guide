@@ -1,17 +1,5 @@
 <div class="draft-hero-card__frame">
-  @if (hero().imageUrl && !fallback.failed()) {
-    <img
-      class="draft-hero-card__portrait"
-      [src]="hero().imageUrl"
-      [alt]="hero().name"
-      draggable="false"
-      loading="lazy"
-      decoding="async"
-      (error)="fallback.onError()"
-    />
-  } @else {
-    <div class="draft-hero-card__avatar" aria-hidden="true">{{ hero().name.charAt(0) }}</div>
-  }
+  <app-portrait class="draft-hero-card__portrait" [src]="hero().imageUrl" [name]="hero().name" />
 
   @if (hero().faction; as faction) {
     <app-faction-icon

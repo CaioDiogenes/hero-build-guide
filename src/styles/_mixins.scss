@@ -102,3 +102,14 @@ $faction-colors: (
     @content;
   }
 }
+
+@mixin section-eyebrow($color: var(--color-primary)) {
+  margin-bottom: var(--space-1);
+
+  color: $color;
+
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}

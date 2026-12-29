@@ -89,35 +89,22 @@
     }
   }
 
-  &__avatar {
-    display: grid;
-    flex: 0 0 auto;
-    place-items: center;
-
-    width: 3rem;
-    height: 3rem;
-
-    color: var(--color-background);
-    background: var(--faction-technology);
-
-    border-radius: var(--radius-md);
-
-    font-weight: 900;
-  }
-
   &__portrait {
+    --portrait-position: center 15%;
+    --portrait-text: var(--color-background);
+    --portrait-background: var(--faction-technology);
+
     flex: 0 0 auto;
 
     width: 6rem;
     height: 6rem;
 
-    object-fit: cover;
-    object-position: center 15%;
-
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-md);
 
     box-shadow: var(--shadow-sm);
+
+    font-size: 1.5rem;
   }
 
   &__utilities {

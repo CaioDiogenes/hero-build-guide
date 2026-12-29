@@ -71,16 +71,6 @@
     padding-top: var(--space-4);
   }
 
-  &__auth-user {
-    overflow: hidden;
-
-    color: var(--color-text-muted);
-
-    font-size: 0.85rem;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-
   &__links {
     display: grid;
     gap: var(--space-2);

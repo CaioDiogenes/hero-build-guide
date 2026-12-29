@@ -5,6 +5,7 @@
   gap: var(--space-5);
 
   &__back {
+    min-height: 2.75rem;
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
@@ -101,12 +102,9 @@
     }
   }
 
-  &__media {
+  &__portrait {
     flex: 0 0 auto;
-  }
 
-  &__image,
-  &__avatar {
     width: 5rem;
     height: 5rem;
 
@@ -114,23 +112,8 @@
     border-radius: var(--radius-lg);
 
     box-shadow: var(--shadow-glow);
-  }
-
-  &__image {
-    object-fit: cover;
-  }
-
-  &__avatar {
-    display: grid;
-    flex: 0 0 auto;
-    place-items: center;
-
-    color: white;
-
-    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
 
     font-size: 2rem;
-    font-weight: 900;
   }
 
   &__badges {
@@ -318,7 +301,17 @@
 @include respond-max(600px) {
   .hero-detail {
     &__hero-header {
+      flex-wrap: wrap;
+
       padding: var(--space-5);
+    }
+
+    &__actions:has(button) {
+      flex-direction: row-reverse;
+      justify-content: space-between;
+      align-items: center;
+
+      width: 100%;
     }
 
     &__identity {
@@ -326,13 +319,10 @@
       gap: var(--space-3);
     }
 
-    &__image,
-    &__avatar {
+    &__portrait {
       width: 3.5rem;
       height: 3.5rem;
-    }
 
-    &__avatar {
       font-size: 1.4rem;
     }
 

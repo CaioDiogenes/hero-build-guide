@@ -7,7 +7,7 @@ export const heroTaxonomy = JSON.parse(
 
 export const factions = heroTaxonomy.factions;
 
-export const heroFilePath = (faction) => resolve(`public/data/heroes/${faction}.json`);
+export const heroFilePath = (faction) => resolve(`data/heroes/${faction}.json`);
 
 export async function readLocalHeroes() {
   const files = await Promise.all(

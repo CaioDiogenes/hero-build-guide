@@ -1,21 +1,6 @@
 <aside class="sidebar">
   <nav class="sidebar__navigation" aria-label="Guide navigation">
     <section class="sidebar__section">
-      <p class="sidebar__section-title">Explore</p>
-
-      @for (link of mainLinks; track link.route) {
-        <a
-          [routerLink]="link.route"
-          routerLinkActive="sidebar__link--active"
-          [routerLinkActiveOptions]="link.activeOptions"
-          class="sidebar__link"
-        >
-          {{ link.label }}
-        </a>
-      }
-    </section>
-
-    <section class="sidebar__section">
       <p class="sidebar__section-title">Factions</p>
 
       @for (faction of factions; track faction.id) {

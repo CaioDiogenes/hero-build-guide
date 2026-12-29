@@ -9,8 +9,6 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "validate:data": "node scripts/validate-heroes.mjs",
-    "list:hero-routes": "node scripts/list-hero-routes.mjs",
-    "migrate:heroes": "node scripts/migrate-heroes-to-firestore.mjs",
     "export:heroes": "node scripts/export-heroes-from-firestore.mjs",
     "push:heroes": "node scripts/push-heroes-to-firestore.mjs",
     "sync:heroes": "npm run export:heroes && npm run validate:data",

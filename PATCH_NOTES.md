@@ -19,10 +19,32 @@ To decide:
 
 - [ ] Database limit: the free Firestore plan allows 50,000 reads a day and the hero list uses 90, so
       about 550 visits a day. Idea: visitors load heroes from a static file, only editors read live.
-- [ ] The live site has 91 heroes, but `scripts/validate-heroes.mjs` expects 90. Update its counts before
-      the next `npm run sync:heroes`.
 - [ ] Optional: let editors rename and delete items.
-- [ ] Show a message when sign-in fails. Today the popup just closes.
+- [ ] Left from the review (`IMPROVEMENT_PLAN.md`): visitors reading a cached copy instead of
+      Firestore, and the Angular 22 / Firebase 13 upgrade.
+
+## 2026-12-28: review clean-up
+
+Visible
+
+- Phones: compact hero cards, so the home page is about a quarter as long.
+- One search box: on the home page the header search filters the list.
+- "Back to heroes" keeps the search and filters.
+- Items page: tap an item to see which heroes use it.
+- Match draft: tap a hero to open the build; equipment is listed under the board.
+- Hero page shows the PvP talent once, and "-" placements show as "Not specified".
+- Header and sidebar no longer repeat links. "About" is now only "Introduction".
+- A failed sign-in shows a message. A save is refused if the hero changed since the popup opened.
+- Link preview and home screen icon.
+
+Behind the scenes
+
+- Missing files return 404 (new `worker/index.js`), so scripts are cached for a year.
+- 66 icons converted to real WebP (785 to 155 kB).
+- Shared picture and sign-in components, one search function.
+- Hero backup files moved to `data/heroes/` and no longer deployed. Removed the one-time migrate and
+  route list scripts and the old GitHub Pages workflow.
+- The data check no longer expects 90 heroes.
 
 ## 2026-12-10: Ignis in the summon store
 

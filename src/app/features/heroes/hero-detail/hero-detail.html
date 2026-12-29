@@ -11,7 +11,7 @@
     } @else if (viewModel.navigation; as navigation) {
       @let hero = navigation.hero;
 
-      <a class="hero-detail__back" routerLink="/">
+      <a class="hero-detail__back" routerLink="/" [queryParams]="directoryParams()">
         <span aria-hidden="true">←</span>
         Back to heroes
       </a>
@@ -24,23 +24,12 @@
         ></div>
 
         <div class="hero-detail__identity">
-          <div class="hero-detail__media">
-            @if (!fallback.failed()) {
-              <img
-                class="hero-detail__image"
-                [src]="image()"
-                [alt]="hero.name"
-                width="80"
-                height="80"
-                decoding="async"
-                (error)="fallback.onError()"
-              />
-            } @else {
-              <div class="hero-detail__avatar" aria-hidden="true">
-                {{ hero.name.charAt(0) }}
-              </div>
-            }
-          </div>
+          <app-portrait
+            class="hero-detail__portrait"
+            loading="eager"
+            [src]="image()"
+            [name]="hero.name"
+          />
 
           <div>
             <div class="hero-detail__badges">
@@ -159,8 +148,6 @@
               <app-build-section title="Gems" [items]="hero.gems" [iconFor]="gemIcon" />
 
               <app-build-section title="Gem talent" [items]="hero.gemTalents" />
-
-              <app-build-section title="General talent — PVP" [items]="hero.generalTalentsPvp" />
             </div>
           </app-panel>
         </aside>

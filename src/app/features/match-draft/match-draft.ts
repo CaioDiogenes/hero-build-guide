@@ -1,6 +1,7 @@
 import { CdkDrag, CdkDragDrop, CdkDropList, CdkDropListGroup } from '@angular/cdk/drag-drop';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 
 import { FACTIONS } from '../../core/constants/factions';
@@ -13,9 +14,9 @@ import {
   LineupSide,
   LineupTeamId,
 } from '../../core/models/lineup.model';
-import { AuthService } from '../../core/services/auth.service';
 import { DraftHeroService } from '../../core/services/draft-hero.service';
 import { LineupService } from '../../core/services/lineup.service';
+import { injectIsEditor } from '../../core/utils/is-editor';
 import { FactionIcon } from '../../shared/components/faction-icon/faction-icon';
 import { DraftHeroCard } from './draft-hero-card/draft-hero-card';
 import { ArtifactPicker } from './artifact-picker/artifact-picker';
@@ -35,6 +36,7 @@ import { DragPayload, SlotRef } from './match-draft.types';
     DraftRoster,
     DraftTeamTabs,
     FactionIcon,
+    RouterLink,
   ],
   templateUrl: './match-draft.html',
   styleUrl: './match-draft.scss',
@@ -58,7 +60,7 @@ export class MatchDraft {
     ],
   };
 
-  readonly isEditor = toSignal(inject(AuthService).isEditor$, { initialValue: false });
+  readonly isEditor = injectIsEditor();
   readonly heroes = toSignal(inject(DraftHeroService).draftHeroes$, {
     initialValue: [] as DraftHero[],
   });
@@ -109,6 +111,29 @@ export class MatchDraft {
       ally: lineup ? count(lineup.ally) : [],
     };
   });
+
+  readonly equipment = computed(() => {
+    const lineup = this.lineup();
+
+    return this.sides.flatMap((side) =>
+      (lineup?.[side] ?? []).flatMap((slot, index) =>
+        slot?.artifact
+          ? [
+              {
+                id: `${side}-${index}`,
+                owner: side === 'enemy' ? 'Enemy' : 'Your team',
+                hero: this.heroAt(slot.hero)?.name ?? slot.hero,
+                artifact: slot.artifact,
+              },
+            ]
+          : [],
+      ),
+    );
+  });
+
+  buildLink(hero: DraftHero): string[] {
+    return hero.kind === 'hero' ? ['/heroes', hero.slug] : ['/guide/a-hero-pve'];
+  }
 
   heroAt(slug: string | null | undefined): DraftHero | undefined {
     return slug ? this.heroesBySlug().get(slug) : undefined;

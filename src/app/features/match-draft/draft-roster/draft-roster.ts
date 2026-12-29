@@ -2,16 +2,16 @@ import { CdkDrag, CdkDragDrop, CdkDropList } from '@angular/cdk/drag-drop';
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 
 import { FACTIONS } from '../../../core/constants/factions';
+import { TIER_RANK } from '../../../core/constants/hero-options';
+import { compareNames, includesText } from '../../../core/utils/text-search.util';
 import { HeroFaction } from '../../../core/models/faction.model';
 import { DraftHero } from '../../../core/models/draft-hero.model';
-import { HeroTier } from '../../../core/models/hero.model';
 import { Formation } from '../../../core/models/lineup.model';
 import { FactionIcon } from '../../../shared/components/faction-icon/faction-icon';
 import { DraftHeroCard } from '../draft-hero-card/draft-hero-card';
 import { DragPayload, SlotRef } from '../match-draft.types';
 
-const TIER_ORDER: Record<HeroTier, number> = { 'S+': 0, S: 1, A: 2, B: 3 };
-const UNRANKED = 4;
+const UNRANKED = TIER_RANK.size;
 
 export type RosterFilter = HeroFaction | 'a-hero' | '';
 
@@ -36,19 +36,19 @@ export class DraftRoster {
 
   readonly visibleHeroes = computed(() => {
     const faction = this.faction();
-    const term = this.search().trim().toLowerCase();
+    const term = this.search();
 
     return this.heroes()
       .filter(
         (hero) =>
           !faction || (faction === 'a-hero' ? hero.kind === 'a-hero' : hero.faction === faction),
       )
-      .filter((hero) => !term || hero.name.toLowerCase().includes(term))
+      .filter((hero) => includesText(term, [hero.name]))
       .sort(
         (first, second) =>
-          (first.tier ? TIER_ORDER[first.tier] : UNRANKED) -
-            (second.tier ? TIER_ORDER[second.tier] : UNRANKED) ||
-          first.name.localeCompare(second.name),
+          ((first.tier && TIER_RANK.get(first.tier)) ?? UNRANKED) -
+            ((second.tier && TIER_RANK.get(second.tier)) ?? UNRANKED) ||
+          compareNames(first, second),
       );
   });
 

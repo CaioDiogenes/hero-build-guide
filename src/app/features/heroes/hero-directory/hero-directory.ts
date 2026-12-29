@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { catchError, of } from 'rxjs';
 
 import { HeroFilterState } from '../../../core/models/hero-filter.model';
-import { AuthService } from '../../../core/services/auth.service';
+import { DirectoryStateService } from '../../../core/services/directory-state.service';
 import { HeroService } from '../../../core/services/hero.service';
 import {
   DEFAULT_HERO_FILTERS,
@@ -12,6 +12,7 @@ import {
   isSameHeroFilters,
   parseHeroFilters,
 } from '../../../core/utils/hero-filter.util';
+import { injectIsEditor } from '../../../core/utils/is-editor';
 import { StatusMessage } from '../../../shared/components/status-message/status-message';
 import { HeroAdd } from '../hero-add/hero-add';
 import { HeroCard } from '../hero-card/hero-card';
@@ -28,7 +29,9 @@ export class HeroDirectory {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
-  readonly isEditor = toSignal(inject(AuthService).isEditor$, { initialValue: false });
+  private readonly state = inject(DirectoryStateService);
+
+  readonly isEditor = injectIsEditor();
   readonly showAddModal = signal(false);
 
   readonly filters = signal(parseHeroFilters(this.route.snapshot.queryParamMap), {
@@ -47,6 +50,10 @@ export class HeroDirectory {
     this.route.queryParamMap
       .pipe(takeUntilDestroyed())
       .subscribe((params) => this.filters.set(parseHeroFilters(params)));
+
+    this.route.queryParams
+      .pipe(takeUntilDestroyed())
+      .subscribe((params) => this.state.queryParams.set(params));
   }
 
   applyFilters(filters: HeroFilterState): void {

@@ -7,8 +7,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Read `PATCH_NOTES.md` first: it lists what changed in each deploy and what is still open under "Next
 session". Update it with every deploy. Commit, push or deploy only when the owner asks. To publish:
 `npm run deploy:cloudflare` (needs `npx wrangler@4 login` once). The site is at
-https://hbg.hero-build-guide.workers.dev, set up in `wrangler.jsonc` (static files only, unknown paths
-serve `index.html`) and `public/_headers` (caching). The old GitHub Pages
+https://hbg.hero-build-guide.workers.dev, set up in `wrangler.jsonc` (static files; unknown page
+addresses serve `index.html`), `worker/index.js` (runs only for addresses without a file, and answers
+404 for anything with a file extension) and `public/_headers` (hashed JS and CSS are cached for a year,
+`data/assets` for 7 days). Never give JS or CSS a long cache without that 404. The old GitHub Pages
 address (branch `gh-pages`) only serves `redirect/index.html`, which opens the same page on the new
 site and passes saved Tools levels in the URL hash; `importToolsProgress()` (`core/utils/`) validates
 and stores them once, before the app starts. Publish changes to the redirect with
@@ -22,32 +24,29 @@ Firebase's authorized domains.
 npm start                 # dev server at localhost:4200 (ng serve)
 npm run build              # production build, outputs to dist/
 npm test                   # run unit tests (Vitest via @angular/build:unit-test)
-npm run validate:data      # validate all hero JSON files in public/data/heroes/
-npm run list:hero-routes   # print /heroes/:slug for every hero, sorted by name
+npm run validate:data      # validate all hero JSON files in data/heroes/
 npm run format              # prettier --write across src/ and scripts/
 npm run format:check        # prettier --check (same scope) — run before considering work done
 npm run deploy:cloudflare  # build and deploy to Cloudflare
 
 # Firestore hero data sync (requires GOOGLE_APPLICATION_CREDENTIALS to point at a
 # Firebase service account key — see "Collaborative hero editing" below)
-npm run sync:heroes        # export Firestore heroes -> public/data/heroes/*.json, then validate
+npm run sync:heroes        # export Firestore heroes -> data/heroes/*.json, then validate
 npm run export:heroes      # export-only, no validation
 npm run push:heroes -- <slug...>          # dry-run: diff named heroes' JSON vs live Firestore
 npm run push:heroes -- --apply <slug...>  # write only those heroes (+ heroEdits audit entries)
-npm run migrate:heroes     # one-time seed of Firestore from the static JSON; refuses to run when
-                            # Firestore already has heroes, since it would overwrite live edits
 ```
 
 To run a single test file, pass a path filter to the Vitest-backed test runner, e.g.
 `npm test -- src/app/app.spec.ts`. There is no separate lint script — Prettier is the only
 formatting gate (`.prettierrc`: single quotes, 100 print width, `angular` parser for `*.html`).
 
-**After editing any file under `public/data/heroes/*.json`, run `npm run validate:data`.** It
+**After editing any file under `data/heroes/*.json`, run `npm run validate:data`.** It
 hard-fails on required fields, valid `tier`/`types` enums (sourced from
-`core/constants/hero-taxonomy.json`), per-faction hero counts, a total of 90 heroes, and
+`core/constants/hero-taxonomy.json`), a faction without heroes, and
 duplicate `id`/`slug`. It also **warns** (non-fatal) on missing icon assets for portraits, gems,
-artifacts, stigmata, and collections — see the icon-mapping pattern below. The expected-count
-table in `scripts/validate-heroes.mjs` must be updated by hand if heroes are added/removed.
+artifacts, stigmata, and collections (see the icon-mapping pattern below) and on PNG files named
+`.webp`.
 
 **Do not write comments in code** (no `//`, `/* */`, `/** */` or `<!-- -->`). Use clear names, and put
 anything that needs explaining in this file.
@@ -86,7 +85,9 @@ lazy-loaded via `loadComponent` in `src/app/app.routes.ts`.
   `router-outlet`); it auto-closes the mobile menu on `NavigationEnd`. The header holds
   `HeroSearch` (`layout/hero-search/`) right under the nav links: live hero suggestions (click or
   arrow+Enter opens a hero), plain Enter navigates to `/?search=`, which `HeroDirectory` follows
-  via `queryParamMap`. The header's height is the `--header-height` token (`_variables.scss`,
+  via `queryParamMap`. On the home page it is the only search box: it shows no suggestions and filters
+  the list while typing. `DirectoryStateService` keeps the list's query params so "Back to heroes"
+  restores them. The header's height is the `--header-height` token (`_variables.scss`,
   differs per breakpoint) — the sidebar and app shell offset by it, so never hardcode it
 - `shared/components/` — presentational components: `tier-badge`, `faction-badge`,
   `faction-icon` (renders the faction's in-game emblem — use it anywhere a faction is shown;
@@ -94,7 +95,9 @@ lazy-loaded via `loadComponent` in `src/app/app.routes.ts`.
   `chip`, `panel`, `status-message`, `build-section`, `modal` (native `<dialog>` wrapper — see
   "Collaborative hero editing" below), `tag-list-input` (a `ControlValueAccessor` chip editor for
   the `string[]` fields on `Hero`, used throughout `HeroForm`; its optional `options` input drives
-  a suggestion dropdown)
+  a suggestion dropdown), `portrait` (picture with a first-letter fallback; the parent sets size and
+  border on the element, `--portrait-position/-text/-background` adjust it), `auth-controls` (sign in,
+  sign out and the sign-in error, used by the header and the mobile menu)
 
 **App setup (`app.config.ts`):** Firestore uses a persistent multi-tab cache, so repeat visits show
 heroes immediately and then refresh. All lazy routes are preloaded, and the router restores scroll
@@ -107,11 +110,14 @@ engine only for pipeline regex functions, which this app does not use. To use th
 `@firebase/firestore` asks for, otherwise npm installs the real package next to it.
 
 **Navigation links** for the sidebar and mobile menu live in `core/constants/navigation.ts`
-(`MAIN_LINKS`, `GUIDE_LINKS`).
+(`MAIN_LINKS`, `HEADER_LINKS`, `GUIDE_LINKS`). From 900px up the header holds the main links and the
+sidebar holds factions and guide pages.
 
 **Shared helpers** (`core/utils/`): `createImageFallback(source)` hides a broken picture until its URL
 changes; `createSuggestionList()` holds the keyboard and open/close logic of both search boxes;
-`toGuideResult` and `includesText` load and filter the guide pages. Every Firestore write goes through
+`toGuideResult` loads the guide pages; every text filter uses `includesText`/`rankByName`
+(`text-search.util.ts`, ignores case, apostrophes and punctuation); `injectIsEditor()` gives the
+editor flag; `TIER_RANK` (`hero-options.ts`) is the tier order. Every Firestore write goes through
 `AuditedWriteService` (`core/services/`), which saves the document and its audit entry in one
 transaction.
 
@@ -132,9 +138,10 @@ data/asset fetch must go through this service. **Hero data is the exception** �
 the app. `HeroService` reads it via `collectionData()` from `@angular/fire/firestore` instead of
 `HttpClient`, but keeps the same public method signatures (`getHeroes()`,
 `getHeroesByFaction()`, `getHeroNavigationBySlug()`) plus `addHero()`/`updateHero()`. Heroes are
-always emitted sorted by name. The shape is
+always emitted sorted by name, and a placement of `-` is read as not set (`withoutPlaceholders`).
+`updateHero(hero, opened)` saves only if the live hero still equals the one the popup was opened with. The shape is
 still defined by the `Hero` interface in `core/models/hero.model.ts`.
-`public/data/heroes/{superman,technology,dark,nature,god,universe}.json` still exists, but only as
+`data/heroes/{superman,technology,dark,nature,god,universe}.json` still exists (not deployed), but only as
 a generated backup/offline snapshot — regenerate it with `npm run export:heroes` (or
 `npm run sync:heroes` to also validate it) rather than hand-editing it; hand edits there don't
 affect the live app.
@@ -196,7 +203,7 @@ new game content is never blocked.
 **Items (stigmata, artifacts, collections, gems):** `ITEM_TYPES` (`core/constants/item-types.ts`)
 describes the four types. Editors save a name and picture with `ItemEditor` (`shared/components/`), used
 in `HeroForm` (through `item-add`) and on the Items page (`/tools/items`, `features/tools/items/`, public
-list, editor-only changes). `toIconDataUrl()` crops the picture to a 128px square data URL, stored in
+list; tapping an item lists the heroes using it; editor-only changes). `toIconDataUrl()` crops the picture to a 128px square data URL, stored in
 Firestore `<type>/{slug}` by `ItemService` (public read, editor-only write, audit in `itemEdits`; the
 first stigma saves are in `stigmaEdits`), because Firebase Storage needs a paid plan.
 `injectItemNames(type)` lists names used by heroes plus saved ones (and the calculator weapons for
@@ -223,7 +230,8 @@ portraits live in `public/data/assets/a-heroes/<id>.webp`, referenced by each en
 via `LineupService` (public read, editor-only write, every save also appended to `lineupEdits` —
 same allowlist and audit pattern as heroes). Editors drag with `@angular/cdk/drag-drop`: roster →
 slot places, slot → slot swaps, slot → roster removes; click a slot then a hero does the same
-without dragging. Placing from the roster always adds a new copy (replacing only the target
+without dragging. Outside editing, a slot links to the hero's build and the equipped artifacts are
+listed under the board. Placing from the roster always adds a new copy (replacing only the target
 slot), so the same hero can fill several slots. The roster strip is its own component
 (`draft-roster`, pinned to the viewport bottom in edit mode) and joins the board's
 `cdkDropListGroup` through DI; the team tabs are `draft-team-tabs`.
@@ -241,7 +249,7 @@ Firestore security is defined in `firestore.rules` (public read on `heroes`; wri
 `isEditor()` plus field/enum checks mirroring `scripts/validate-heroes.mjs`; `heroEdits` is
 create-only by editors; `editors` is read-only to its own owner, never client-writable); deploy
 changes with `npx firebase-tools deploy --only firestore:rules --project hero-build-guide`.
-`scripts/migrate-heroes-to-firestore.mjs`, `scripts/export-heroes-from-firestore.mjs`, and
+`scripts/export-heroes-from-firestore.mjs`, `scripts/push-heroes-to-firestore.mjs` and
 `scripts/manage-editors.mjs` (see Commands above) all bootstrap via the shared
 `scripts/firebase-admin.mjs` (`initFirebaseAdmin()`), which needs `GOOGLE_APPLICATION_CREDENTIALS`
 pointing at a Firebase service account key — never commit that key; `.gitignore` already excludes
