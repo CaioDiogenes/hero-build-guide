@@ -23,6 +23,7 @@ export const MAIN_LINKS: NavigationLink[] = [
   { label: 'Heroes', route: '/', activeOptions: HOME_LINK_ACTIVE_OPTIONS },
   section('Match draft', '/match-draft'),
   section('Tools', '/tools'),
+  section('Updates', '/updates'),
 ];
 
 export const HEADER_LINKS: NavigationLink[] = [...MAIN_LINKS, section('Guide', '/guide')];

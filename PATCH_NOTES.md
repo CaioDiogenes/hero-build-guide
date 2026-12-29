@@ -23,6 +23,11 @@ To decide:
 - [ ] Left from the review (`IMPROVEMENT_PLAN.md`): visitors reading a cached copy instead of
       Firestore, and the Angular 22 / Firebase 13 upgrade.
 
+## 2026-12-28: Updates page
+
+- New page `/updates`, linked in the header and mobile menu: recent changes, new and updated heroes and
+  image work. Its text is in `public/data/updates.json`.
+
 ## 2026-12-28: review clean-up
 
 Visible

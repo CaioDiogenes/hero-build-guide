@@ -1,0 +1,61 @@
+<section class="updates page-container">
+  <header>
+    <h1>Updates</h1>
+    <p class="updates__intro">What changed in the guide and the app, newest first.</p>
+  </header>
+
+  @if (result()?.error) {
+    <app-status-message
+      type="error"
+      title="Unable to load updates"
+      message="The list of updates could not be loaded."
+    />
+  } @else if (entries(); as list) {
+    @for (update of list; track update.date) {
+      <article class="updates__entry">
+        <header>
+          <p class="updates__date">{{ update.day }}</p>
+          <h2>{{ update.title }}</h2>
+        </header>
+
+        @for (group of update.heroGroups; track group.heading) {
+          <section>
+            <h3>{{ group.heading }}</h3>
+            <ul class="updates__heroes">
+              @for (hero of group.heroes; track hero.slug) {
+                <li>
+                  <a [routerLink]="['/heroes', hero.slug]">
+                    <app-portrait
+                      class="updates__portrait"
+                      [src]="hero.image"
+                      [name]="hero.name"
+                      alt=""
+                    />
+                    {{ hero.name }}
+                  </a>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+
+        @for (section of update.sections; track section.heading) {
+          <section>
+            <h3>{{ section.heading }}</h3>
+            <ul class="updates__list">
+              @for (item of section.items; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </section>
+        }
+      </article>
+    }
+  } @else {
+    <app-status-message
+      type="loading"
+      title="Loading updates"
+      message="Please wait while the updates are loaded."
+    />
+  }
+</section>

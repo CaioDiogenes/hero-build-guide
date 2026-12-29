@@ -1,0 +1,103 @@
+[
+  {
+    "date": "2026-12-28",
+    "title": "Easier on phones, faster to load",
+    "added": ["evta", "cataclysm"],
+    "updated": ["maple", "einstein"],
+    "sections": [
+      {
+        "heading": "Improvements",
+        "items": [
+          "New Updates page listing recent changes and heroes.",
+          "Compact hero cards on phones, so the list is about a quarter as long.",
+          "One search box, and going back to the list keeps your search and filters.",
+          "Tap an item under Tools to see which heroes use it.",
+          "Tap a hero in Match draft to open the build. Equipment is listed under the board.",
+          "Clearer text, bigger buttons, a link preview and a home screen icon."
+        ]
+      },
+      {
+        "heading": "Images",
+        "items": ["66 icons converted to WebP, from 785 kB down to 155 kB."]
+      },
+      {
+        "heading": "Code",
+        "items": [
+          "A save is refused if the hero changed while you were editing it.",
+          "Missing files now report as missing, so the app can be cached for longer.",
+          "Repeated code merged and unused files removed."
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Ignis in the summon store",
+    "sections": [
+      { "heading": "Improvements", "items": ["The calculator shows the crystal price for Ignis."] }
+    ]
+  },
+  {
+    "date": "2026-12-08",
+    "title": "New address, Items page and picture uploads",
+    "added": ["demonic-solari"],
+    "updated": ["ignis", "maple", "solari"],
+    "sections": [
+      {
+        "heading": "Improvements",
+        "items": [
+          "The site moved to Cloudflare. Old links still work.",
+          "New Items page with every stigma, artifact, collection and gem.",
+          "Editors can upload pictures for heroes and items.",
+          "New layout for adding and editing heroes.",
+          "Hero copies show their price in faction crystals.",
+          "Filters and Match draft are easier to use on phones."
+        ]
+      },
+      { "heading": "Images", "items": ["Blood Pact stigma added with its picture."] },
+      { "heading": "Code", "items": ["Shared code for saving and searching, with many more tests."] }
+    ]
+  },
+  {
+    "date": "2026-12-07",
+    "title": "Upgrade calculators",
+    "updated": ["aphra"],
+    "sections": [
+      {
+        "heading": "Improvements",
+        "items": [
+          "New Tools page for awakening copies and weapon upgrade material.",
+          "Repeat visits show heroes almost immediately."
+        ]
+      },
+      { "heading": "Images", "items": ["8 oversized icons converted, saving 4.7 MB."] },
+      { "heading": "Code", "items": ["Stricter database rules and updated packages."] }
+    ]
+  },
+  {
+    "date": "2026-11-30",
+    "title": "Guide 10.4 and Match draft",
+    "added": ["ignis", "ariel", "solari", "maple"],
+    "updated": [
+      "shadow",
+      "marduk",
+      "ophelia",
+      "vulcano",
+      "orochi",
+      "ivy-belle",
+      "toko",
+      "ayana",
+      "rex",
+      "eddie"
+    ],
+    "sections": [
+      {
+        "heading": "Improvements",
+        "items": [
+          "New Match draft page to plan teams against enemy formations.",
+          "Faction emblems and a search box on the home page."
+        ]
+      }
+    ]
+  }
+]

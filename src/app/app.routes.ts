@@ -41,6 +41,12 @@ export const routes: Routes = [
       import('./features/tools/items/items').then((component) => component.Items),
   },
   {
+    path: 'updates',
+    title: 'Updates | Hero Build Guide',
+    loadComponent: () =>
+      import('./features/updates/updates').then((component) => component.Updates),
+  },
+  {
     path: 'factions/:slug',
     title: 'Faction | Hero Build Guide',
     loadComponent: () =>

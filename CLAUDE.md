@@ -5,7 +5,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Continuing work
 
 Read `PATCH_NOTES.md` first: it lists what changed in each deploy and what is still open under "Next
-session". Update it with every deploy. Commit, push or deploy only when the owner asks. To publish:
+session". Update it with every deploy, and add the visible changes and new or updated hero slugs to
+`public/data/updates.json` (shown on `/updates`, one entry per date, newest first; no names or emails). Commit, push or deploy only when the owner asks. To publish:
 `npm run deploy:cloudflare` (needs `npx wrangler@4 login` once). The site is at
 https://hbg.hero-build-guide.workers.dev, set up in `wrangler.jsonc` (static files; unknown page
 addresses serve `index.html`), `worker/index.js` (runs only for addresses without a file, and answers
@@ -80,7 +81,7 @@ lazy-loaded via `loadComponent` in `src/app/app.routes.ts`.
   `hero-filters`, `hero-form` — the shared reactive form embedded by both `hero-edit` and
   `hero-add`, which are modal content, not routes — see "Collaborative hero editing" below),
   `factions/faction-details`, `guide` (`guide-index` plus one folder per guide page:
-  `beginner-team`, `a-hero-pve`, `cc-dot`, `acronyms-faq`, `credits`), `about`, `match-draft`, `tools`
+  `beginner-team`, `a-hero-pve`, `cc-dot`, `acronyms-faq`, `credits`), `about`, `match-draft`, `tools`, `updates`
 - `layout/` — `AppShell` wraps every route (header, sidebar, mobile-navigation, footer,
   `router-outlet`); it auto-closes the mobile menu on `NavigationEnd`. The header holds
   `HeroSearch` (`layout/hero-search/`) right under the nav links: live hero suggestions (click or

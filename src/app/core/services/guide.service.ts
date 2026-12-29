@@ -10,6 +10,7 @@ import {
   GuideCredits,
   GuideNavigationData,
 } from '../models/guide.model';
+import { AppUpdate } from '../models/update.model';
 import { AppPathService } from './app-path.service';
 
 @Injectable({
@@ -35,6 +36,12 @@ export class GuideService {
   private readonly credits$ = this.load<GuideCredits>('data/guide/credits.json');
 
   private readonly navigation$ = this.load<GuideNavigationData>('data/guide/navigation.json');
+
+  private readonly updates$ = this.load<AppUpdate[]>('data/updates.json');
+
+  getUpdates(): Observable<AppUpdate[]> {
+    return this.updates$;
+  }
 
   getIntroduction(): Observable<GuideIntroduction> {
     return this.introduction$;
