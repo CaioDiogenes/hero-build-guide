@@ -27,7 +27,7 @@
     "faction": "superman",
     "types": ["Support"],
     "tier": "A",
-    "minimumRelics": 0,
+    "minimumRelics": 3,
     "minimumExclusiveEquipment": 20,
     "placement": "Front",
     "statFocus": ["HP", "Damage Immune", "Crit Res"],
