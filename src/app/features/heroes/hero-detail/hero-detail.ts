@@ -16,6 +16,7 @@ import { Modal } from '../../../shared/components/modal/modal';
 import { FactionBadge } from '../../../shared/components/faction-badge/faction-badge';
 import { Panel } from '../../../shared/components/panel/panel';
 import { Portrait } from '../../../shared/components/portrait/portrait';
+import { ShareButton } from '../../../shared/components/share-button/share-button';
 import { StatusMessage } from '../../../shared/components/status-message/status-message';
 import { TierBadge } from '../../../shared/components/tier-badge/tier-badge';
 import { HeroEdit } from '../hero-edit/hero-edit';
@@ -34,6 +35,7 @@ import { HeroHistory } from '../hero-history/hero-history';
     Modal,
     Panel,
     Portrait,
+    ShareButton,
     StatusMessage,
     TierBadge,
   ],

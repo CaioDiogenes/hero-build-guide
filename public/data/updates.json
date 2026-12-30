@@ -1,5 +1,28 @@
 [
   {
+    "date": "2026-12-29",
+    "title": "Cleaner menus and an easier phone layout",
+    "sections": [
+      {
+        "heading": "Improvements",
+        "items": [
+          "A slimmer top bar, with the current page highlighted.",
+          "The side menu has icons and can be collapsed.",
+          "On phones the top bar is half as tall and the match draft hero picker is smaller.",
+          "Share button on hero pages, and a back to top button on long pages.",
+          "Editors are asked before unsaved changes to a hero are thrown away."
+        ]
+      },
+      {
+        "heading": "Code",
+        "items": [
+          "Stronger browser protections against injected scripts and framing.",
+          "The history only accepts the email of the signed-in editor."
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-28",
     "title": "Easier on phones, faster to load",
     "added": ["evta", "cataclysm"],

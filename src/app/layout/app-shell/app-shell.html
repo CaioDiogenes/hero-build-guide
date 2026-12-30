@@ -5,6 +5,8 @@
 <div class="app-shell">
   <app-header (menuToggle)="openMobileMenu()" />
 
+  <app-back-to-top />
+
   <app-mobile-navigation [open]="mobileMenuOpen()" (closeMenu)="closeMobileMenu()" />
 
   <div class="app-shell__body">

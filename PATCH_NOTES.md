@@ -6,6 +6,10 @@ Newest first. Add an entry here for every deploy, and keep "Next session" up to 
 
 Waiting on the owner:
 
+- [ ] Try one save as an editor (open a hero, Save changes) to confirm the new rules accept it. It
+      adds one history entry.
+- [ ] Turn on two-step verification for every editor's Google account, and check that Google is the
+      only sign-in method enabled in Firebase.
 - [ ] Upload a picture for Demonic Solari (edit the hero).
 - [ ] Check in game: the gems "Accuracy" (only on Eve) and "Balas" (only on Sovereign).
 - [ ] Confirm that "Nadja" in the store notes is Wadjet (a guess).
@@ -18,6 +22,28 @@ Waiting on the owner:
 To decide:
 
 - [ ] Optional: let editors rename and delete items.
+- [ ] Make the rules refuse a save without its history entry (needs Java for the Firestore emulator
+      to test it; a wrong rule would block every save).
+- [ ] Firebase App Check, so other sites cannot use the database quota.
+- [ ] Link previews with the hero's name and picture (the worker would fill the page's preview tags).
+- [ ] Install and use offline (service worker).
+- [ ] Visitor statistics (Cloudflare Web Analytics; allow it in `_headers`).
+
+## 2026-12-29: navigation redesign, phone layout and security headers
+
+Visible
+
+- One-row header (desktop and phone) with a highlighted current page.
+- Sidebar with icons that collapses to a narrow strip and remembers it.
+- Phones: smaller match draft hero picker, tidier hero page buttons, calculator levels on their own rows.
+- Share button on hero pages, back to top button on long pages.
+- Editors: a warning before unsaved hero changes are lost, and an Editor / View only label.
+
+Behind the scenes
+
+- Security headers in `public/_headers` (Content Security Policy, no framing).
+- The rules only accept a history entry with the signed-in account's email.
+- The page reloads if a script is missing after a new deploy. Added `robots.txt`.
 
 ## 2026-12-28: data safety, speed and editor tools
 

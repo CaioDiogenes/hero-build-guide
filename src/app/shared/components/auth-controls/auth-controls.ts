@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, output, signal } from '@ang
 import { toSignal } from '@angular/core/rxjs-interop';
 
 import { AuthService } from '../../../core/services/auth.service';
+import { injectIsEditor } from '../../../core/utils/is-editor';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -16,6 +17,7 @@ export class AuthControls {
 
   readonly currentUser = toSignal(this.authService.currentUser$, { initialValue: null });
   readonly error = signal<string | undefined>(undefined);
+  readonly isEditor = injectIsEditor();
 
   prepare(): void {
     this.authService.prepare();

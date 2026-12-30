@@ -57,7 +57,9 @@
   --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.32);
   --shadow-glow: 0 0 24px rgba(155, 98, 255, 0.22);
 
-  --header-height: 7.25rem;
+  --header-height: 3.75rem;
+  --sidebar-width: 15rem;
+  --sidebar-width-collapsed: 4.25rem;
   --container-width: 1280px;
   --page-container-width: 72rem;
 
@@ -67,6 +69,6 @@
 
 @media (min-width: 900px) {
   :root {
-    --header-height: 6.5rem;
+    --header-height: 4rem;
   }
 }

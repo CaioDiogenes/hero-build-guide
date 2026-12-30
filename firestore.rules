@@ -95,6 +95,7 @@ service cloud.firestore {
         ])
         && isText(edit[subject], 100)
         && edit.editorUid == request.auth.uid
+        && edit.editorEmail == request.auth.token.email
         && edit.timestamp == request.time;
     }
 

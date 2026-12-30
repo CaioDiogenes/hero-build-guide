@@ -33,6 +33,22 @@ describe('HeroEdit', () => {
     expect(saved).toHaveBeenCalledTimes(1);
   });
 
+  it('asks before throwing away unsaved changes', async () => {
+    const ask = vi.fn(() => false);
+    vi.stubGlobal('confirm', ask);
+    const { fixture } = await open(async () => true);
+    const element: HTMLElement = fixture.nativeElement;
+    const close = () => element.querySelector<HTMLButtonElement>('.modal__close')!.click();
+    const name = element.querySelector<HTMLInputElement>('#hero-name')!;
+
+    name.value = 'Annie';
+    name.dispatchEvent(new Event('input'));
+    close();
+
+    expect(ask).toHaveBeenCalledTimes(1);
+    vi.unstubAllGlobals();
+  });
+
   it('keeps the popup open and explains why saving failed', async () => {
     const { fixture, saved } = await open(async () => false);
     await fixture.componentInstance.onSave(createTestHero());

@@ -161,3 +161,49 @@ $gold: #e9c46a;
     font-size: 1rem;
   }
 }
+
+@include respond-max(599px) {
+  .draft-roster {
+    padding: var(--space-2);
+
+    &__toolbar {
+      gap: var(--space-2);
+    }
+
+    &__faction-filter {
+      flex-wrap: nowrap;
+      gap: 2px;
+
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    &__filter app-faction-icon {
+      width: 1.35rem;
+      height: 1.35rem;
+    }
+
+    &__filter--all,
+    &__filter--a-hero {
+      flex: none;
+
+      width: 1.85rem;
+      height: 1.85rem;
+    }
+
+    &__search {
+      width: 100%;
+    }
+
+    &__hint {
+      display: none;
+    }
+
+    &__list {
+      grid-auto-columns: 4.5rem;
+      gap: var(--space-2);
+
+      padding: var(--space-1);
+    }
+  }
+}

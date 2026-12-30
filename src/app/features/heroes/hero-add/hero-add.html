@@ -1,9 +1,15 @@
-<app-modal #modal heading="Add hero" (closed)="cancelled.emit()">
+<app-modal
+  #modal
+  heading="Add hero"
+  [confirmClose]="form.confirmDiscard"
+  (closed)="cancelled.emit()"
+>
   <app-hero-form
+    #form
     submitLabel="Add hero"
     [saving]="saving()"
     [error]="errorMessage()"
     (submitHero)="onSave($event)"
-    (cancelled)="modal.dismiss()"
+    (cancelled)="modal.requestClose()"
   />
 </app-modal>

@@ -1,6 +1,13 @@
 @if (currentUser(); as user) {
-  <span class="auth-controls__user" [title]="user.email ?? ''">
-    {{ user.displayName ?? user.email }}
+  <span class="auth-controls__identity" [title]="user.email ?? ''">
+    <span class="auth-controls__avatar" aria-hidden="true">
+      {{ (user.displayName || user.email || '?').charAt(0).toUpperCase() }}
+    </span>
+
+    <span class="auth-controls__user">
+      {{ user.displayName ?? user.email }}
+      <small class="auth-controls__role">{{ isEditor() ? 'Editor' : 'View only' }}</small>
+    </span>
   </span>
 
   <button type="button" class="button button--ghost" (click)="signOut()">Sign out</button>

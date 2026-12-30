@@ -126,8 +126,10 @@ engine only for pipeline regex functions, which this app does not use. To use th
 `@firebase/firestore` asks for, otherwise npm installs the real package next to it.
 
 **Navigation links** for the sidebar and mobile menu live in `core/constants/navigation.ts`
-(`MAIN_LINKS`, `HEADER_LINKS`, `GUIDE_LINKS`). From 900px up the header holds the main links and the
-sidebar holds factions and guide pages.
+(`MAIN_LINKS`, `HEADER_LINKS`, `GUIDE_LINKS`). From 900px up the header is one row (links, search, account) and the
+sidebar holds factions and guide pages. The sidebar collapses to an icon rail (remembered in
+localStorage `hbg-sidebar`); its widths are the `--sidebar-width` and `--sidebar-width-collapsed`
+tokens. Every link needs an `icon`, a name from `shared/components/nav-icon/`.
 
 **Shared helpers** (`core/utils/`): `createImageFallback(source)` hides a broken picture until its URL
 changes; `createSuggestionList()` holds the keyboard and open/close logic of both search boxes;
@@ -142,6 +144,16 @@ transaction.
 because the Firebase mocks in `firestore-writes.spec.ts` do not work when files share modules. GitHub runs
 the checks on every push (`.github/workflows/checks.yml`); it never deploys.
 `guide-pages.spec.ts` loads the real guide JSON.
+
+**Security headers:** `public/_headers` sets a Content Security Policy and the other browser
+protections for every page. A new outside service (script, request, frame or image host) must be added
+there, or the browser blocks it; `ng serve` does not apply the file, so check with
+`npx wrangler@4 dev` after a build. `inlineCritical` is off in `angular.json` because it adds an inline
+script that the policy blocks.
+
+**Leaving a popup:** `Modal` takes `confirmClose`; the hero popups pass `HeroForm.confirmDiscard`, so
+unsaved edits are not lost by Escape, the backdrop or Cancel. Use `requestClose()` for anything the
+user presses and `dismiss()` after a successful save.
 
 **Data loading pattern:** guide/faction content lives as static JSON under `public/data/` (not an
 API), fetched with `HttpClient` and cached via `shareReplay({ bufferSize: 1, refCount: true })`.

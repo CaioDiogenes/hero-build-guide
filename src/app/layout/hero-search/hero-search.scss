@@ -163,3 +163,15 @@
     font-size: 1rem;
   }
 }
+
+@include respond-max(599px) {
+  .hero-search__panel {
+    position: fixed;
+    top: calc(var(--header-height) - var(--space-1));
+    right: var(--space-2);
+    left: var(--space-2);
+
+    max-height: calc(100dvh - var(--header-height) - var(--space-4));
+    overflow-y: auto;
+  }
+}

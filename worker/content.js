@@ -28,7 +28,11 @@ export function createContentHandler(now = Date.now) {
     }
 
     const etag = `"${stored.metadata.builtAt}"`;
-    const headers = { 'Cache-Control': 'no-cache', ETag: etag };
+    const headers = {
+      'Cache-Control': 'no-cache',
+      'X-Content-Type-Options': 'nosniff',
+      ETag: etag,
+    };
 
     if (request.headers.get('If-None-Match')?.replace('W/', '') === etag) {
       return new Response(null, { status: 304, headers });

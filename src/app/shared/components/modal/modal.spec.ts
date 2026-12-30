@@ -48,6 +48,21 @@ describe('Modal', () => {
     expect(closed).toHaveBeenCalledTimes(1);
   });
 
+  it('stays open when closing is not confirmed', async () => {
+    let allowed = false;
+    fixture.componentRef.setInput('confirmClose', () => allowed);
+
+    dialog.querySelector<HTMLButtonElement>('.modal__close')!.click();
+    press(dialog, 'cancel');
+    await vi.runAllTimersAsync();
+    expect(closed).not.toHaveBeenCalled();
+
+    allowed = true;
+    press(dialog, 'cancel');
+    await vi.runAllTimersAsync();
+    expect(closed).toHaveBeenCalledTimes(1);
+  });
+
   it('closes on Escape', async () => {
     press(dialog, 'cancel');
     await vi.runAllTimersAsync();

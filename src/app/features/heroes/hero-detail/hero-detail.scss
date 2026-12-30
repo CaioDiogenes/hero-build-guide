@@ -4,6 +4,13 @@
   display: grid;
   gap: var(--space-5);
 
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
   &__back {
     min-height: 2.75rem;
     display: inline-flex;
@@ -330,15 +337,22 @@
     }
 
     &__actions:has(button) {
-      flex-direction: row-reverse;
-      justify-content: space-between;
+      flex-direction: row;
       align-items: center;
 
       width: 100%;
     }
 
     &__editor-buttons {
-      justify-content: flex-start;
+      display: grid;
+      flex: 1;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+      .button {
+        padding-inline: 0.25rem;
+
+        font-size: 0.82rem;
+      }
     }
 
     &__identity {

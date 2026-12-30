@@ -17,7 +17,7 @@
           aria-label="Close navigation"
           (click)="close()"
         >
-          ×
+          <app-nav-icon name="close" />
         </button>
       </header>
 
@@ -32,6 +32,7 @@
             class="mobile-navigation__link"
             (click)="close()"
           >
+            <app-nav-icon [name]="link.icon" />
             {{ link.label }}
           </a>
         }
@@ -61,6 +62,7 @@
             class="mobile-navigation__link"
             (click)="close()"
           >
+            <app-nav-icon [name]="link.icon" />
             {{ link.label }}
           </a>
         }

@@ -21,6 +21,7 @@ const CLOSE_DURATION_MS = 140;
 export class Modal implements AfterViewInit {
   readonly label = input<string>();
   readonly heading = input<string>();
+  readonly confirmClose = input<() => boolean>();
   readonly closed = output<void>();
 
   readonly closing = signal(false);
@@ -32,6 +33,12 @@ export class Modal implements AfterViewInit {
 
   ngAfterViewInit(): void {
     this.dialog().nativeElement.showModal();
+  }
+
+  requestClose(): void {
+    if (!this.closing() && (this.confirmClose()?.() ?? true)) {
+      void this.dismiss();
+    }
   }
 
   async dismiss(): Promise<void> {
@@ -49,7 +56,7 @@ export class Modal implements AfterViewInit {
   onCancel(event: Event): void {
     if (event.target === this.dialog().nativeElement) {
       event.preventDefault();
-      this.dismiss();
+      this.requestClose();
     }
   }
 
@@ -65,7 +72,7 @@ export class Modal implements AfterViewInit {
 
   onClick(event: MouseEvent): void {
     if (this.pressedBackdrop && this.isBackdrop(event)) {
-      this.dismiss();
+      this.requestClose();
     }
   }
 

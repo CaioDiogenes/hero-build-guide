@@ -30,6 +30,9 @@ export type HeroDraft = Omit<Hero, 'id' | 'slug'>;
   imports: [ImagePicker, ItemAdd, ReactiveFormsModule, TagListInput],
   templateUrl: './hero-form.html',
   styleUrl: './hero-form.scss',
+  host: {
+    '(window:beforeunload)': 'onBeforeUnload($event)',
+  },
 })
 export class HeroForm {
   private readonly fb = inject(NonNullableFormBuilder);
@@ -85,6 +88,9 @@ export class HeroForm {
 
   private initializedSlug: string | undefined;
 
+  readonly confirmDiscard = (): boolean =>
+    !this.hasUnsavedChanges() || confirm('Discard your unsaved changes?');
+
   constructor() {
     effect(() => {
       const hero = this.hero();
@@ -105,6 +111,16 @@ export class HeroForm {
     });
   }
 
+  hasUnsavedChanges(): boolean {
+    return this.form.dirty || this.uploadedImage() !== undefined;
+  }
+
+  onBeforeUnload(event: BeforeUnloadEvent): void {
+    if (this.hasUnsavedChanges()) {
+      event.preventDefault();
+    }
+  }
+
   get hasNoTypeSelected(): boolean {
     return this.form.controls.types.value.length === 0;
   }
@@ -119,6 +135,7 @@ export class HeroForm {
     this.form.controls.types.setValue(
       checked ? [...current, type] : current.filter((value) => value !== type),
     );
+    this.form.controls.types.markAsDirty();
   }
 
   onSubmit(): void {

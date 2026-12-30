@@ -11,10 +11,14 @@
     } @else if (viewModel.navigation; as navigation) {
       @let hero = navigation.hero;
 
-      <a class="hero-detail__back" routerLink="/" [queryParams]="directoryParams()">
-        <span aria-hidden="true">←</span>
-        Back to heroes
-      </a>
+      <div class="hero-detail__top">
+        <a class="hero-detail__back" routerLink="/" [queryParams]="directoryParams()">
+          <span aria-hidden="true">←</span>
+          Back to heroes
+        </a>
+
+        <app-share-button [title]="hero.name + ' build'" />
+      </div>
 
       <header class="hero-detail__hero-header">
         <div

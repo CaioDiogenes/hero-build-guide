@@ -5,11 +5,12 @@ import { FACTION_NAVIGATION } from '../../core/constants/factions';
 import { GUIDE_LINKS, MAIN_LINKS } from '../../core/constants/navigation';
 import { AuthControls } from '../../shared/components/auth-controls/auth-controls';
 import { FactionIcon } from '../../shared/components/faction-icon/faction-icon';
+import { NavIcon } from '../../shared/components/nav-icon/nav-icon';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-mobile-navigation',
-  imports: [AuthControls, RouterLink, RouterLinkActive, FactionIcon],
+  imports: [AuthControls, RouterLink, RouterLinkActive, FactionIcon, NavIcon],
   templateUrl: './mobile-navigation.html',
   styleUrl: './mobile-navigation.scss',
   host: {

@@ -13,7 +13,9 @@
     @if (heading(); as title) {
       <header class="modal__header">
         <h2 tabindex="-1" autofocus>{{ title }}</h2>
-        <button type="button" class="modal__close" aria-label="Close" (click)="dismiss()">×</button>
+        <button type="button" class="modal__close" aria-label="Close" (click)="requestClose()">
+          ×
+        </button>
       </header>
     }
 

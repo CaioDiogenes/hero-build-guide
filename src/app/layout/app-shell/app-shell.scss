@@ -1,9 +1,5 @@
 @use 'mixins' as *;
 
-app-sidebar {
-  height: stretch;
-}
-
 .skip-link {
   position: fixed;
   z-index: 100;

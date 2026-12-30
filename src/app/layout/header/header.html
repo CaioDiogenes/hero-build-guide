@@ -9,20 +9,19 @@
       </span>
     </a>
 
-    <div class="header__center">
-      <nav class="header__desktop-navigation" aria-label="Primary navigation">
-        @for (link of links; track link.route) {
-          <a
-            [routerLink]="link.route"
-            routerLinkActive="header__nav-link--active"
-            [routerLinkActiveOptions]="link.activeOptions"
-            >{{ link.label }}</a
-          >
-        }
-      </nav>
+    <nav class="header__navigation" aria-label="Primary navigation">
+      @for (link of links; track link.route) {
+        <a
+          [routerLink]="link.route"
+          routerLinkActive="header__nav-link--active"
+          [routerLinkActiveOptions]="link.activeOptions"
+          ariaCurrentWhenActive="page"
+          >{{ link.label }}</a
+        >
+      }
+    </nav>
 
-      <app-hero-search class="header__search" />
-    </div>
+    <app-hero-search class="header__search" />
 
     <app-auth-controls class="header__auth" />
 
@@ -32,9 +31,7 @@
       aria-label="Open navigation menu"
       (click)="onMenuToggle()"
     >
-      <span></span>
-      <span></span>
-      <span></span>
+      <app-nav-icon name="menu" />
     </button>
   </div>
 </header>
